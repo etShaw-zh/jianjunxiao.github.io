@@ -88,7 +88,7 @@
 
         <li class="news-entry" data-news-category="{{ item_cat }}">
           <div class="news-entry__meta">
-            <span class="news-entry__month">{% if include.language == 'zh' %}{{ month_num }}月{% else %}{{ month_names[month_idx] | slice: 0, 3 }}{% endif %}</span>
+            <span class="news-entry__month">{% if include.language == 'zh' %}{{ month_num }} 月{% else %}{{ month_names[month_idx] | slice: 0, 3 }}{% endif %}</span>
             {% if item_cat == "life" %}
               <span class="news-entry__cat">{{ ui_cat_life }}</span>
             {% endif %}

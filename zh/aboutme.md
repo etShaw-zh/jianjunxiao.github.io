@@ -23,7 +23,7 @@ show-avatar: false
         我是肖建军，现为<strong>北京师范大学</strong><a href="https://rcde.bnu.edu.cn/" target="_blank" rel="noopener">远程教育研究中心（RCDE）</a>互联网教育方向博士研究生，师从<a href="https://fe.bnu.edu.cn/pc/cms1info/resume/51/94" target="_blank" rel="noopener">陈丽教授</a>。我的研究聚焦于开放学习环境与人机协同场景下学习者的交互机制、协作问题解决与知识共创过程。
       </p>
       <p class="about-hero__bio">
-        自 2019 年起，我主导国内首门 <a href="https://cmooc.bnu.edu.cn" target="_blank" rel="noopener">cMOOC 平台</a> 的设计与迭代研发，支撑 9 轮课程运行，累计服务 <strong>16,712+ 名学习者</strong>并采集超过 <strong>120 万条</strong>规范化学习行为记录。研究方法上结合<strong>复杂网络建模</strong>、<strong>自然语言处理（NLP）</strong>、<strong>可解释人工智能</strong>与<strong>基于设计的研究（DBR）</strong>。
+        自 2019 年起，我主导国内首个 <a href="https://cmooc.bnu.edu.cn" target="_blank" rel="noopener">cMOOC 平台</a> 的设计与迭代研发，支撑 9 轮课程运行，累计服务 <strong>16,712+ 名学习者</strong>并采集超过 <strong>120 万条</strong>规范化学习行为记录。研究方法上结合<strong>复杂网络建模</strong>、<strong>自然语言处理（NLP）</strong>、<strong>可解释人工智能</strong>与<strong>基于设计的研究（DBR）</strong>。
       </p>
 
       <ul class="about-tags" aria-label="研究兴趣">
@@ -94,7 +94,7 @@ show-avatar: false
         <ol class="about-timeline">
           <li>
             <span class="about-timeline__period">2019.01 &ndash; 至今</span>
-            <p class="about-timeline__role">研究助理 &amp; 平台主研发工程师</p>
+            <p class="about-timeline__role">研究助理 &middot; 平台研发负责人</p>
             <p class="about-timeline__org">北京师范大学远程教育研究中心 &middot; 主导 cMOOC 平台设计与功能迭代，支撑 9 轮课程运行与 16,712+ 学习者实践。</p>
           </li>
           <li>
@@ -159,7 +159,7 @@ show-avatar: false
       </div>
       <figcaption class="about-climbers__caption">
         <div class="about-climbers__heading">
-          <span class="about-climbers__eyebrow">同行伙伴</span>
+          <span class="about-climbers__eyebrow">同门</span>
           <h2 class="about-climbers__title">The Climbers</h2>
         </div>
         <span class="about-climbers__meta">北京师范大学 &middot; 2020 年 9 月</span>

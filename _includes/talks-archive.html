@@ -55,7 +55,7 @@
         {% assign t_venue = item.venue_zh | default: item.venue %}
         {% assign t_location = item.location_zh | default: item.location %}
         {% assign t_award = item.award_zh | default: item.award %}
-        {% assign t_month = month_num | append: "月" %}
+        {% assign t_month = month_num | append: " 月" %}
       {% else %}
         {% assign t_title = item.title %}
         {% assign t_venue = item.venue %}

@@ -50,7 +50,7 @@
   pinned: true
   order: 4
   title_en: SoLAR Executive Committee nomination
-  title_zh: SoLAR Executive Committee 候选人提名
+  title_zh: 获 SoLAR 执委会学生委员提名
   body_en: Delighted to share that I’ve been nominated as a candidate for the SoLAR Executive Committee Student Member.
   body_zh: 我很荣幸被提名为 SoLAR Executive Committee Student Member 候选人。
   links:
@@ -69,7 +69,7 @@
   title_en: AI for Learning competition
   title_zh: AI for Learning 竞赛
   body_en: 'I participated in the 2nd Global Digital Intelligence Education Innovation Competition (AI for Learning Track), and my project "DWZH: An AI-Based Co-Construction and Sharing Platform for University Major Learning Experiences" received the Bronze Award and the Feishu Special Award.'
-  body_zh: 我参加了第二届全球数字智能教育创新大赛（AI for Learning 赛道），项目“多维智汇：基于AI的专业学习经验共建共享平台”获得铜奖和飞书专项奖。
+  body_zh: 我参加了第二届全球数字智能教育创新大赛（AI for Learning 赛道），项目“多维智汇：基于 AI 的专业学习经验共建共享平台”获得铜奖和飞书专项奖。
   links:
   - label_en: Competition coverage
     label_zh: 赛事报道
@@ -122,7 +122,7 @@
   title_en: Opening a teaching competition's training session
   title_zh: 为教学创新大赛的赛前培训作报告
   body_en: At the pre-competition training session for the AI-Empowered Online Teaching Innovation Competition held at Beijing Institute of Graphic Communication, I was invited to deliver a keynote presentation covering in-depth analysis of intelligent online learning platforms.
-  body_zh: 在北京印刷学院举办的“AI 赋能在线教学创新大赛”赛前培训会上，我受邀作题为智能在线学习平台深度解析的专题报告。
+  body_zh: 在北京印刷学院举办的“AI 赋能在线教学创新大赛”赛前培训会上，我受邀作题为“智能在线学习平台深度解析”的专题报告。
   links:
   - label_en: Report 1
     label_zh: 报道 1
@@ -158,8 +158,8 @@
   order: 10
   title_en: Kansai University talk and Japan visit
   title_zh: 关西大学报告与日本行
-  body_en: This April, I visited Japan and gave a talk at Kansai University on "Automatic Assessment of Social and Cognitive Presence to Promote Collaboration between cMOOC Learners and GPT-Driven Agents," earning the "Young Scholar Award." I also enjoyed feeding deer in Nara.
-  body_zh: 今年四月，我访问日本并在关西大学作报告，题为“Automatic Assessment of Social and Cognitive Presence to Promote Collaboration between cMOOC Learners and GPT-Driven Agents”，并获得“Young Scholar Award”。期间也在奈良喂了鹿。
+  body_en: In April 2024, I visited Japan and gave a talk at Kansai University on "Automatic Assessment of Social and Cognitive Presence to Promote Collaboration between cMOOC Learners and GPT-Driven Agents," earning the "Young Scholar Award." I also enjoyed feeding deer in Nara.
+  body_zh: 2024 年 4 月，我访问日本并在关西大学作报告，题为“Automatic Assessment of Social and Cognitive Presence to Promote Collaboration between cMOOC Learners and GPT-Driven Agents”，并获得“Young Scholar Award”。期间也在奈良喂了鹿。
   image: /assets/img/photos/2024/04/24-04-japan.jpg
   image_alt_en: Japan
   image_alt_zh: 日本
@@ -170,8 +170,8 @@
   order: 11
   title_en: Beijing Marathon volunteering
   title_zh: 北京马拉松志愿服务
-  body_en: This November, I volunteered at the Beijing Marathon, providing post-run stretching services. I'd already received professional training in stretching services before that.
-  body_zh: 这一年 11 月，我在北京马拉松担任志愿者，为跑者提供赛后拉伸服务。此前我已经接受过相关专业培训。
+  body_en: In November 2023, I volunteered at the Beijing Marathon, providing post-run stretching services. I'd already received professional training in stretching services before that.
+  body_zh: 2023 年 11 月，我在北京马拉松担任志愿者，为跑者提供赛后拉伸服务。此前我已经接受过相关专业培训。
   image: /assets/img/photos/marathon.jpg
   image_alt_en: Marathon volunteer
   image_alt_zh: 马拉松志愿服务
@@ -183,8 +183,8 @@
   order: 12
   title_en: Doctoral sub-forum at the iFLYTEK education forum
   title_zh: 讯飞智能教育论坛博士生分论坛
-  body_en: In October, I represented my research team at the 5th iFLYTEK Intelligent Education Forum – Doctoral Sub-forum, presenting our research findings.
-  body_zh: 10 月，我代表研究团队参加第五届讯飞智能教育论坛博士生分论坛，汇报了我们的研究成果。
+  body_en: In October 2023, I represented my research team at the 5th iFLYTEK Intelligent Education Forum – Doctoral Sub-forum, presenting our research findings.
+  body_zh: 2023 年 10 月，我代表研究团队参加第五届讯飞智能教育论坛博士生分论坛，汇报了我们的研究成果。
   links:
   - label_en: Forum coverage
     label_zh: 论坛报道
@@ -199,8 +199,8 @@
   order: 13
   title_en: iFLYTEK Spark Training Camp
   title_zh: 讯飞星火训练营
-  body_en: In August, I attended the iFLYTEK Spark Training Camp in Hefei, where my team and I created an evaluation report on the iFLYTEK Spark large language model and developed a shopping assistance plugin, finishing third 🥉. I made new friends and grew personally.
-  body_zh: 8 月，我在合肥参加讯飞星火训练营，和团队一起完成了讯飞星火大模型评测报告和购物助手插件开发，获得第三名 🥉。我也在过程中认识了新朋友。
+  body_en: In August 2023, I attended the iFLYTEK Spark Training Camp in Hefei, where my team and I created an evaluation report on the iFLYTEK Spark large language model and developed a shopping assistance plugin, finishing third 🥉. I made new friends and grew personally.
+  body_zh: 2023 年 8 月，我在合肥参加讯飞星火训练营，和团队一起完成了讯飞星火大模型评测报告和购物助手插件开发，获得第三名 🥉。我也在过程中认识了新朋友。
   links:
   - label_en: Competition coverage
     label_zh: 赛事报道

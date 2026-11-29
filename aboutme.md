@@ -159,7 +159,7 @@ show-avatar: false
       </div>
       <figcaption class="about-climbers__caption">
         <div class="about-climbers__heading">
-          <span class="about-climbers__eyebrow">Community</span>
+          <span class="about-climbers__eyebrow">Labmates</span>
           <h2 class="about-climbers__title">The Climbers</h2>
         </div>
         <span class="about-climbers__meta">Beijing Normal University &middot; September 2020</span>
