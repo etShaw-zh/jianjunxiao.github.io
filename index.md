@@ -147,44 +147,23 @@ js:
       <a class="homepage-section__link" href="/projects/">View all &rarr;</a>
     </div>
 
+    {% assign home_projects = site.data.projects.items | where_exp: "p", "p.home_order" | sort: "home_order" %}
     <div class="project-grid">
-      <article class="project-card">
-        <img class="project-card__media" src="/assets/img/photos/cmooc_platform.jpg" loading="lazy" decoding="async" alt="cMOOC platform homepage">
-        <div class="project-card__body">
-          <div class="project-card__meta">01 &middot; WordPress &middot; 16,712+ users &middot; since 2019</div>
-          <h3>cMOOC Platform</h3>
-          <p>Connectivist MOOC platform architecture and iteration supporting collaborative learning communities at BNU.</p>
-          <div class="project-card__links">
-            <a href="https://cmooc.bnu.edu.cn" target="_blank" rel="noopener">Visit platform &#8599;</a>
+      {% for p in home_projects %}
+        <article class="project-card">
+          <img class="project-card__media" src="{{ p.media.src }}" loading="lazy" decoding="async" alt="{% if page.language == 'zh' %}{{ p.media.alt_zh | default: p.title_zh }}{% else %}{{ p.media.alt_en | default: p.title_en }}{% endif %}">
+          <div class="project-card__body">
+            <div class="project-card__meta">0{{ forloop.index }} &middot; {% if page.language == 'zh' %}{{ p.home_meta_zh }}{% else %}{{ p.home_meta_en }}{% endif %}</div>
+            <h3>{% if page.language == 'zh' %}{{ p.title_zh }}{% else %}{{ p.title_en }}{% endif %}{% if p.subtitle_en %} ({{ p.subtitle_en }}){% endif %}</h3>
+            <p>{% if page.language == 'zh' %}{{ p.home_blurb_zh }}{% else %}{{ p.home_blurb_en }}{% endif %}</p>
+            <div class="project-card__links">
+              {% for link in p.links %}
+                <a href="{{ link.url }}"{% if link.url contains "://" %} target="_blank" rel="noopener"{% endif %}>{% if page.language == 'zh' %}{{ link.label_zh | default: link.label_en }}{% else %}{{ link.label_en }}{% endif %} <span aria-hidden="true">&#8599;</span></a>
+              {% endfor %}
+            </div>
           </div>
-        </div>
-      </article>
-
-      <article class="project-card">
-        <img class="project-card__media" src="/assets/img/screenshot_2.jpg" loading="lazy" decoding="async" alt="AICodingOfficer desktop screenshot">
-        <div class="project-card__body">
-          <div class="project-card__meta">02 &middot; PyQt6 &middot; Open Source &middot; Win / macOS / Linux</div>
-          <h3>AICodingOfficer (AICO)</h3>
-          <p>Cross-platform AI text-coding assistant with integrated classifiers for qualitative discourse analysis.</p>
-          <div class="project-card__links">
-            <a href="https://github.com/etShaw-zh/AICodingAssistant-Pro" target="_blank" rel="noopener">GitHub &#8599;</a>
-            <a href="https://github.com/etShaw-zh/AICodingAssistant-Pro/releases" target="_blank" rel="noopener">Releases &#8599;</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="project-card">
-        <img class="project-card__media" src="/assets/img/photos/2026/figures/pca26-fig2-interface.jpg" loading="lazy" decoding="async" alt="FaciHub interface screenshot">
-        <div class="project-card__body">
-          <div class="project-card__meta">03 &middot; Human&ndash;AI Workflow &middot; DBR &middot; 2026</div>
-          <h3>FaciHub</h3>
-          <p>AI-in-the-loop discussion facilitation workflow for cMOOCs: AI drafts replies, humans review them; tested with 178 participants across two design iterations.</p>
-          <div class="project-card__links">
-            <a href="https://arxiv.org/abs/2603.29285v2" target="_blank" rel="noopener">Paper (arXiv) &#8599;</a>
-            <a href="https://arxiv.org/pdf/2603.29285v2.pdf" target="_blank" rel="noopener">PDF &#8599;</a>
-          </div>
-        </div>
-      </article>
+        </article>
+      {% endfor %}
     </div>
   </section>
 

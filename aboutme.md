@@ -124,12 +124,11 @@ show-avatar: false
         </div>
         <div class="about-service-block">
           <p class="about-service-block__label">Selected Recognition</p>
+          {% assign recognitions = site.data.news | where_exp: "n", "n.recognition_en" | sort: "date" | reverse %}
           <p class="about-service-block__text">
-            <a href="/talk/#2026-08">Young Scholar Award at Wolfson College, University of Cambridge (2026)</a> &middot;
-            <a href="/talk/#2026-04">LAK26 Doctoral Consortium Participant (2026)</a> &middot;
-            <a href="/life/">First Prize, AI-Empowered Online Teaching Innovation Competition (2025)</a> &middot;
-            Best Paper, CAHE Learning Sciences Annual Conference (2025) &middot;
-            <a href="/talk/#2024-04">Young Scholar Award, ASSRT at Kansai University (2024)</a>.
+            {%- for r in recognitions -%}
+              <a href="/life/#news-{{ r.date }}-{{ r.order }}">{{ r.recognition_en }}</a> ({{ r.date | slice: 0, 4 }}){% unless forloop.last %} &middot; {% endunless %}
+            {%- endfor -%}
           </p>
         </div>
       </div>

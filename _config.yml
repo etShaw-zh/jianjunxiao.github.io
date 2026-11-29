@@ -198,7 +198,6 @@ timezone: "Asia/Shanghai"
 markdown: kramdown
 highlighter: rouge
 permalink: /:year-:month-:day-:title/
-paginate: 5
 
 kramdown:
   input: GFM
@@ -239,7 +238,6 @@ exclude:
   - assets/pdf/Xiao_Jianjun_Resume_EN.docx
 
 plugins:
-  - jekyll-paginate
   - jekyll-sitemap
 
 remote_theme: daattali/beautiful-jekyll@5.0.0

@@ -23,7 +23,11 @@
         <div class="rg-pub-entry__copy">
           <h3 class="rg-pub-entry__title">{% if pub_lang == 'zh' %}{{ pub.title_zh }}{% else %}{{ pub.title_en }}{% endif %}</h3>
           <p class="rg-pub-entry__authors">{{ pub.authors_html }}</p>
-          <p class="rg-pub-entry__contribution">{% if pub_lang == 'zh' %}{{ pub.contribution_zh }}{% else %}{{ pub.contribution_en }}{% endif %}</p>
+          <p class="rg-pub-entry__abstract" data-pub-abstract>{% if pub_lang == 'zh' %}{{ pub.abstract_zh }}{% else %}{{ pub.abstract_en }}{% endif %}</p>
+          <button type="button" class="rg-pub-entry__abstract-toggle" data-pub-abstract-toggle aria-expanded="false" hidden>
+            <span class="label-more">{% if pub_lang == 'zh' %}展开摘要{% else %}Read full abstract{% endif %}</span>
+            <span class="label-less">{% if pub_lang == 'zh' %}收起{% else %}Show less{% endif %}</span>
+          </button>
         </div>
         <div class="rg-pub-entry__preview">
           <button type="button" class="rg-figure-tile" data-zoom-group="{{ pub.zoom_group }}" data-zoom-img="{{ pub.preview.img }}" data-zoom-caption="{% if pub_lang == 'zh' %}{{ pub.preview.zoom_caption_zh | escape }}{% else %}{{ pub.preview.zoom_caption_en | escape }}{% endif %}">
@@ -62,3 +66,29 @@
     </article>
   {% endfor %}
 </div>
+
+<script>
+  (function () {
+    function init() {
+      var list = document.querySelectorAll('[data-pub-abstract]');
+      if (!list.length || window.__pubAbstractInit) return;
+      window.__pubAbstractInit = true;
+      list.forEach(function (el) {
+        var btn = el.parentElement.querySelector('[data-pub-abstract-toggle]');
+        if (!btn) return;
+        el.classList.add('is-measuring');
+        var fullHeight = el.offsetHeight;
+        el.classList.remove('is-measuring');
+        var clampedHeight = el.offsetHeight;
+        if (fullHeight <= clampedHeight + 2) return; // abstract fits in 5 lines
+        btn.hidden = false;
+        btn.addEventListener('click', function () {
+          var open = el.classList.toggle('is-expanded');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      });
+    }
+    if (document.readyState === 'complete') init();
+    else window.addEventListener('load', init);
+  })();
+</script>

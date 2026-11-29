@@ -7,6 +7,11 @@ items:
     title_zh: cMOOC 平台
     category_en: Platform
     category_zh: 平台
+    home_order: 1
+    home_meta_en: "WordPress · 16,712+ users · since 2019"
+    home_meta_zh: "WordPress · 16,712+ 用户 · 自 2019"
+    home_blurb_en: "Connectivist MOOC platform architecture and iteration supporting collaborative learning communities at BNU."
+    home_blurb_zh: "面向联通主义在线课程的学习平台设计与迭代，支撑大规模协作学习社群实践。"
     featured: true
     description_en: >-
       An online learning platform supporting connectivist MOOCs (cMOOCs).
@@ -30,6 +35,11 @@ items:
     subtitle_zh: AICO
     category_en: Application
     category_zh: 应用
+    home_order: 2
+    home_meta_en: "PyQt6 · Open Source · Win / macOS / Linux"
+    home_meta_zh: "PyQt6 · 开源工具 · Win / macOS / Linux"
+    home_blurb_en: "Cross-platform AI text-coding assistant with integrated classifiers for qualitative discourse analysis."
+    home_blurb_zh: "集成多分类器的跨平台 AI 文本编码助手，提升教育研究内容分析效率。"
     featured: true
     description_en: >-
       An AI text-coding assistant designed to improve the efficiency of
@@ -56,6 +66,11 @@ items:
     title_zh: FaciHub
     category_en: Research prototype
     category_zh: 研究原型
+    home_order: 3
+    home_meta_en: "Human–AI Workflow · DBR · 2026"
+    home_meta_zh: "人机协同工作流 · 基于设计的研究 · 2026"
+    home_blurb_en: "AI-in-the-loop discussion facilitation workflow for cMOOCs: AI drafts replies, humans review them; tested with 178 participants across two design iterations."
+    home_blurb_zh: "面向 cMOOC 的 AI-in-the-loop 讨论促进工作流：AI 生成回复、人工审核后发布，经两轮设计迭代，在 178 名参与者中验证。"
     description_en: >-
       AI-in-the-loop discussion facilitation workflow for cMOOCs: AI drafts
       replies, humans review them; tested with 178 participants across two

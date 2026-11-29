@@ -147,44 +147,23 @@ js:
       <a class="homepage-section__link" href="/zh/projects/">查看全部 &rarr;</a>
     </div>
 
+    {% assign home_projects = site.data.projects.items | where_exp: "p", "p.home_order" | sort: "home_order" %}
     <div class="project-grid">
-      <article class="project-card">
-        <img class="project-card__media" src="/assets/img/photos/cmooc_platform.jpg" loading="lazy" decoding="async" alt="cMOOC 平台首页">
-        <div class="project-card__body">
-          <div class="project-card__meta">01 &middot; WordPress &middot; 16,712+ 用户 &middot; 自 2019</div>
-          <h3>cMOOC 平台</h3>
-          <p>面向联通主义在线课程的学习平台设计与迭代，支撑大规模协作学习社群实践。</p>
-          <div class="project-card__links">
-            <a href="https://cmooc.bnu.edu.cn" target="_blank" rel="noopener">在线访问 &#8599;</a>
+      {% for p in home_projects %}
+        <article class="project-card">
+          <img class="project-card__media" src="{{ p.media.src }}" loading="lazy" decoding="async" alt="{% if page.language == 'zh' %}{{ p.media.alt_zh | default: p.title_zh }}{% else %}{{ p.media.alt_en | default: p.title_en }}{% endif %}">
+          <div class="project-card__body">
+            <div class="project-card__meta">0{{ forloop.index }} &middot; {% if page.language == 'zh' %}{{ p.home_meta_zh }}{% else %}{{ p.home_meta_en }}{% endif %}</div>
+            <h3>{% if page.language == 'zh' %}{{ p.title_zh }}{% else %}{{ p.title_en }}{% endif %}{% if p.subtitle_en %} ({{ p.subtitle_en }}){% endif %}</h3>
+            <p>{% if page.language == 'zh' %}{{ p.home_blurb_zh }}{% else %}{{ p.home_blurb_en }}{% endif %}</p>
+            <div class="project-card__links">
+              {% for link in p.links %}
+                <a href="{{ link.url }}"{% if link.url contains "://" %} target="_blank" rel="noopener"{% endif %}>{% if page.language == 'zh' %}{{ link.label_zh | default: link.label_en }}{% else %}{{ link.label_en }}{% endif %} <span aria-hidden="true">&#8599;</span></a>
+              {% endfor %}
+            </div>
           </div>
-        </div>
-      </article>
-
-      <article class="project-card">
-        <img class="project-card__media" src="/assets/img/screenshot_2.jpg" loading="lazy" decoding="async" alt="AICodingOfficer 桌面软件截图">
-        <div class="project-card__body">
-          <div class="project-card__meta">02 &middot; PyQt6 &middot; 开源工具 &middot; Win / macOS / Linux</div>
-          <h3>AICodingOfficer (AICO)</h3>
-          <p>集成多分类器的跨平台 AI 文本编码助手，提升教育研究内容分析效率。</p>
-          <div class="project-card__links">
-            <a href="https://github.com/etShaw-zh/AICodingAssistant-Pro" target="_blank" rel="noopener">GitHub &#8599;</a>
-            <a href="https://github.com/etShaw-zh/AICodingAssistant-Pro/releases" target="_blank" rel="noopener">下载版本 &#8599;</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="project-card">
-        <img class="project-card__media" src="/assets/img/photos/2026/figures/pca26-fig2-interface.jpg" loading="lazy" decoding="async" alt="FaciHub 交互界面截图">
-        <div class="project-card__body">
-          <div class="project-card__meta">03 &middot; 人机协同工作流 &middot; 基于设计的研究 &middot; 2026</div>
-          <h3>FaciHub</h3>
-          <p>面向 cMOOC 的 AI-in-the-loop 讨论促进工作流：AI 生成回复、人工审核后发布，经两轮设计迭代，在 178 名参与者中验证。</p>
-          <div class="project-card__links">
-            <a href="https://arxiv.org/abs/2603.29285v2" target="_blank" rel="noopener">论文 (arXiv) &#8599;</a>
-            <a href="https://arxiv.org/pdf/2603.29285v2.pdf" target="_blank" rel="noopener">PDF &#8599;</a>
-          </div>
-        </div>
-      </article>
+        </article>
+      {% endfor %}
     </div>
   </section>
 

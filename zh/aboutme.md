@@ -124,12 +124,11 @@ show-avatar: false
         </div>
         <div class="about-service-block">
           <p class="about-service-block__label">代表获奖与入选</p>
+          {% assign recognitions = site.data.news | where_exp: "n", "n.recognition_zh" | sort: "date" | reverse %}
           <p class="about-service-block__text">
-            <a href="/zh/talk/#2026-08">剑桥大学沃尔夫森学院青年学者奖（2026）</a> &middot;
-            <a href="/zh/talk/#2026-04">LAK26 Doctoral Consortium 入选（2026）</a> &middot;
-            <a href="/zh/life/">AI 赋能在线教学创新大赛一等奖（2025）</a> &middot;
-            中国高等教育学会学习科学研究分会年会优秀论文（2025） &middot;
-            <a href="/zh/talk/#2024-04">关西大学 ASSRT 青年学者奖（2024）</a>。
+            {%- for r in recognitions -%}
+              <a href="/zh/life/#news-{{ r.date }}-{{ r.order }}">{{ r.recognition_zh }}</a>（{{ r.date | slice: 0, 4 }}）{% unless forloop.last %} &middot; {% endunless %}
+            {%- endfor -%}
           </p>
         </div>
       </div>
