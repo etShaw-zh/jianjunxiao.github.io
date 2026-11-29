@@ -2,6 +2,7 @@
 layout: page
 language: en
 title: Publications
+share-title: "Publications & Grants | Jianjun Xiao — Learning Analytics Research"
 subtitle: Journal articles, conference papers, preprints, and research grants in learning analytics, complex networks, and human–AI collaboration.
 alternate-url: /zh/publications/
 alternate-label: 中文

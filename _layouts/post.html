@@ -47,7 +47,7 @@ layout: base
         <div class="blog-tags">
           <span>Tags:</span>
           {% for tag in page.tags %}
-            <a href="{{ '/tags' | relative_url }}#{{- tag -}}">{{- tag -}}</a>
+            <span class="blog-tag">{{- tag -}}</span>
           {% endfor %}
         </div>
       {% endif %}

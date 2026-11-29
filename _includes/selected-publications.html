@@ -10,7 +10,7 @@
         <div class="rg-pub-entry__meta">
           <span class="rg-pub-entry__num">{{ pub.num }}</span>
           <span>{% if pub_lang == 'zh' %}{{ pub.venue_zh }}{% else %}{{ pub.venue_en }}{% endif %}</span>
-          <span class="pill-tag">{% if pub_lang == 'zh' %}{{ pub.tag_zh }}{% else %}{{ pub.tag_en }}{% endif %}</span>
+          <span class="chip chip--accent">{% if pub_lang == 'zh' %}{{ pub.tag_zh }}{% else %}{{ pub.tag_en }}{% endif %}</span>
         </div>
         <div class="rg-pub-entry__links">
           {% for link in pub.links %}

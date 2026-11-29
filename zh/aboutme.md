@@ -2,6 +2,8 @@
 layout: page
 title: 关于我
 subtitle: 北京师范大学博士研究生
+share-title: "关于肖建军 | 北京师范大学教育学部博士研究生"
+share-description: "肖建军的学术背景、研究方向、国际期刊审稿经历与获奖情况。北京师范大学教育学部互联网教育方向博士研究生，远程教育研究中心成员。"
 language: zh
 alternate-url: /aboutme/
 alternate-label: EN
@@ -25,12 +27,12 @@ show-avatar: false
       </p>
 
       <ul class="about-tags" aria-label="研究兴趣">
-        <li>联通主义与 cMOOC</li>
-        <li>学习分析</li>
-        <li>复杂网络建模</li>
-        <li>人机协同学习</li>
-        <li>可解释人工智能</li>
-        <li>基于设计的研究</li>
+        <li class="chip">联通主义与 cMOOC</li>
+        <li class="chip">学习分析</li>
+        <li class="chip">复杂网络建模</li>
+        <li class="chip">人机协同学习</li>
+        <li class="chip">可解释人工智能</li>
+        <li class="chip">基于设计的研究</li>
       </ul>
 
       <div class="about-actions">
@@ -67,7 +69,7 @@ show-avatar: false
   <section class="about-section" id="background">
     <div class="about-two-col">
       <div>
-        <h2 class="about-col__title">教育背景</h2>
+        <div class="about-col__title">教育背景</div>
         <ol class="about-timeline">
           <li>
             <span class="about-timeline__period">2023.09 &ndash; 2027.06（预计）</span>
@@ -88,7 +90,7 @@ show-avatar: false
       </div>
 
       <div>
-        <h2 class="about-col__title">研发与教学经历</h2>
+        <div class="about-col__title">研发与教学经历</div>
         <ol class="about-timeline">
           <li>
             <span class="about-timeline__period">2019.01 &ndash; 至今</span>
@@ -113,7 +115,7 @@ show-avatar: false
   <section class="about-section" id="service">
     <div class="about-two-col">
       <div>
-        <h2 class="about-col__title">学术服务与荣誉</h2>
+        <div class="about-col__title">学术服务与荣誉</div>
         <div class="about-service-block">
           <p class="about-service-block__label">学术兼职与编委</p>
           <p class="about-service-block__text">
@@ -123,20 +125,24 @@ show-avatar: false
         <div class="about-service-block">
           <p class="about-service-block__label">代表获奖与入选</p>
           <p class="about-service-block__text">
-            剑桥大学沃尔夫森学院青年学者奖（2026） &middot; LAK26 Doctoral Consortium 入选（2026） &middot; AI 赋能在线教学创新大赛一等奖（2025） &middot; 中国高等教育学会学习科学研究分会年会优秀论文（2025） &middot; 关西大学 ASSRT 青年学者奖（2024）。
+            <a href="/zh/talk/#2026-08">剑桥大学沃尔夫森学院青年学者奖（2026）</a> &middot;
+            <a href="/zh/talk/#2026-04">LAK26 Doctoral Consortium 入选（2026）</a> &middot;
+            <a href="/zh/life/">AI 赋能在线教学创新大赛一等奖（2025）</a> &middot;
+            中国高等教育学会学习科学研究分会年会优秀论文（2025） &middot;
+            <a href="/zh/talk/#2024-04">关西大学 ASSRT 青年学者奖（2024）</a>。
           </p>
         </div>
       </div>
 
       {% if orcid_peer_reviews and orcid_peer_reviews.journals and orcid_peer_reviews.journals.size > 0 %}
       <div>
-        <h2 class="about-col__title">国际期刊审稿（{{ orcid_peer_reviews.review_count }} 次 &middot; {{ orcid_peer_reviews.journal_count | default: orcid_peer_reviews.journals.size }} 刊）</h2>
+        <div class="about-col__title" id="peer-review">国际期刊审稿（{{ orcid_peer_reviews.review_count }} 次 &middot; {{ orcid_peer_reviews.journal_count | default: orcid_peer_reviews.journals.size }} 刊）</div>
         <ul class="about-review-pills">
           {% for journal in orcid_peer_reviews.journals %}
             <li>
-              <a class="service-pill" href="{{ journal.url }}" target="_blank" rel="noopener">
+              <a class="chip service-pill" href="{{ journal.url }}" target="_blank" rel="noopener">
                 <span class="service-pill__label">{{ journal.title }}</span>
-                <span class="service-pill__count">{{ journal.review_count }}</span>
+                <span class="chip__count">{{ journal.review_count }}</span>
               </a>
             </li>
           {% endfor %}

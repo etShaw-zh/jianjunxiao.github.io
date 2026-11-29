@@ -21,31 +21,46 @@
   {% capture title %}
     {%- if page.share-title -%}
       {{ page.share-title | strip_html | xml_escape }}
+    {%- elsif page.title and page.title != site.title -%}
+      {{ page.title | strip_html | xml_escape }} | {{ site.title | strip_html | xml_escape }}
     {%- elsif page.title -%}
-      {{ page.title | strip_html | xml_escape  }}
+      {{ page.title | strip_html | xml_escape }}
     {%- else -%}
       {{ site.title | strip_html | xml_escape }}
     {%- endif -%}
   {% endcapture %}
 
+  {% comment %}
+    A page's raw `content` is unrendered Liquid at layout time, so it must never
+    be used as a description (it leaked template code into the meta description
+    of a template-driven page). Fall back to excerpt, then to the site description.
+  {% endcomment %}
   {% capture description %}
     {%- if page.share-description -%}
       {{ page.share-description | strip_html | xml_escape }}
+    {%- elsif page.description -%}
+      {{ page.description | strip_html | xml_escape }}
     {%- elsif page.subtitle -%}
       {{ page.subtitle | strip_html | xml_escape }}
-    {%- else -%}
+    {%- elsif page.excerpt -%}
       {%- assign excerpt_length = site.excerpt_length | default: 50 -%}
-      {{ page.content | strip_html | xml_escape | truncatewords: excerpt_length | strip }}
+      {{ page.excerpt | strip_html | xml_escape | truncatewords: excerpt_length | strip }}
+    {%- else -%}
+      {{ site.description | strip_html | xml_escape }}
     {%- endif -%}
   {% endcapture %}
 
-  <title>{{ title }}</title>
+  <title>{{ title | strip }}</title>
 
   {% if site.author %}
   <meta name="author" content="{{ site.author }}">
   {% endif %}
 
   <meta name="description" content="{{ description }}">
+
+  {% if page.robots %}
+  <meta name="robots" content="{{ page.robots }}">
+  {% endif %}
 
   {% if site.mobile-theme-col %}
   <meta name="theme-color" content="{{ site.mobile-theme-col }}">
@@ -99,6 +114,9 @@
   <meta property="og:site_name" content="{{ site.title }}">
   {% endif %}
 
+  {% assign page_lang = page.language | default: site.language | default: "en" %}
+  <meta property="og:locale" content="{% if page_lang == 'zh' %}zh_CN{% else %}en_US{% endif %}">
+
   {%- capture img -%}
     {%- if page.share-img -%}
       {{ page.share-img }}
@@ -121,6 +139,7 @@
 
   {% if img != "" %}
   <meta property="og:image" content="{{ img | absolute_url }}">
+  <meta property="og:image:alt" content="{{ title | strip }}">
   {% endif %}
 
   {% if page.id %}

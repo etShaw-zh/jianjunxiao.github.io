@@ -1,0 +1,142 @@
+# Talks, invited lectures and workshops, newest first.
+# date: YYYY-MM   kind: conference | invited | forum | salon | workshop | talk
+# spoken: en | zh  (language the talk was delivered in)
+- date: 2026-11
+  kind: invited
+  title: "Human-AI Collaborative Research Workflows and Toolchains"
+  title_zh: "人机协同的科研工作流与工具链"
+  venue: "Graduate Youth Growth and Development Forum, AI for Science sub-forum, University of International Business and Economics (UIBE)"
+  venue_zh: "对外经济贸易大学研究生青年成长发展论坛 · AI for Science 分论坛"
+  location: "Beijing, China"
+  location_zh: "北京，中国"
+  country: "China"
+  spoken: zh
+
+- date: 2026-08
+  kind: invited
+  title: "Behavioral Transition Patterns of Student Agency and Agent Dominance in Human-AI Dialogic Learning"
+  title_zh: "人机对话学习中学生主体性与智能体主导性的行为转移模式研究——基于转移网络分析方法"
+  venue: "Wolfson College, University of Cambridge"
+  venue_zh: "剑桥大学沃尔夫森学院"
+  location: "Cambridge, UK"
+  location_zh: "英国 剑桥"
+  country: "United Kingdom"
+  award: "Young Scholar Award"
+  award_zh: "青年学者奖"
+  spoken: en
+  links:
+    - label: "LinkedIn update"
+      url: "https://www.linkedin.com/posts/%E5%BB%BA%E5%86%9B-%E8%82%96-2947a6380_i-reported-my-last-research-at-wolfson-college-share-7492211461134520320-h8Im/"
+
+- date: 2026-04
+  kind: conference
+  title: "Modeling Collaborative Problem Solving Dynamics from Group Discourse"
+  title_zh: "基于群体话语的协作问题解决动态过程建模：一种融合协同度模型的文本挖掘方法"
+  venue: "LAK26 — 16th International Conference on Learning Analytics & Knowledge"
+  venue_zh: "第 16 届学习分析与知识国际会议（LAK26）"
+  location: "Bergen, Norway"
+  location_zh: "挪威 卑尔根"
+  country: "Norway"
+  note: "Oral presentation & Doctoral Consortium"
+  note_zh: "口头报告与博士生论坛（Doctoral Consortium）"
+  spoken: en
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.1145/3785022.3785049"
+
+- date: 2025-09
+  kind: invited
+  title: "AI Agent Technology and Pedagogical Applications"
+  title_zh: "AI Agent 技术及其教学应用"
+  venue: "Faculty development talk, Guangdong Medical University"
+  venue_zh: "广东医科大学教师发展专题报告"
+  location: "Dongguan, China"
+  location_zh: "中国 东莞"
+  country: "China"
+  spoken: zh
+  links:
+    - label: "Announcement"
+      url: "https://www.gdmu.edu.cn/info/1488/58832.htm"
+
+- date: 2025-06
+  kind: invited
+  title: "AI-Powered Innovation in Online Teaching: Intelligent Online Learning Platforms & cMOOC Case Sharing"
+  title_zh: "智能在线学习平台深度解析"
+  venue: "Beijing Institute of Graphic Communication"
+  venue_zh: "北京印刷学院 · AI 赋能在线教学创新大赛赛前培训"
+  location: "Beijing, China"
+  location_zh: "中国 北京"
+  country: "China"
+  spoken: zh
+  links:
+    - label: "Report"
+      url: "https://mp.weixin.qq.com/s/olmuwEkolr1apxffDkXGzQ"
+
+- date: 2025-05
+  kind: forum
+  title: "A Dual-Network-Based Study on Automatic Evaluation and Enhancement of cMOOC Learner Interaction Levels"
+  title_zh: "基于双重网络的 cMOOC 学习者交互水平自动评估及提升路径研究"
+  venue: "BNU Doctoral Interdisciplinary Innovation Forum"
+  venue_zh: "北京师范大学博士生交叉创新论坛"
+  location: "Beijing, China"
+  location_zh: "中国 北京"
+  country: "China"
+  spoken: zh
+  links:
+    - label: "Report"
+      url: "https://mp.weixin.qq.com/s/Xtt5sTwvtkRSr_ehQaxlyw"
+
+- date: 2024-11
+  kind: salon
+  title: "Construction and Application of the cMOOC Platform: Salon Replay on Learning Recommendations"
+  title_zh: "cMOOC 平台的建设与应用：学习推荐主题沙龙回放"
+  venue: "cMOOC Salon"
+  venue_zh: "cMOOC 沙龙"
+  location: "Online"
+  location_zh: "线上"
+  spoken: zh
+  links:
+    - label: "Video"
+      url: "https://www.bilibili.com/video/BV1As5xzAEAN"
+
+- date: 2024-04
+  kind: conference
+  title: "Automatic Assessment of Social and Cognitive Presence to Promote Collaboration between cMOOC Learners and GPT-Driven Agents"
+  title_zh: "自动评估社会存在与认知存在：促进 cMOOC 学习者与 GPT 驱动智能体的协作"
+  venue: "ASSRT 2024, Kansai University"
+  venue_zh: "ASSRT 2024，关西大学"
+  location: "Osaka, Japan"
+  location_zh: "日本 大阪"
+  country: "Japan"
+  award: "Young Scholar Award"
+  award_zh: "青年学者奖"
+  spoken: en
+
+- date: 2023-10
+  kind: forum
+  title: "Automatically Assessing Meaningful Interactions Between cMOOC Learners and GPT-3"
+  title_zh: "自动评估 cMOOC 学习者与 AI 模型 GPT-3 之间的有意义交互"
+  venue: "5th iFLYTEK Intelligent Education Forum"
+  venue_zh: "第五届讯飞智能教育论坛"
+  location: "Hefei, China"
+  location_zh: "中国 合肥"
+  country: "China"
+  spoken: zh
+  links:
+    - label: "Report"
+      url: "https://mp.weixin.qq.com/s/7-_0mHfx5NYpbzTdo-aESg"
+
+- date: 2018-10
+  kind: talk
+  title: "Integrating Online and Offline Teaching Spaces from a Personal Perspective"
+  title_zh: "从个人视角看线上线下教学空间的融合"
+  venue: ""
+  venue_zh: ""
+  location: ""
+  location_zh: ""
+  spoken: zh
+  links:
+    - label: "Text"
+      url: "https://mp.weixin.qq.com/s/TvN_L2BASdz4JtdU0RFH8w"
+    - label: "Video"
+      url: "https://www.bilibili.com/video/BV1ia411X7J8"

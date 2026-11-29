@@ -80,7 +80,7 @@ layout: page
     <div class="blog-tags">
       <span>Tags:</span>
       {% for tag in post.tags %}
-      <a href="{{ '/tags' | absolute_url }}#{{- tag -}}">{{- tag -}}</a>
+      <span class="blog-tag">{{- tag -}}</span>
       {% endfor %}
     </div>
     {% endif %}

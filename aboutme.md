@@ -2,6 +2,8 @@
 layout: page
 title: About me
 subtitle: Ph.D. Candidate @ Beijing Normal University
+share-title: "About Jianjun Xiao | PhD Candidate at Beijing Normal University"
+share-description: "Academic background, research interests, peer-review service, and awards of Jianjun Xiao, PhD candidate at Beijing Normal University."
 language: en
 alternate-url: /zh/aboutme/
 alternate-label: 中文
@@ -25,12 +27,12 @@ show-avatar: false
       </p>
 
       <ul class="about-tags" aria-label="Research interests">
-        <li>Connectivism &amp; cMOOCs</li>
-        <li>Learning Analytics</li>
-        <li>Complex Networks</li>
-        <li>Human&ndash;AI Collaboration</li>
-        <li>Explainable AI</li>
-        <li>Design-Based Research</li>
+        <li class="chip">Connectivism &amp; cMOOCs</li>
+        <li class="chip">Learning Analytics</li>
+        <li class="chip">Complex Networks</li>
+        <li class="chip">Human&ndash;AI Collaboration</li>
+        <li class="chip">Explainable AI</li>
+        <li class="chip">Design-Based Research</li>
       </ul>
 
       <div class="about-actions">
@@ -67,7 +69,7 @@ show-avatar: false
   <section class="about-section" id="background">
     <div class="about-two-col">
       <div>
-        <h2 class="about-col__title">Education</h2>
+        <div class="about-col__title">Education</div>
         <ol class="about-timeline">
           <li>
             <span class="about-timeline__period">Sep 2023 &ndash; Jun 2027 (Expected)</span>
@@ -88,7 +90,7 @@ show-avatar: false
       </div>
 
       <div>
-        <h2 class="about-col__title">Experience &amp; Teaching</h2>
+        <div class="about-col__title">Experience &amp; Teaching</div>
         <ol class="about-timeline">
           <li>
             <span class="about-timeline__period">Jan 2019 &ndash; Present</span>
@@ -113,7 +115,7 @@ show-avatar: false
   <section class="about-section" id="service">
     <div class="about-two-col">
       <div>
-        <h2 class="about-col__title">Academic Service &amp; Honors</h2>
+        <div class="about-col__title">Academic Service &amp; Honors</div>
         <div class="about-service-block">
           <p class="about-service-block__label">Community &amp; Editorial</p>
           <p class="about-service-block__text">
@@ -123,20 +125,24 @@ show-avatar: false
         <div class="about-service-block">
           <p class="about-service-block__label">Selected Recognition</p>
           <p class="about-service-block__text">
-            Young Scholar Award at Wolfson College, University of Cambridge (2026) &middot; LAK26 Doctoral Consortium Participant (2026) &middot; First Prize, AI-Empowered Online Teaching Innovation Competition (2025) &middot; Best Paper, CAHE Learning Sciences Annual Conference (2025) &middot; Young Scholar Award, ASSRT at Kansai University (2024).
+            <a href="/talk/#2026-08">Young Scholar Award at Wolfson College, University of Cambridge (2026)</a> &middot;
+            <a href="/talk/#2026-04">LAK26 Doctoral Consortium Participant (2026)</a> &middot;
+            <a href="/life/">First Prize, AI-Empowered Online Teaching Innovation Competition (2025)</a> &middot;
+            Best Paper, CAHE Learning Sciences Annual Conference (2025) &middot;
+            <a href="/talk/#2024-04">Young Scholar Award, ASSRT at Kansai University (2024)</a>.
           </p>
         </div>
       </div>
 
       {% if orcid_peer_reviews and orcid_peer_reviews.journals and orcid_peer_reviews.journals.size > 0 %}
       <div>
-        <h2 class="about-col__title">Peer Review ({{ orcid_peer_reviews.review_count }} Reviews &middot; {{ orcid_peer_reviews.journal_count | default: orcid_peer_reviews.journals.size }} Journals)</h2>
+        <div class="about-col__title" id="peer-review">Peer Review ({{ orcid_peer_reviews.review_count }} Reviews &middot; {{ orcid_peer_reviews.journal_count | default: orcid_peer_reviews.journals.size }} Journals)</div>
         <ul class="about-review-pills">
           {% for journal in orcid_peer_reviews.journals %}
             <li>
-              <a class="service-pill" href="{{ journal.url }}" target="_blank" rel="noopener">
+              <a class="chip service-pill" href="{{ journal.url }}" target="_blank" rel="noopener">
                 <span class="service-pill__label">{{ journal.title }}</span>
-                <span class="service-pill__count">{{ journal.review_count }}</span>
+                <span class="chip__count">{{ journal.review_count }}</span>
               </a>
             </li>
           {% endfor %}

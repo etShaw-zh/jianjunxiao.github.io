@@ -1,9 +1,10 @@
 ---
 - date: 2026-11
+  talk: "2026-11"
   pinned: true
   order: 1
-  title_en: Invited talk at UIBE Graduate Forum (AI for Science)
-  title_zh: 对外经济贸易大学“三新论坛”AI For Science 分论坛特邀分享
+  title_en: Guest speaker at UIBE's AI for Science forum
+  title_zh: 在对外经济贸易大学的 AI for Science 分论坛作特邀分享
   body_en: I was invited as a guest speaker at the "AI for Science" sub-forum of the 2026 Graduate Youth Growth and Development Forum at the University of International Business and Economics (UIBE), sharing practical human–AI collaborative research workflows and reflecting on why research taste, independent judgment, and scholarly dialogue cannot be outsourced to AI.
   body_zh: 我受对外经济贸易大学研究生会邀请，作为特邀嘉宾出席“新时代 新梦想 新力量”研究生青年成长发展论坛（2026）“AI For Science”分论坛，围绕人机协同科研工作流与工具链实践展开分享，并探讨了 AI 时代科研审美、独立判断与学术对话的不可替代性。
   image: /assets/img/photos/2026/UIBE-AI4Science.jpg
@@ -12,10 +13,11 @@
   image_width: 700px
   category: academic
 - date: 2026-08
+  talk: "2026-08"
   pinned: true
   order: 2
-  title_en: Talk at Wolfson College, University of Cambridge
-  title_zh: 剑桥大学沃尔夫森学院学术报告
+  title_en: A Young Scholar Award at Cambridge
+  title_zh: 在剑桥大学获青年学者奖
   body_en: I presented my research about Human-AI dialogues learning at Wolfson College, University of Cambridge, and was honored to receive the Young Scholar Award. ✨
   body_zh: 我在剑桥大学沃尔夫森学院汇报关于人机对话学习的研究工作，并获颁青年学者奖。
   links:
@@ -28,6 +30,7 @@
   image_width: 700px
   category: academic
 - date: 2026-04
+  talk: "2026-04"
   pinned: true
   order: 3
   title_en: LAK2026 in Bergen
@@ -96,6 +99,7 @@
   image_width: 700px
   category: academic
 - date: 2025-09
+  talk: "2025-09"
   pinned: true
   order: 7
   title_en: Faculty development talk at GDMU
@@ -113,9 +117,10 @@
   image_width: 700px
   category: academic
 - date: 2025-06
+  talk: "2025-06"
   order: 8
-  title_en: Keynote at pre-competition training session
-  title_zh: 赛前培训专题报告
+  title_en: Opening a teaching competition's training session
+  title_zh: 为教学创新大赛的赛前培训作报告
   body_en: At the pre-competition training session for the AI-Empowered Online Teaching Innovation Competition held at Beijing Institute of Graphic Communication, I was invited to deliver a keynote presentation covering in-depth analysis of intelligent online learning platforms.
   body_zh: 在北京印刷学院举办的“AI 赋能在线教学创新大赛”赛前培训会上，我受邀作题为智能在线学习平台深度解析的专题报告。
   links:
@@ -132,9 +137,10 @@
   image_width: 550px
   category: academic
 - date: 2025-05
+  talk: "2025-05"
   order: 9
-  title_en: Doctoral interdisciplinary innovation forum
-  title_zh: 博士生交叉创新论坛
+  title_en: Presenting at BNU's doctoral interdisciplinary forum
+  title_zh: 在北师大博士生交叉创新论坛分享
   body_en: At the 2025 Doctoral Interdisciplinary Innovation Forum held at Beijing Normal University's Changping Campus, I served as the project lead representative and presented research findings and interdisciplinary research experiences on the topic "Automatic Assessment and Improvement Path of cMOOC Learners' Interaction Level Based on Dual Networks."
   body_zh: 在北京师范大学昌平校园举办的 2025 年博士生交叉创新论坛上，我作为项目主持人代表分享了“基于双重网络的 cMOOC 学习者交互水平自动评估及提升路径研究”的研究成果和跨学科研究经验。
   links:
@@ -148,6 +154,7 @@
   image_width: 550px
   category: academic
 - date: 2024-04
+  talk: "2024-04"
   order: 10
   title_en: Kansai University talk and Japan visit
   title_zh: 关西大学报告与日本行
@@ -172,9 +179,10 @@
   image_width: 400px
   category: life
 - date: 2023-10
+  talk: "2023-10"
   order: 12
-  title_en: 5th iFLYTEK Intelligent Education Forum
-  title_zh: 第五届讯飞智能教育论坛
+  title_en: Doctoral sub-forum at the iFLYTEK education forum
+  title_zh: 讯飞智能教育论坛博士生分论坛
   body_en: In October, I represented my research team at the 5th iFLYTEK Intelligent Education Forum – Doctoral Sub-forum, presenting our research findings.
   body_zh: 10 月，我代表研究团队参加第五届讯飞智能教育论坛博士生分论坛，汇报了我们的研究成果。
   links:

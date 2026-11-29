@@ -1,84 +1,159 @@
-{% assign project_sections = site.data.projects.sections %}
-<div class="projects-archive">
-  {% for section in project_sections %}
-    {% if include.language == 'zh' %}
-      {% assign section_title = section.title_zh %}
-    {% else %}
-      {% assign section_title = section.title_en %}
-    {% endif %}
-    <section class="projects-section">
-      <div class="projects-section__header">
-        <div>
-          <h2>{{ section_title }}</h2>
+{% assign project_lang = include.language | default: "en" %}
+{% assign all_projects = site.data.projects.items %}
+{% assign featured_projects = all_projects | where: "featured", true %}
+{% assign more_projects = all_projects | where_exp: "p", "p.featured != true" %}
+{% assign category_count = all_projects | map: "category_en" | uniq | size %}
+{% assign since = site.data.projects.since %}
+
+{% if project_lang == "zh" %}
+  {% assign ui_eyebrow = "软件与工具" %}
+  {% assign ui_title = "项目" %}
+  {% assign ui_sub = "我设计与构建的平台、工具与实验：从支撑九轮课程运行的 cMOOC 平台，到开源的 AI 文本编码工具。" %}
+  {% assign ui_stat_projects = "项目" %}
+  {% assign ui_stat_categories = "类别" %}
+  {% assign ui_stat_since = "始于" %}
+  {% assign ui_more_title = "更多工具与实验" %}
+  {% assign ui_more_eyebrow = "索引" %}
+{% else %}
+  {% assign ui_eyebrow = "Software &amp; Tools" %}
+  {% assign ui_title = "Projects" %}
+  {% assign ui_sub = "Platforms, tools, and experiments I have designed and built — from a nine-run cMOOC platform to open-source AI coding assistants." %}
+  {% assign ui_stat_projects = "Projects" %}
+  {% assign ui_stat_categories = "Categories" %}
+  {% assign ui_stat_since = "Since" %}
+  {% assign ui_more_title = "More tools &amp; experiments" %}
+  {% assign ui_more_eyebrow = "Index" %}
+{% endif %}
+
+<div class="homepage-shell projects-page">
+  <header class="archive-page__header">
+    <p class="homepage-eyebrow">{{ ui_eyebrow }}</p>
+    <h1 class="archive-page__title">{{ ui_title }}</h1>
+    <p class="archive-page__sub">{{ ui_sub }}</p>
+
+    <dl class="archive-stats">
+      <div class="archive-stats__item">
+        <dt>{{ ui_stat_projects }}</dt>
+        <dd>{% if all_projects.size < 10 %}0{% endif %}{{ all_projects.size }}</dd>
+      </div>
+      <div class="archive-stats__item">
+        <dt>{{ ui_stat_categories }}</dt>
+        <dd>{% if category_count < 10 %}0{% endif %}{{ category_count }}</dd>
+      </div>
+      <div class="archive-stats__item">
+        <dt>{{ ui_stat_since }}</dt>
+        <dd>{{ since }}</dd>
+      </div>
+    </dl>
+  </header>
+
+  <section class="projects-featured">
+    {% for project in featured_projects %}
+      {% if project_lang == "zh" %}
+        {% assign p_title = project.title_zh | default: project.title_en %}
+        {% assign p_subtitle = project.subtitle_zh %}
+        {% assign p_description = project.description_zh | default: project.description_en %}
+        {% assign p_category = project.category_zh | default: project.category_en %}
+        {% assign p_alt = project.media.alt_zh | default: project.title_zh %}
+      {% else %}
+        {% assign p_title = project.title_en %}
+        {% assign p_subtitle = project.subtitle_en %}
+        {% assign p_description = project.description_en %}
+        {% assign p_category = project.category_en %}
+        {% assign p_alt = project.media.alt_en | default: project.title_en %}
+      {% endif %}
+      <article class="project-feature">
+        <div class="project-feature__media{% unless project.media %} project-feature__media--placeholder{% endunless %}">
+          {% if project.media %}
+            {% if project.media.type == "video" %}
+              <video controls muted playsinline poster="{{ project.media.poster }}" aria-label="{{ p_alt | escape }}">
+                <source src="{{ project.media.src }}" type="video/mp4">
+              </video>
+            {% else %}
+              <img src="{{ project.media.src }}" alt="{{ p_alt | escape }}" loading="lazy" decoding="async">
+            {% endif %}
+          {% else %}
+            <span aria-hidden="true">{{ p_title }}</span>
+          {% endif %}
         </div>
+        <div class="project-feature__body">
+          <p class="project-feature__meta"><span class="chip chip--accent">{{ p_category }}</span></p>
+          <h2 class="project-feature__title">{{ p_title }}{% if p_subtitle %} <span>{{ p_subtitle }}</span>{% endif %}</h2>
+          <p class="project-feature__desc">{{ p_description }}</p>
+          {% if project.links and project.links.size > 0 %}
+            <div class="project-feature__links">
+              {% for link in project.links %}
+                <a href="{{ link.url }}"{% if link.url contains "://" %} target="_blank" rel="noopener"{% endif %}>{% if project_lang == "zh" %}{{ link.label_zh | default: link.label_en }}{% else %}{{ link.label_en }}{% endif %} <span aria-hidden="true">&#8599;</span></a>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+
+  {% if more_projects.size > 0 %}
+    <section class="projects-more">
+      <div class="homepage-section__header">
+        <div>
+          <p class="homepage-eyebrow">{{ ui_more_eyebrow }}</p>
+          <h2>{{ ui_more_title }}</h2>
+        </div>
+        <span class="projects-more__count">{% if more_projects.size < 10 %}0{% endif %}{{ more_projects.size }}</span>
       </div>
 
-      {% for group in section.groups %}
-        {% if include.language == 'zh' %}
-          {% assign group_title = group.title_zh %}
-        {% else %}
-          {% assign group_title = group.title_en %}
-        {% endif %}
-        <div class="projects-group">
-          <h3 class="projects-group__title">{{ group_title }}</h3>
-          <div class="projects-grid">
-            {% for item in group.items %}
-              {% if include.language == 'zh' %}
-                {% assign item_title = item.title_zh %}
-                {% assign item_description = item.description_zh %}
-                {% assign item_subtitle = item.subtitle_zh %}
-                {% assign media_alt = item.media.alt_zh | default: item.title_zh %}
-                {% assign media_fallback = '你的浏览器不支持视频标签。' %}
+      <div class="projects-list">
+        {% for project in more_projects %}
+          {% if project_lang == "zh" %}
+            {% assign p_title = project.title_zh | default: project.title_en %}
+            {% assign p_subtitle = project.subtitle_zh %}
+            {% assign p_description = project.description_zh | default: project.description_en %}
+            {% assign p_category = project.category_zh | default: project.category_en %}
+            {% assign p_alt = project.media.alt_zh | default: project.title_zh %}
+          {% else %}
+            {% assign p_title = project.title_en %}
+            {% assign p_subtitle = project.subtitle_en %}
+            {% assign p_description = project.description_en %}
+            {% assign p_category = project.category_en %}
+            {% assign p_alt = project.media.alt_en | default: project.title_en %}
+          {% endif %}
+          <article class="project-item">
+            <div class="project-item__media{% unless project.media %} project-item__media--placeholder{% endunless %}">
+              {% if project.media %}
+                {% if project.media.type == "video" %}
+                  <video controls muted playsinline poster="{{ project.media.poster }}" aria-label="{{ p_alt | escape }}">
+                    <source src="{{ project.media.src }}" type="video/mp4">
+                  </video>
+                {% else %}
+                  <img src="{{ project.media.src }}" alt="{{ p_alt | escape }}" loading="lazy" decoding="async">
+                {% endif %}
               {% else %}
-                {% assign item_title = item.title_en %}
-                {% assign item_description = item.description_en %}
-                {% assign item_subtitle = item.subtitle_en %}
-                {% assign media_alt = item.media.alt_en | default: item.title_en %}
-                {% assign media_fallback = 'Your browser does not support the video tag.' %}
+                <span aria-hidden="true">{{ p_title }}</span>
               {% endif %}
-              <article class="project-archive-card">
-                <div class="project-archive-card__media{% if item.media.type == 'gallery' %} project-archive-card__media--gallery{% endif %}">
-                  {% if item.media.type == 'video' %}
-                    <video class="project-archive-card__video" controls muted playsinline poster="{{ item.media.poster }}">
-                      <source src="{{ item.media.src }}" type="video/mp4">
-                      {{ media_fallback }}
-                    </video>
-                  {% elsif item.media.type == 'gallery' %}
-                    <div class="project-archive-card__gallery">
-                      {% for image in item.media.images %}
-                        <img src="{{ image.src }}" alt="{% if include.language == 'zh' %}{{ image.alt_zh }}{% else %}{{ image.alt_en }}{% endif %}">
-                      {% endfor %}
-                    </div>
-                  {% else %}
-                    <img class="project-archive-card__image" src="{{ item.media.src }}" alt="{{ media_alt }}">
-                  {% endif %}
+            </div>
+            <div class="project-item__body">
+              <p class="project-item__meta"><span class="chip chip--accent">{{ p_category }}</span></p>
+              <h3 class="project-item__title">{{ p_title }}{% if p_subtitle %} <span>{{ p_subtitle }}</span>{% endif %}</h3>
+              <p class="project-item__desc">{{ p_description }}</p>
+              {% if project.links and project.links.size > 0 %}
+                <div class="project-item__links">
+                  {% for link in project.links %}
+                    <a href="{{ link.url }}"{% if link.url contains "://" %} target="_blank" rel="noopener"{% endif %}>{% if project_lang == "zh" %}{{ link.label_zh | default: link.label_en }}{% else %}{{ link.label_en }}{% endif %} <span aria-hidden="true">&#8599;</span></a>
+                  {% endfor %}
                 </div>
-
-                <div class="project-archive-card__body">
-                  <div class="project-archive-card__eyebrow">{{ group_title }}</div>
-                  <h4 class="project-archive-card__title">
-                    {% if item_subtitle %}
-                      {{ item_title }} <span>{{ item_subtitle }}</span>
-                    {% else %}
-                      {{ item_title }}
-                    {% endif %}
-                  </h4>
-                  <p class="project-archive-card__desc">
-                    {{ item_description }}
-                  </p>
-                  {% if item.links %}
-                    <div class="project-archive-card__links">
-                      {% for link in item.links %}
-                        <a href="{{ link.url }}" target="_blank" rel="noopener">{% if include.language == 'zh' %}{{ link.label_zh }}{% else %}{{ link.label_en }}{% endif %}</a>
-                      {% endfor %}
-                    </div>
-                  {% endif %}
-                </div>
-              </article>
-            {% endfor %}
-          </div>
-        </div>
-      {% endfor %}
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
     </section>
-  {% endfor %}
+  {% endif %}
+
+  <footer class="archive-footer">
+    {% if project_lang == "zh" %}
+      <p>项目的学术产出见 <a href="/zh/publications/">学术论文</a>；最新进展见 <a href="/zh/life/">动态与记录</a>。</p>
+    {% else %}
+      <p>Papers behind these projects are listed in <a href="/publications/">Publications</a>. For release notes and milestones, see <a href="/life/">News &amp; Updates</a>.</p>
+    {% endif %}
+  </footer>
 </div>

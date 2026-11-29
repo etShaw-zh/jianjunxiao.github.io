@@ -23,32 +23,7 @@ language: "en"
 # Your name to show in the footer
 author: Jianjun Xiao
 
-# --- List of links in the navigation bar --- #
-
-navbar-links:
-  NEWS: "life"
-  INSIGHTS: "insights"
-  ACADEMIC: "publications"
-  # PUBLICATIONS: "https://www.zotero.org/etshaw"
-  PROJECTS: "projects"
-  TALKS: "talk"
-  # AICODINGOFFICER: "https://aicodingassistant-pro.readthedocs.io/en/latest/index.html"
-  AICODINGOFFICER:
-    - INTRODUCTION: "aicodingofficer"
-    - QUICKSTART: "quickstart"
-    - DOWNLOAD: "https://github.com/etShaw-zh/AICodingAssistant-Pro/releases"
-    - EXAMPLES DATA: "/assets/example/example.zip"
-  C.V.:
-    - en: "/assets/pdf/Xiao_Jianjun_Resume_EN.pdf"
-    - zh: "/assets/pdf/Xiao_Jianjun_Resume_CN.pdf"
-    # - en: "https://rxresu.me/etshaw-zh/jianjun-xiao"
-    # - zh: "https://rxresu.me/etshaw-zh/jianjun-xiao-in-chinese"    
-  # VISITORS: "visitors"
-  # GOOGLE SCHOLAR: "https://scholar.google.com/citations?hl=zh-CN&user=FaqCcFoAAAAJ"
-  # Resources:
-  #   - Beautiful Jekyll: "https://beautifuljekyll.com"
-  #   - Learn markdown: "https://www.markdowntutorial.com/"
-  # Author's home: "https://deanattali.com"
+# Navigation links live in `_data/navigation.yml` (one list per language).
 
 # --- Logo --- #
 

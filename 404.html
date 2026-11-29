@@ -1,13 +1,54 @@
 ---
-layout: default
+layout: page
 title: 404 - Page not found
 permalink: /404.html
+robots: "noindex"
+full-width: true
+hide-page-heading: true
 ---
 
-<div class="text-center">
-  <h1>Whoops, this page doesn't exist.</h1>
-  <h1>Move along. (404 error)</h1>
-  <br/>
+<div class="homepage-shell notfound-page">
+  <header class="archive-page__header">
+    <p class="homepage-eyebrow">404</p>
+    <h1 class="archive-page__title">This page doesn&rsquo;t exist.</h1>
+    <p class="archive-page__sub">The link may be out of date, or the page may have moved. These are the places people usually want:</p>
+  </header>
 
-  <img src="{{ 'assets/img/404-southpark.jpg' | relative_url }}" alt="Not found" />
+  <nav class="notfound-links" aria-label="Suggested pages">
+    <a class="notfound-link" href="/">
+      <span class="notfound-link__text">
+        <span class="notfound-link__title">Home</span>
+        <span class="notfound-link__desc">Research overview, latest news, and contact details</span>
+      </span>
+      <span class="notfound-link__arrow" aria-hidden="true">&rarr;</span>
+    </a>
+    <a class="notfound-link" href="/publications/">
+      <span class="notfound-link__text">
+        <span class="notfound-link__title">Publications</span>
+        <span class="notfound-link__desc">Selected papers and the complete academic index</span>
+      </span>
+      <span class="notfound-link__arrow" aria-hidden="true">&rarr;</span>
+    </a>
+    <a class="notfound-link" href="/talk/">
+      <span class="notfound-link__text">
+        <span class="notfound-link__title">Talks</span>
+        <span class="notfound-link__desc">Conference presentations, invited lectures, and workshops</span>
+      </span>
+      <span class="notfound-link__arrow" aria-hidden="true">&rarr;</span>
+    </a>
+    <a class="notfound-link" href="/life/">
+      <span class="notfound-link__text">
+        <span class="notfound-link__title">News &amp; Updates</span>
+        <span class="notfound-link__desc">Awards, conferences, and day-to-day milestones</span>
+      </span>
+      <span class="notfound-link__arrow" aria-hidden="true">&rarr;</span>
+    </a>
+    <a class="notfound-link" href="/zh/" hreflang="zh" lang="zh">
+      <span class="notfound-link__text">
+        <span class="notfound-link__title">中文主页</span>
+        <span class="notfound-link__desc">肖建军的中文主页：研究与学术动态</span>
+      </span>
+      <span class="notfound-link__arrow" aria-hidden="true">&rarr;</span>
+    </a>
+  </nav>
 </div>

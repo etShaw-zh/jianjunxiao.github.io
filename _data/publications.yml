@@ -1,26 +1,8 @@
 items:
-  - id: cmooc-platform-2019
-    year: 2019
-    type: software
-    theme: cmooc
-    weight: 5
-    is_center: true
-    short_label: cMOOC Platform
-    title_en: "cMOOC Platform — Connectivist Online Learning Community"
-    title_zh: "cMOOC 平台 — 联通主义在线学习社区"
-    authors: "Xiao, J. (Lead Designer & Developer, RCDE @ BNU)"
-    venue_en: "WordPress & WeChat Ecosystem · 16,712+ learners · First Prize (2025)"
-    venue_zh: "WordPress 与微信生态 · 服务 16,712+ 学习者 · 2025 教学创新大赛一等奖"
-    badge: "Platform · 16.7k+"
-    url: "https://cmooc.bnu.edu.cn"
-    url_label_en: "Visit platform"
-    url_label_zh: "在线访问"
-
   - id: lak26-synergy-2026
     year: 2026
     type: conference
     theme: learning-analytics
-    weight: 5
     short_label: "LAK26 · CPS Synergy"
     title_en: "Modeling Collaborative Problem Solving Dynamics from Group Discourse: A Text-Mining Approach with Synergy Degree Model"
     title_zh: "基于群体话语的协作问题解决动态过程建模：一种融合协同度模型的文本挖掘方法"
@@ -36,7 +18,6 @@ items:
     year: 2026
     type: journal
     theme: learning-analytics
-    weight: 5
     short_label: "ILE '26 · Network & CIE"
     title_en: "Exploring Interaction Patterns in Open Learning Environments: Integrating Network Dynamics and Cognitive Engagement"
     title_zh: "开放学习环境中的交互模式探索：融合网络动态与认知投入"
@@ -52,7 +33,6 @@ items:
     year: 2026
     type: preprint
     theme: ai-education
-    weight: 4
     short_label: "Human-GenAI cMOOC"
     title_en: "Designing human-GenAI interaction for cMOOC discussion facilitation: Effects of a collaborative AI-in-the-loop workflow on social and cognitive presence"
     title_zh: "面向 cMOOC 讨论促进的人机交互设计：协同 AI-in-the-loop 工作流对社会与认知临场感的影响"
@@ -68,7 +48,6 @@ items:
     year: 2026
     type: journal
     theme: learning-analytics
-    weight: 4
     short_label: "ET&S '26 · Structural Hole"
     title_en: "Who Will be the Group Leader in Open Collaborative Problem Solving? Analysis Based on the Structural Hole Theory"
     title_zh: "开放协作问题解决中谁会成为小组领导者？基于结构洞理论的分析"
@@ -84,7 +63,6 @@ items:
     year: 2026
     type: preprint
     theme: learning-analytics
-    weight: 3
     short_label: "STEM Informal Portfolios"
     title_en: "Internet-Mediated Digital Informal Learning Portfolios in STEM Higher Education: A Computational Grounded Theory Study of Online Peer Advice Communities"
     title_zh: "STEM 高等教育中的网络媒介非正式学习档案：在线同伴建议社区的计算扎根理论研究"
@@ -100,7 +78,6 @@ items:
     year: 2026
     type: conference
     theme: ai-education
-    weight: 3
     short_label: "TNA · Human-AI Agency"
     title_en: "Behavioral Transition Patterns of Student Agency and Agent Dominance in Human-AI Dialogue Learning: A Transition Network Analysis"
     title_zh: "人机对话学习中学生主体性与智能体主导性的行为转移模式研究——基于转移网络分析方法"
@@ -117,7 +94,6 @@ items:
     year: 2025
     type: journal
     theme: ai-education
-    weight: 4
     short_label: "HSSC '25 · Hybrid AI"
     title_en: "Examining Human-AI Collaboration in Hybrid Intelligence Learning Environments: Insight from the Synergy Degree Model"
     title_zh: "混合智能学习环境中的人机协作研究：来自协同度模型的洞察"
@@ -133,7 +109,6 @@ items:
     year: 2025
     type: journal
     theme: cmooc
-    weight: 4
     short_label: "ILE '25 · Interaction Path"
     title_en: "The Measurement and Characteristic Analysis of Learner Interaction Levels in cMOOCs Based on Path Analysis"
     title_zh: "基于路径分析的 cMOOC 学习者交互水平测度与特征分析"
@@ -149,7 +124,6 @@ items:
     year: 2025
     type: journal
     theme: learning-analytics
-    weight: 4
     short_label: "ILE '25 · Role Recognition"
     title_en: "A Role Recognition Model Based on Students’ Social-Behavioral-Cognitive-Emotional attributes during Collaborative Learning"
     title_zh: "协作学习中基于社会-行为-认知-情感特征的学生角色识别模型"
@@ -165,7 +139,6 @@ items:
     year: 2025
     type: conference
     theme: cmooc
-    weight: 3
     short_label: "LS '25 · Affordance"
     title_en: "Impact of Technological Affordances on cMOOC Learners' Knowledge Creation: Integrating Heterogeneous Network & Group Discourse Analysis"
     title_zh: "技术可供性对 cMOOC 学习者知识创造的影响研究——整合异质交互网络分析与群体交流分析方法"
@@ -178,43 +151,10 @@ items:
     url_label_en: ""
     url_label_zh: ""
 
-  - id: dwzh-2025
-    year: 2025
-    type: software
-    theme: ai-education
-    weight: 3
-    short_label: "DWZH · AI Co-Learn"
-    title_en: "DWZH: An AI-Based Co-Construction and Sharing Platform for University Major Learning Experiences"
-    title_zh: "多维智汇（DWZH）：基于 AI 的专业学习经验共建共享平台"
-    authors: "Xiao, J. & Team"
-    venue_en: "2nd Global Digital Intelligence Education Innovation Competition (Bronze & Feishu Award)"
-    venue_zh: "第二届全球数字智能教育创新大赛（铜奖 & 飞书专项奖）"
-    badge: "AI Platform"
-    url: "https://diidea.pku.edu.cn/competition2025/learning.html#:~:text=%E8%82%96%E5%BB%BA%E5%86%9B"
-    url_label_en: "Coverage"
-    url_label_zh: "赛事报道"
-
-  - id: aico-2024
-    year: 2024
-    type: software
-    theme: software
-    weight: 5
-    short_label: "AICodingOfficer"
-    title_en: "AICodingOfficer (AICO): Cross-Platform AI Text-Coding Assistant with Integrated Classifiers"
-    title_zh: "AICodingOfficer (AICO)：集成多分类器的跨平台人工智能文本编码助手"
-    authors: "Xiao, J."
-    venue_en: "PyQt6 Open-Source Software · Windows / macOS / Linux · Zenodo DOI"
-    venue_zh: "PyQt6 开源桌面工具 · Windows / macOS / Linux · Zenodo DOI"
-    badge: "Open Source"
-    url: "/aicodingofficer/"
-    url_label_en: "Project page"
-    url_label_zh: "项目主页"
-
   - id: resource-use-2024
     year: 2024
     type: journal
     theme: cmooc
-    weight: 3
     short_label: "ILE '24 · Resource Use"
     title_en: "The Evolution of cMOOC Learners' Resource Use Behaviour"
     title_zh: "cMOOC 学习者资源使用行为的演化研究"
@@ -230,7 +170,6 @@ items:
     year: 2024
     type: conference
     theme: cmooc
-    weight: 3
     short_label: "ASSRT '24 · Osaka"
     title_en: "A connectivist perspective on learning and the design and implementation of cMOOC platforms"
     title_zh: "联通主义学习视角下的 cMOOC 平台设计与实践"
@@ -246,7 +185,6 @@ items:
     year: 2023
     type: journal
     theme: learning-analytics
-    weight: 4
     short_label: "ILE '23 · SAOM CPS"
     title_en: "Who will participate in online collaborative problem solving? A longitudinal network analysis"
     title_zh: "谁会参与在线协作问题解决？一项纵向网络分析研究"
@@ -258,27 +196,10 @@ items:
     url_label_en: "DOI"
     url_label_zh: "DOI"
 
-  - id: spark-shopping-2023
-    year: 2023
-    type: software
-    theme: ai-education
-    weight: 3
-    short_label: "Spark Shopping"
-    title_en: "Spark Shopping: Large Language Model Shopping Assistant"
-    title_zh: "Spark Shopping：面向购物场景的大语言模型助手"
-    authors: "Xiao, J."
-    venue_en: "iFLYTEK Spark Training Camp & General AI Innovation Competition (Bronze), Hefei"
-    venue_zh: "讯飞星火训练营 & 通用人工智能创新与应用竞赛（铜奖），合肥"
-    badge: "LLM App"
-    url: "https://mp.weixin.qq.com/s/IGBmPkI9BBRgLGWiW0jFCQ"
-    url_label_en: "Award report"
-    url_label_zh: "获奖报道"
-
   - id: iflytek-gpt3-2023
     year: 2023
     type: conference
     theme: ai-education
-    weight: 3
     short_label: "GPT-3 Interaction"
     title_en: "Automatically Assessing Meaningful Interactions Between cMOOC Learners and GPT-3"
     title_zh: "自动评估 cMOOC 学习者与 AI 模型 GPT-3 的有意义交互"
@@ -295,7 +216,6 @@ items:
     year: 2022
     type: journal
     theme: cmooc
-    weight: 3
     short_label: "ILE '22 · Perceived Value"
     title_en: "The influencing factors of interaction and perceived value of cMOOC learners"
     title_zh: "cMOOC 学习者交互与感知价值的影响因素研究"
@@ -311,7 +231,6 @@ items:
     year: 2022
     type: journal
     theme: cmooc
-    weight: 3
     short_label: "cMOOC 5-Round Design"
     title_en: "Design Strategies for Connectivist Online Courses: Insights from Five Iterative Rounds of cMOOC"
     title_zh: "联通主义在线课程设计策略研究——基于五轮 cMOOC 设计迭代"
@@ -328,7 +247,6 @@ items:
     year: 2022
     type: journal
     theme: cmooc
-    weight: 2
     short_label: "Connectivist Paths"
     title_en: "Connectivist Learning Paths and Learner Development"
     title_zh: "联通主义学习路径与学习者发展"
@@ -345,7 +263,6 @@ items:
     year: 2022
     type: conference
     theme: learning-analytics
-    weight: 2
     short_label: "ASSRT '22 · Social Capital"
     title_en: "Leveraging the development of social capital in a cMOOC through learner-learner interaction: A longitudinal network analysis"
     title_zh: "通过生生交互促进 cMOOC 社会资本发展：纵向网络分析研究"
@@ -361,7 +278,6 @@ items:
     year: 2021
     type: journal
     theme: cmooc
-    weight: 3
     short_label: "ILE '21 · Content Prod."
     title_en: "The impact of cMOOC learners’ interaction on content production"
     title_zh: "cMOOC 学习者交互对内容生产的影响研究"
@@ -373,24 +289,9 @@ items:
     url_label_en: "DOI"
     url_label_zh: "DOI"
 
-  - id: bnu-consumption-2021
-    year: 2021
-    type: software
-    theme: software
-    weight: 2
-    short_label: "BNU Pattern Ext."
-    title_en: "Bnu-consumption-pattern: Browser Extension for Student Consumption Pattern Mining"
-    title_zh: "Bnu-consumption-pattern：面向北师大学生消费模式挖掘的浏览器扩展"
-    authors: "Xiao, J."
-    venue_en: "Chrome Extension · Open Source"
-    venue_zh: "Chrome 扩展 · 开源项目"
-    badge: "Extension"
-    url: "https://github.com/etShaw-zh/bnu-consumption-pattern"
-    url_label_en: "GitHub"
-    url_label_zh: "GitHub"
-
 grants:
   - period: "2023 – 2024"
+    type: university
     role_en: "Principal Investigator"
     role_zh: "项目主持"
     title_en: "Research on Automatic Assessment and Improvement Path of cMOOC Learners' Interaction Level Based on Dual Networks"
@@ -399,6 +300,7 @@ grants:
     funder_zh: "北京师范大学博士生交叉研究基金项目（项目编号：BNUXKJC2305）"
 
   - period: "2023 – 2025"
+    type: national
     role_en: "Participant"
     role_zh: "项目参与"
     title_en: "Social-Behavioural-Cognitive-Emotional Based Analysis and Intervention Study of Online Collaborative Role Interaction"
@@ -407,6 +309,7 @@ grants:
     funder_zh: "国家自然科学基金青年科学基金项目（项目编号：62207003）"
 
   - period: "2019 – 2023"
+    type: national
     role_en: "Participant"
     role_zh: "项目参与"
     title_en: "Research on Educational Reform and Innovative Management in the Era of \"Internet Plus\""
@@ -415,6 +318,7 @@ grants:
     funder_zh: "国家自然科学基金管理学部重点项目（项目编号：71834002）"
 
   - period: "2022.03 – 2022.04"
+    type: commissioned
     role_en: "Participant"
     role_zh: "项目参与"
     title_en: "China's Model and Promotion Path of Education Modernisation Driven by Education Informatisation"

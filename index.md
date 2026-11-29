@@ -2,6 +2,8 @@
 layout: page
 title: Jianjun Xiao
 subtitle: PhD Candidate @ Beijing Normal University
+share-title: "Jianjun Xiao (肖建军) | Learning Analytics & AI in Education, BNU"
+share-description: "PhD candidate at Beijing Normal University studying collaborative knowledge building with learning analytics and complex networks in cMOOCs and human–AI settings."
 language: en
 alternate-url: /zh/
 alternate-label: 中文
@@ -80,7 +82,7 @@ js:
       </div>
       <ul class="service-ribbon__list">
         {% for journal in orcid_peer_reviews.journals %}
-          <li{% if forloop.index > 5 %} class="service-pill--extra"{% endif %}><a class="service-pill" href="{{ journal.url }}" target="_blank" rel="noopener"><span class="service-pill__label">{{ journal.title }}</span><span class="service-pill__count">{{ journal.review_count }}</span></a></li>
+          <li{% if forloop.index > 5 %} class="service-pill--extra"{% endif %}><a class="chip service-pill" href="{{ journal.url }}" target="_blank" rel="noopener"><span class="service-pill__label">{{ journal.title }}</span><span class="chip__count">{{ journal.review_count }}</span></a></li>
         {% endfor %}
           {% if orcid_peer_reviews.journals.size > 5 %}
             <li class="service-more"><button type="button" class="service-more__btn" data-service-more aria-expanded="false">+{{ orcid_peer_reviews.journals.size | minus: 5 }} more</button></li>
@@ -114,21 +116,25 @@ js:
     </ul>
   </section>
 
+  {% assign all_works = site.data.publications.items %}
+  {% assign academic_works = all_works | where_exp: "w", "w.type != 'software'" %}
+  {% assign grant_count = site.data.publications.grants | size %}
+  {% assign project_items = site.data.projects.items %}
   <section class="homepage-section" id="publications">
     <div class="homepage-section__header">
       <div>
         <p class="homepage-eyebrow">03 / Publications</p>
         <h2>Selected Publications</h2>
+        <p class="homepage-section__meta">{{ academic_works | where: "type", "journal" | size }} journal &middot; {{ academic_works | where: "type", "conference" | size }} conference &middot; {{ academic_works | where: "type", "preprint" | size }} preprint &middot; {{ grant_count }} grants</p>
       </div>
       <div class="homepage-section__actions">
+        <a class="homepage-section__link" href="/publications/">All publications &rarr;</a>
         <a class="homepage-section__link" href="https://orcid.org/0000-0003-0000-9630#cy-works" target="_blank" rel="noopener">ORCID &#8599;</a>
         <a class="homepage-section__link" href="https://scholar.google.com/citations?hl=en&user=FaqCcFoAAAAJ" target="_blank" rel="noopener">Google Scholar &#8599;</a>
       </div>
     </div>
 
     {% include selected-publications.html language=page.language %}
-
-    {% include publications-drawer.html language=page.language %}
   </section>
 
   <section class="homepage-section" id="projects">
@@ -136,6 +142,7 @@ js:
       <div>
         <p class="homepage-eyebrow">04 / Built Systems &amp; Tools</p>
         <h2>Featured Projects</h2>
+        <p class="homepage-section__meta">{{ project_items | size }} projects &middot; {{ project_items | map: "category_en" | uniq | size }} categories &middot; since {{ site.data.projects.since }}</p>
       </div>
       <a class="homepage-section__link" href="/projects/">View all &rarr;</a>
     </div>
@@ -160,7 +167,7 @@ js:
           <h3>AICodingOfficer (AICO)</h3>
           <p>Cross-platform AI text-coding assistant with integrated classifiers for qualitative discourse analysis.</p>
           <div class="project-card__links">
-            <a href="/aicodingofficer/">Overview &rarr;</a>
+            <a href="https://github.com/etShaw-zh/AICodingAssistant-Pro" target="_blank" rel="noopener">GitHub &#8599;</a>
             <a href="https://github.com/etShaw-zh/AICodingAssistant-Pro/releases" target="_blank" rel="noopener">Releases &#8599;</a>
           </div>
         </div>

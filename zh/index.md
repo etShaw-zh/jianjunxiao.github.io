@@ -2,6 +2,8 @@
 layout: page
 title: 肖建军
 subtitle: 博士研究生 @ 北京师范大学
+share-title: "肖建军 | 北京师范大学 学习分析与人工智能教育研究"
+share-description: "肖建军，北京师范大学教育学部博士研究生。研究学习分析、复杂网络与 cMOOC 交互，设计人机协同的在线协作学习支持系统，并主导 cMOOC 平台的研发与迭代。"
 language: zh
 alternate-url: /
 alternate-label: EN
@@ -80,7 +82,7 @@ js:
       </div>
       <ul class="service-ribbon__list">
         {% for journal in orcid_peer_reviews.journals %}
-          <li{% if forloop.index > 5 %} class="service-pill--extra"{% endif %}><a class="service-pill" href="{{ journal.url }}" target="_blank" rel="noopener"><span class="service-pill__label">{{ journal.title }}</span><span class="service-pill__count">{{ journal.review_count }}</span></a></li>
+          <li{% if forloop.index > 5 %} class="service-pill--extra"{% endif %}><a class="chip service-pill" href="{{ journal.url }}" target="_blank" rel="noopener"><span class="service-pill__label">{{ journal.title }}</span><span class="chip__count">{{ journal.review_count }}</span></a></li>
         {% endfor %}
           {% if orcid_peer_reviews.journals.size > 5 %}
             <li class="service-more"><button type="button" class="service-more__btn" data-service-more aria-expanded="false">另外 {{ orcid_peer_reviews.journals.size | minus: 5 }} 刊</button></li>
@@ -114,21 +116,25 @@ js:
     </ul>
   </section>
 
+  {% assign all_works = site.data.publications.items %}
+  {% assign academic_works = all_works | where_exp: "w", "w.type != 'software'" %}
+  {% assign grant_count = site.data.publications.grants | size %}
+  {% assign project_items = site.data.projects.items %}
   <section class="homepage-section" id="publications">
     <div class="homepage-section__header">
       <div>
         <p class="homepage-eyebrow">03 / 学术论文</p>
         <h2>精选论文</h2>
+        <p class="homepage-section__meta">期刊 {{ academic_works | where: "type", "journal" | size }} 篇 &middot; 会议 {{ academic_works | where: "type", "conference" | size }} 篇 &middot; 预印本 {{ academic_works | where: "type", "preprint" | size }} 篇 &middot; 基金 {{ grant_count }} 项</p>
       </div>
       <div class="homepage-section__actions">
+        <a class="homepage-section__link" href="/zh/publications/">全部论文 &rarr;</a>
         <a class="homepage-section__link" href="https://orcid.org/0000-0003-0000-9630#cy-works" target="_blank" rel="noopener">ORCID &#8599;</a>
         <a class="homepage-section__link" href="https://scholar.google.com/citations?hl=zh-CN&user=FaqCcFoAAAAJ" target="_blank" rel="noopener">Google Scholar &#8599;</a>
       </div>
     </div>
 
     {% include selected-publications.html language=page.language %}
-
-    {% include publications-drawer.html language=page.language %}
   </section>
 
   <section class="homepage-section" id="projects">
@@ -136,6 +142,7 @@ js:
       <div>
         <p class="homepage-eyebrow">04 / 系统与工具</p>
         <h2>代表项目</h2>
+        <p class="homepage-section__meta">{{ project_items | size }} 个项目 &middot; {{ project_items | map: "category_en" | uniq | size }} 个类别 &middot; 始于 {{ site.data.projects.since }}</p>
       </div>
       <a class="homepage-section__link" href="/zh/projects/">查看全部 &rarr;</a>
     </div>
@@ -160,7 +167,7 @@ js:
           <h3>AICodingOfficer (AICO)</h3>
           <p>集成多分类器的跨平台 AI 文本编码助手，提升教育研究内容分析效率。</p>
           <div class="project-card__links">
-            <a href="/aicodingofficer/">项目主页 &rarr;</a>
+            <a href="https://github.com/etShaw-zh/AICodingAssistant-Pro" target="_blank" rel="noopener">GitHub &#8599;</a>
             <a href="https://github.com/etShaw-zh/AICodingAssistant-Pro/releases" target="_blank" rel="noopener">下载版本 &#8599;</a>
           </div>
         </div>
