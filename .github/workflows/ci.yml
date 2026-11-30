@@ -1,4 +1,6 @@
 name: Site Sync & Deploy CI
+# 数据同步由私有仓库 etShaw-zh/site-sync-cron 每周一 11:07（北京时间）触发；
+# 本仓库是 fork，GitHub 自带的 schedule 从不生效，所以这里不再声明 cron。
 
 on:
   push:
@@ -7,9 +9,6 @@ on:
   pull_request:
     branches:
       - gh-pages
-  schedule:
-    # Weekly on Monday at 03:00 UTC (11:00 Beijing Time)
-    - cron: "0 3 * * 1"
   workflow_dispatch:
 
 permissions:
