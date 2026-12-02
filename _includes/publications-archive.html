@@ -39,16 +39,16 @@
 
     <div class="pub-archive-drawer__content pub-archive-page__index" data-pub-drawer>
       <div class="pub-archive-drawer__tabs" role="group" aria-label="{% if archive_lang == 'zh' %}按类型筛选论文{% else %}Filter publications by type{% endif %}">
-        <button type="button" class="pub-drawer-tab is-active" data-pub-filter="all">
+        <button type="button" class="pub-drawer-tab is-active" data-pub-filter="all" aria-pressed="true">
           {% if archive_lang == 'zh' %}全部{% else %}All{% endif %} ({{ pub_count }})
         </button>
-        <button type="button" class="pub-drawer-tab" data-pub-filter="journal">
+        <button type="button" class="pub-drawer-tab" data-pub-filter="journal" aria-pressed="false">
           {% if archive_lang == 'zh' %}期刊论文{% else %}Journal{% endif %} ({{ academic_items | where: "type", "journal" | size }})
         </button>
-        <button type="button" class="pub-drawer-tab" data-pub-filter="conference">
+        <button type="button" class="pub-drawer-tab" data-pub-filter="conference" aria-pressed="false">
           {% if archive_lang == 'zh' %}会议论文{% else %}Conference{% endif %} ({{ academic_items | where: "type", "conference" | size }})
         </button>
-        <button type="button" class="pub-drawer-tab" data-pub-filter="preprint">
+        <button type="button" class="pub-drawer-tab" data-pub-filter="preprint" aria-pressed="false">
           {% if archive_lang == 'zh' %}预印本{% else %}Preprint{% endif %} ({{ academic_items | where: "type", "preprint" | size }})
         </button>
       </div>
@@ -98,16 +98,16 @@
 
     <div class="pub-archive-drawer__content pub-archive-page__index" data-pub-drawer>
       <div class="pub-archive-drawer__tabs" role="group" aria-label="{% if archive_lang == 'zh' %}按类型筛选基金{% else %}Filter grants by type{% endif %}">
-        <button type="button" class="pub-drawer-tab is-active" data-pub-filter="all">
+        <button type="button" class="pub-drawer-tab is-active" data-pub-filter="all" aria-pressed="true">
           {% if archive_lang == 'zh' %}全部{% else %}All{% endif %} ({{ grant_count }})
         </button>
-        <button type="button" class="pub-drawer-tab" data-pub-filter="national">
+        <button type="button" class="pub-drawer-tab" data-pub-filter="national" aria-pressed="false">
           {% if archive_lang == 'zh' %}国家级{% else %}National{% endif %} ({{ grant_national }})
         </button>
-        <button type="button" class="pub-drawer-tab" data-pub-filter="university">
+        <button type="button" class="pub-drawer-tab" data-pub-filter="university" aria-pressed="false">
           {% if archive_lang == 'zh' %}校级{% else %}University{% endif %} ({{ grant_university }})
         </button>
-        <button type="button" class="pub-drawer-tab" data-pub-filter="commissioned">
+        <button type="button" class="pub-drawer-tab" data-pub-filter="commissioned" aria-pressed="false">
           {% if archive_lang == 'zh' %}委托{% else %}Commissioned{% endif %} ({{ grant_commissioned }})
         </button>
       </div>

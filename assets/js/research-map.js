@@ -1104,7 +1104,10 @@
       tabs.forEach(function (tab) {
         tab.addEventListener('click', function () {
           var filter = tab.getAttribute('data-pub-filter');
-          tabs.forEach(function (t) { t.classList.toggle('is-active', t === tab); });
+          tabs.forEach(function (t) {
+            t.classList.toggle('is-active', t === tab);
+            t.setAttribute('aria-pressed', String(t === tab));
+          });
           rows.forEach(function (row) {
             var match = filter === 'all' || row.getAttribute('data-pub-type') === filter;
             row.hidden = !match;
@@ -1153,11 +1156,17 @@
     var overlay = null;
     var activeGroup = [];
     var activeIdx = 0;
+    var lightboxTrigger = null;
+    var previousOverflow = '';
+    var lightboxLabels = document.documentElement.lang === 'zh'
+      ? { title: '图片查看器', close: '关闭', prev: '上一张图片', next: '下一张图片' }
+      : { title: 'Image viewer', close: 'Close', prev: 'Previous figure', next: 'Next figure' };
 
     function closeLightbox() {
-      if (!overlay) return;
+      if (!overlay || overlay.hidden) return;
       overlay.hidden = true;
-      document.body.style.overflow = '';
+      document.body.style.overflow = previousOverflow;
+      if (lightboxTrigger && lightboxTrigger.isConnected) lightboxTrigger.focus();
     }
 
     function renderLightboxSlide() {
@@ -1183,6 +1192,8 @@
     }
 
     function openLightbox(btn) {
+      lightboxTrigger = btn;
+      previousOverflow = document.body.style.overflow;
       var groupName = btn.getAttribute('data-zoom-group');
       var groupButtons = groupName
         ? zoomButtons.filter(function (b) { return b.getAttribute('data-zoom-group') === groupName; })
@@ -1200,6 +1211,7 @@
         overlay.className = 'img-lightbox';
         overlay.setAttribute('role', 'dialog');
         overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-label', lightboxLabels.title);
         overlay.innerHTML =
           '<button type="button" class="img-lightbox__close" aria-label="Close">&times;</button>' +
           '<button type="button" class="img-lightbox__nav img-lightbox__prev" aria-label="Previous figure">&#8249;</button>' +
@@ -1211,6 +1223,9 @@
             '</figcaption>' +
           '</figure>' +
           '<button type="button" class="img-lightbox__nav img-lightbox__next" aria-label="Next figure">&#8250;</button>';
+        overlay.querySelector('.img-lightbox__close').setAttribute('aria-label', lightboxLabels.close);
+        overlay.querySelector('.img-lightbox__prev').setAttribute('aria-label', lightboxLabels.prev);
+        overlay.querySelector('.img-lightbox__next').setAttribute('aria-label', lightboxLabels.next);
 
         overlay.addEventListener('click', function (e) {
           if (e.target === overlay || e.target.classList.contains('img-lightbox__close')) {
@@ -1224,7 +1239,17 @@
 
         document.addEventListener('keydown', function (e) {
           if (!overlay || overlay.hidden) return;
-          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'Tab') {
+            var buttons = Array.prototype.slice.call(overlay.querySelectorAll('button')).filter(function (button) {
+              return !button.hidden && !button.disabled;
+            });
+            var index = buttons.indexOf(document.activeElement);
+            var next = e.shiftKey
+              ? (index <= 0 ? buttons.length - 1 : index - 1)
+              : (index + 1) % buttons.length;
+            e.preventDefault();
+            buttons[next].focus();
+          } else if (e.key === 'Escape') closeLightbox();
           else if (e.key === 'ArrowLeft') stepLightbox(-1);
           else if (e.key === 'ArrowRight') stepLightbox(1);
         });
@@ -1234,6 +1259,7 @@
       renderLightboxSlide();
       overlay.hidden = false;
       document.body.style.overflow = 'hidden';
+      overlay.querySelector('.img-lightbox__close').focus();
     }
 
     zoomButtons.forEach(function (btn) {

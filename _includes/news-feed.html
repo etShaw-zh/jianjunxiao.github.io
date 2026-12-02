@@ -58,13 +58,13 @@
 
     <div class="news-archive__toolbar">
       <div class="news-archive__filters" role="group" aria-label="{% if include.language == 'zh' %}按类别筛选动态{% else %}Filter updates by category{% endif %}">
-        <button type="button" class="pub-drawer-tab is-active" data-news-filter="all">
+        <button type="button" class="pub-drawer-tab is-active" data-news-filter="all" aria-pressed="true">
           {{ ui_all }} ({{ news_items.size }})
         </button>
-        <button type="button" class="pub-drawer-tab" data-news-filter="academic">
+        <button type="button" class="pub-drawer-tab" data-news-filter="academic" aria-pressed="false">
           {{ ui_academic }} ({{ academic_count }})
         </button>
-        <button type="button" class="pub-drawer-tab" data-news-filter="life">
+        <button type="button" class="pub-drawer-tab" data-news-filter="life" aria-pressed="false">
           {{ ui_personal }} ({{ life_count }})
         </button>
       </div>
