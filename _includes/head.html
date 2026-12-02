@@ -243,6 +243,8 @@
       "numberOfItems": {{ pub_ld_items | size }},
       "itemListElement": [
         {% for item in pub_ld_items %}
+        {% assign raw_authors = item.authors_en | default: item.authors | remove: "(In Chinese)" | remove: "†" | remove: "☨" | remove: "*" | strip %}
+        {% assign author_list = raw_authors | replace: ", & ", "|" | replace: " & ", "|" | replace: "., ", ".|" | split: "|" %}
         {
           "@type": "ListItem",
           "position": {{ forloop.index }},
@@ -250,15 +252,26 @@
             "@type": "ScholarlyArticle",
             "headline": {% if page_lang == "zh" %}{{ item.title_zh | jsonify }}{% else %}{{ item.title_en | jsonify }}{% endif %},
             "datePublished": "{{ item.year }}",
-            "author": {
-              "@type": "Person",
-              "name": "Jianjun Xiao",
-              "sameAs": "https://orcid.org/{{ site.social-network-links.ORCID }}"
-            },
-            "isPartOf": {
-              "@type": "PublicationIssue",
+            "author": [
+              {% for a in author_list %}
+              {% assign a_clean = a | strip %}
+              {
+                "@type": "Person",
+                "name": {{ a_clean | jsonify }}{% if a_clean contains "Xiao, J." or a_clean contains "肖建军" %},
+                "sameAs": "https://orcid.org/{{ site.social-network-links.ORCID }}"{% endif %}
+              }{% unless forloop.last %},{% endunless %}
+              {% endfor %}
+            ],
+            {% if item.type == "journal" %}"isPartOf": {
+              "@type": "Periodical",
               "name": {% if page_lang == "zh" %}{{ item.venue_zh | jsonify }}{% else %}{{ item.venue_en | jsonify }}{% endif %}
-            }{% if item.url and item.url != "" %},
+            }{% elsif item.type == "conference" %}"isPartOf": {
+              "@type": "PublicationEvent",
+              "name": {% if page_lang == "zh" %}{{ item.venue_zh | jsonify }}{% else %}{{ item.venue_en | jsonify }}{% endif %}
+            }{% else %}"publisher": {
+              "@type": "Organization",
+              "name": "arXiv"
+            }{% endif %}{% if item.url and item.url != "" %},
             "url": {{ item.url | jsonify }}{% endif %}
           }
         }{% unless forloop.last %},{% endunless %}

@@ -22,6 +22,11 @@ js:
 {% assign paper_citations = site.data.paper_citations %}
 {% assign total_citations = paper_citations.total_citations | default: 171 %}
 {% assign paper_count = paper_citations.paper_count | default: 19 %}
+{% assign citation_sync = paper_citations.last_synced_at | default: orcid_work_stats.last_synced_at %}
+{% assign all_works = site.data.publications.items %}
+{% assign academic_works = all_works | where_exp: "w", "w.type != 'software'" %}
+{% assign grant_count = site.data.publications.grants | size %}
+{% assign project_items = site.data.projects.items %}
 
 <div class="homepage-shell">
   <section class="homepage-hero homepage-hero--map" id="map">
@@ -65,6 +70,9 @@ js:
         </dl>
         <div class="homepage-metrics__footer">
           <a href="#publications">Explore selected research &darr;</a>
+          {% if citation_sync %}
+            <span class="homepage-metrics__note">ORCID includes software &amp; patents &middot; Synced {{ citation_sync | date: "%Y-%m-%d" }}</span>
+          {% endif %}
         </div>
       </div>
     </div>
@@ -116,10 +124,6 @@ js:
     </ul>
   </section>
 
-  {% assign all_works = site.data.publications.items %}
-  {% assign academic_works = all_works | where_exp: "w", "w.type != 'software'" %}
-  {% assign grant_count = site.data.publications.grants | size %}
-  {% assign project_items = site.data.projects.items %}
   <section class="homepage-section" id="publications">
     <div class="homepage-section__header">
       <div>
@@ -127,11 +131,7 @@ js:
         <h2>Selected Publications</h2>
         <p class="homepage-section__meta">{{ academic_works | where: "type", "journal" | size }} journal &middot; {{ academic_works | where: "type", "conference" | size }} conference &middot; {{ academic_works | where: "type", "preprint" | size }} preprint &middot; {{ grant_count }} grants</p>
       </div>
-      <div class="homepage-section__actions">
-        <a class="homepage-section__link" href="/publications/">All publications &rarr;</a>
-        <a class="homepage-section__link" href="https://orcid.org/0000-0003-0000-9630#cy-works" target="_blank" rel="noopener">ORCID &#8599;</a>
-        <a class="homepage-section__link" href="https://scholar.google.com/citations?hl=en&user=FaqCcFoAAAAJ" target="_blank" rel="noopener">Google Scholar &#8599;</a>
-      </div>
+      <a class="homepage-section__link" href="/publications/">All publications &rarr;</a>
     </div>
 
     {% include selected-publications.html language=page.language %}

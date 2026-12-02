@@ -1056,6 +1056,26 @@
       observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     }
 
+    var mobileToggle = root.querySelector('[data-map-mobile-toggle]');
+    if (mobileToggle) {
+      mobileToggle.addEventListener('click', function () {
+        var open = root.classList.toggle('is-mobile-open');
+        mobileToggle.setAttribute('aria-expanded', String(open));
+        var titleEl = mobileToggle.querySelector('.research-map__mobile-toggle-title');
+        if (titleEl) {
+          titleEl.textContent = lang === 'zh'
+            ? (open ? '收起论文引用星图' : '探索交互式论文星图')
+            : (open ? 'Hide citation orbit map' : 'Explore citation orbit map');
+        }
+        if (open) {
+          resize();
+          ensureAnimating();
+        } else {
+          stopAnimating();
+        }
+      });
+    }
+
     if (window.IntersectionObserver) {
       var io = new IntersectionObserver(function (entries) {
         if (!entries || !entries.length) return;

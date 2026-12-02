@@ -2,12 +2,13 @@
 common-css:
   - "/assets/css/fonts.css"
 ---
-
+{% assign active_lang = page.language | default: site.language | default: 'en' %}
 <!DOCTYPE html>
-<html lang="{{ page.language | default: site.language | default: 'en' }}">
+<html lang="{{ active_lang }}">
 {% include head.html %}
 
 <body>
+  <a class="skip-link" href="#main-content">{% if active_lang == "zh" %}跳到主要内容{% else %}Skip to main content{% endif %}</a>
 
   {% include gtm_body.html %}
 

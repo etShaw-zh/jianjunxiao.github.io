@@ -79,7 +79,7 @@ show-avatar: false
           <li>
             <span class="about-timeline__period">Sep 2020 &ndash; Jun 2023</span>
             <p class="about-timeline__role">M.S. in Educational Technology</p>
-            <p class="about-timeline__org">Beijing Normal University &middot; Beijing</p>
+            <p class="about-timeline__org">Beijing Normal University &middot; Research Centre of Distance Education, Beijing</p>
           </li>
           <li>
             <span class="about-timeline__period">Sep 2014 &ndash; Jun 2018</span>
@@ -99,13 +99,13 @@ show-avatar: false
           </li>
           <li>
             <span class="about-timeline__period">Aug 2023</span>
-            <p class="about-timeline__role">Team Lead &middot; iFLYTEK Spark Training Camp</p>
-            <p class="about-timeline__org">Led a 6-member team in evaluating Spark LLM 2.5 and developing the Spark Shopping plugin (Bronze Award).</p>
+            <p class="about-timeline__role">Team Lead</p>
+            <p class="about-timeline__org">iFLYTEK Spark Training Camp &middot; Led a 6-member team in evaluating Spark LLM 2.5 and developing the Spark Shopping plugin (Bronze Award).</p>
           </li>
           <li>
             <span class="about-timeline__period">Sep 2021 &ndash; Jan 2022</span>
-            <p class="about-timeline__role">Teaching Assistant &middot; Data Management and Analysis</p>
-            <p class="about-timeline__org">Undergraduate Public Restricted Course (35 students), Beijing Normal University.</p>
+            <p class="about-timeline__role">Teaching Assistant</p>
+            <p class="about-timeline__org">Data Management and Analysis, BNU &middot; Undergraduate public elective course (35 students).</p>
           </li>
         </ol>
       </div>
@@ -115,41 +115,39 @@ show-avatar: false
   <section class="about-section" id="service">
     <div class="about-two-col">
       <div>
-        <h2 class="about-col__title">Academic Service &amp; Honors</h2>
-        <div class="about-service-block">
-          <p class="about-service-block__label">Community &amp; Editorial</p>
-          <p class="about-service-block__text">
-            Nominee, SoLAR Executive Committee Student Member (2026) &middot; Editorial Board Member, <a href="https://ojs.bonfuturepress.com/index.php/CETR/editorial_board#:~:text=Xiao%20Jianjun" target="_blank" rel="noopener">Contemporary Education and Teaching Research</a> (2025).
-          </p>
-        </div>
-        <div class="about-service-block">
-          <p class="about-service-block__label">Selected Recognition</p>
-          {% assign recognitions = site.data.news | where_exp: "n", "n.recognition_en" | sort: "date" | reverse %}
-          <p class="about-service-block__text">
-            {%- for r in recognitions -%}
-              <a href="/life/#news-{{ r.date }}-{{ r.order }}">{{ r.recognition_en }}</a> ({{ r.date | slice: 0, 4 }}){% unless forloop.last %} &middot; {% endunless %}
-            {%- endfor -%}
-          </p>
-        </div>
+        <h2 class="about-col__title">Community &amp; Editorial</h2>
+        <p class="about-service-block__text">
+          Nominee, SoLAR Executive Committee Student Member (2026) &middot; Editorial Board Member, <a href="https://ojs.bonfuturepress.com/index.php/CETR/editorial_board#:~:text=Xiao%20Jianjun" target="_blank" rel="noopener">Contemporary Education and Teaching Research</a> (2025).
+        </p>
       </div>
 
-      {% if orcid_peer_reviews and orcid_peer_reviews.journals and orcid_peer_reviews.journals.size > 0 %}
       <div>
-        <h2 class="about-col__title" id="peer-review">Peer Review ({{ orcid_peer_reviews.review_count }} Reviews &middot; {{ orcid_peer_reviews.journal_count | default: orcid_peer_reviews.journals.size }} Journals)</h2>
-        <ul class="about-review-pills">
-          {% for journal in orcid_peer_reviews.journals %}
-            <li>
-              <a class="chip service-pill" href="{{ journal.url }}" target="_blank" rel="noopener">
-                <span class="service-pill__label">{{ journal.title }}</span>
-                <span class="chip__count">{{ journal.review_count }}</span>
-              </a>
-            </li>
-          {% endfor %}
-        </ul>
+        <h2 class="about-col__title">Selected Recognition</h2>
+        {% assign recognitions = site.data.news | where_exp: "n", "n.recognition_en" | sort: "date" | reverse %}
+        <p class="about-service-block__text">
+          {%- for r in recognitions -%}
+            <a href="/life/#news-{{ r.date }}-{{ r.order }}">{{ r.recognition_en }}</a> ({{ r.date | slice: 0, 4 }}){% unless forloop.last %} &middot; {% endunless %}
+          {%- endfor -%}
+        </p>
       </div>
-      {% endif %}
     </div>
   </section>
+
+  {% if orcid_peer_reviews and orcid_peer_reviews.journals and orcid_peer_reviews.journals.size > 0 %}
+  <section class="about-section" id="peer-review">
+    <h2 class="about-col__title">Peer Review ({{ orcid_peer_reviews.review_count }} Reviews &middot; {{ orcid_peer_reviews.journal_count | default: orcid_peer_reviews.journals.size }} Journals)</h2>
+    <ul class="about-review-list">
+      {% for journal in orcid_peer_reviews.journals %}
+        <li>
+          <a class="about-review-row" href="{{ journal.url }}" target="_blank" rel="noopener">
+            <span class="about-review-row__name">{{ journal.title }}</span>
+            <span class="about-review-row__count">{{ journal.review_count }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 
   <section class="about-section about-section--climbers" id="climbers">
     <figure class="about-climbers">

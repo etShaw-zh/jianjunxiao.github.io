@@ -79,7 +79,7 @@ show-avatar: false
           <li>
             <span class="about-timeline__period">2020.09 &ndash; 2023.06</span>
             <p class="about-timeline__role">教育技术学 &middot; 理学硕士</p>
-            <p class="about-timeline__org">北京师范大学，北京</p>
+            <p class="about-timeline__org">北京师范大学教育学部 &middot; 远程教育研究中心，北京</p>
           </li>
           <li>
             <span class="about-timeline__period">2014.09 &ndash; 2018.06</span>
@@ -99,13 +99,13 @@ show-avatar: false
           </li>
           <li>
             <span class="about-timeline__period">2023.08</span>
-            <p class="about-timeline__role">小组负责人 &middot; 科大讯飞星火训练营</p>
-            <p class="about-timeline__org">带领 6 人团队完成星火大模型 2.5 能力评测与购物助手插件开发，获训练营与创新竞赛三等奖。</p>
+            <p class="about-timeline__role">小组负责人</p>
+            <p class="about-timeline__org">科大讯飞星火训练营 &middot; 带领 6 人团队完成星火大模型 2.5 能力评测与购物助手插件开发，获训练营与创新竞赛三等奖。</p>
           </li>
           <li>
             <span class="about-timeline__period">2021.09 &ndash; 2022.01</span>
-            <p class="about-timeline__role">教学助理 &middot; 《数据管理与分析》</p>
-            <p class="about-timeline__org">北京师范大学本科公共限选课（35 名学生）。</p>
+            <p class="about-timeline__role">教学助理</p>
+            <p class="about-timeline__org">北京师范大学《数据管理与分析》 &middot; 本科公共限选课（35 名学生）。</p>
           </li>
         </ol>
       </div>
@@ -115,41 +115,39 @@ show-avatar: false
   <section class="about-section" id="service">
     <div class="about-two-col">
       <div>
-        <h2 class="about-col__title">学术服务与荣誉</h2>
-        <div class="about-service-block">
-          <p class="about-service-block__label">学术兼职与编委</p>
-          <p class="about-service-block__text">
-            SoLAR Executive Committee 学生委员候选人（2026） &middot; 《<a href="https://ojs.bonfuturepress.com/index.php/CETR/editorial_board#:~:text=Xiao%20Jianjun" target="_blank" rel="noopener">Contemporary Education and Teaching Research</a>》编委（2025）。
-          </p>
-        </div>
-        <div class="about-service-block">
-          <p class="about-service-block__label">代表获奖与入选</p>
-          {% assign recognitions = site.data.news | where_exp: "n", "n.recognition_zh" | sort: "date" | reverse %}
-          <p class="about-service-block__text">
-            {%- for r in recognitions -%}
-              <a href="/zh/life/#news-{{ r.date }}-{{ r.order }}">{{ r.recognition_zh }}</a>（{{ r.date | slice: 0, 4 }}）{% unless forloop.last %} &middot; {% endunless %}
-            {%- endfor -%}
-          </p>
-        </div>
+        <h2 class="about-col__title">学术兼职与编委</h2>
+        <p class="about-service-block__text">
+          SoLAR Executive Committee 学生委员候选人（2026） &middot; 《<a href="https://ojs.bonfuturepress.com/index.php/CETR/editorial_board#:~:text=Xiao%20Jianjun" target="_blank" rel="noopener">Contemporary Education and Teaching Research</a>》编委（2025）。
+        </p>
       </div>
 
-      {% if orcid_peer_reviews and orcid_peer_reviews.journals and orcid_peer_reviews.journals.size > 0 %}
       <div>
-        <h2 class="about-col__title" id="peer-review">国际期刊审稿（{{ orcid_peer_reviews.review_count }} 次 &middot; {{ orcid_peer_reviews.journal_count | default: orcid_peer_reviews.journals.size }} 刊）</h2>
-        <ul class="about-review-pills">
-          {% for journal in orcid_peer_reviews.journals %}
-            <li>
-              <a class="chip service-pill" href="{{ journal.url }}" target="_blank" rel="noopener">
-                <span class="service-pill__label">{{ journal.title }}</span>
-                <span class="chip__count">{{ journal.review_count }}</span>
-              </a>
-            </li>
-          {% endfor %}
-        </ul>
+        <h2 class="about-col__title">代表获奖与入选</h2>
+        {% assign recognitions = site.data.news | where_exp: "n", "n.recognition_zh" | sort: "date" | reverse %}
+        <p class="about-service-block__text">
+          {%- for r in recognitions -%}
+            <a href="/zh/life/#news-{{ r.date }}-{{ r.order }}">{{ r.recognition_zh }}</a>（{{ r.date | slice: 0, 4 }}）{% unless forloop.last %} &middot; {% endunless %}
+          {%- endfor -%}
+        </p>
       </div>
-      {% endif %}
     </div>
   </section>
+
+  {% if orcid_peer_reviews and orcid_peer_reviews.journals and orcid_peer_reviews.journals.size > 0 %}
+  <section class="about-section" id="peer-review">
+    <h2 class="about-col__title">国际期刊审稿（{{ orcid_peer_reviews.review_count }} 次 &middot; {{ orcid_peer_reviews.journal_count | default: orcid_peer_reviews.journals.size }} 刊）</h2>
+    <ul class="about-review-list">
+      {% for journal in orcid_peer_reviews.journals %}
+        <li>
+          <a class="about-review-row" href="{{ journal.url }}" target="_blank" rel="noopener">
+            <span class="about-review-row__name">{{ journal.title }}</span>
+            <span class="about-review-row__count">{{ journal.review_count }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 
   <section class="about-section about-section--climbers" id="climbers">
     <figure class="about-climbers">

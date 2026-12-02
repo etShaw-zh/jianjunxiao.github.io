@@ -22,6 +22,11 @@ js:
 {% assign paper_citations = site.data.paper_citations %}
 {% assign total_citations = paper_citations.total_citations | default: 171 %}
 {% assign paper_count = paper_citations.paper_count | default: 19 %}
+{% assign citation_sync = paper_citations.last_synced_at | default: orcid_work_stats.last_synced_at %}
+{% assign all_works = site.data.publications.items %}
+{% assign academic_works = all_works | where_exp: "w", "w.type != 'software'" %}
+{% assign grant_count = site.data.publications.grants | size %}
+{% assign project_items = site.data.projects.items %}
 
 <div class="homepage-shell">
   <section class="homepage-hero homepage-hero--map" id="map">
@@ -65,6 +70,9 @@ js:
         </dl>
         <div class="homepage-metrics__footer">
           <a href="#publications">查看代表研究 &darr;</a>
+          {% if citation_sync %}
+            <span class="homepage-metrics__note">ORCID 含软件与专利 &middot; 同步于 {{ citation_sync | date: "%Y-%m-%d" }}</span>
+          {% endif %}
         </div>
       </div>
     </div>
@@ -116,10 +124,6 @@ js:
     </ul>
   </section>
 
-  {% assign all_works = site.data.publications.items %}
-  {% assign academic_works = all_works | where_exp: "w", "w.type != 'software'" %}
-  {% assign grant_count = site.data.publications.grants | size %}
-  {% assign project_items = site.data.projects.items %}
   <section class="homepage-section" id="publications">
     <div class="homepage-section__header">
       <div>
@@ -127,11 +131,7 @@ js:
         <h2>精选论文</h2>
         <p class="homepage-section__meta">期刊 {{ academic_works | where: "type", "journal" | size }} 篇 &middot; 会议 {{ academic_works | where: "type", "conference" | size }} 篇 &middot; 预印本 {{ academic_works | where: "type", "preprint" | size }} 篇 &middot; 基金 {{ grant_count }} 项</p>
       </div>
-      <div class="homepage-section__actions">
-        <a class="homepage-section__link" href="/zh/publications/">全部论文 &rarr;</a>
-        <a class="homepage-section__link" href="https://orcid.org/0000-0003-0000-9630#cy-works" target="_blank" rel="noopener">ORCID &#8599;</a>
-        <a class="homepage-section__link" href="https://scholar.google.com/citations?hl=zh-CN&user=FaqCcFoAAAAJ" target="_blank" rel="noopener">Google Scholar &#8599;</a>
-      </div>
+      <a class="homepage-section__link" href="/zh/publications/">全部论文 &rarr;</a>
     </div>
 
     {% include selected-publications.html language=page.language %}
