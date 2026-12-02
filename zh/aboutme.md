@@ -117,7 +117,7 @@ show-avatar: false
       <div>
         <h2 class="about-col__title">学术兼职与编委</h2>
         <p class="about-service-block__text">
-          SoLAR Executive Committee 学生委员候选人（2026） &middot; 《<a href="https://ojs.bonfuturepress.com/index.php/CETR/editorial_board#:~:text=Xiao%20Jianjun" target="_blank" rel="noopener">Contemporary Education and Teaching Research</a>》编委（2025）。
+          国际学习分析研究学会（SoLAR）执行委员会学生委员候选人（2026） &middot; 《<a href="https://ojs.bonfuturepress.com/index.php/CETR/editorial_board#:~:text=Xiao%20Jianjun" target="_blank" rel="noopener">Contemporary Education and Teaching Research</a>》编委（2025）。
         </p>
       </div>
 

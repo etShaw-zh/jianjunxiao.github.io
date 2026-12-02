@@ -6,10 +6,10 @@
   title_en: Guest speaker at UIBE's AI for Science forum
   title_zh: 在对外经济贸易大学的 AI for Science 分论坛作特邀分享
   body_en: I was invited as a guest speaker at the "AI for Science" sub-forum of the 2026 Graduate Youth Growth and Development Forum at the University of International Business and Economics (UIBE), sharing practical human–AI collaborative research workflows and reflecting on why research taste, independent judgment, and scholarly dialogue cannot be outsourced to AI.
-  body_zh: 我受对外经济贸易大学研究生会邀请，作为特邀嘉宾出席“新时代 新梦想 新力量”研究生青年成长发展论坛（2026）“AI For Science”分论坛，围绕人机协同科研工作流与工具链实践展开分享，并探讨了 AI 时代科研审美、独立判断与学术对话的不可替代性。
+  body_zh: 我受对外经济贸易大学研究生会邀请，作为特邀嘉宾出席“新时代 新梦想 新力量”研究生青年成长发展论坛（2026）“AI for Science”分论坛，围绕人机协同科研工作流与工具链实践展开分享，并探讨了 AI 时代科研审美、独立判断与学术对话的不可替代性。
   image: /assets/img/photos/2026/UIBE-AI4Science.jpg
   image_alt_en: Selected slides from the invited talk on AI for Science at UIBE
-  image_alt_zh: 在对外经济贸易大学 AI For Science 分论坛的分享课件节选
+  image_alt_zh: 在对外经济贸易大学 AI for Science 分论坛的分享课件节选
   image_width: 700px
   category: academic
 - date: 2026-08
@@ -20,7 +20,7 @@
   order: 2
   title_en: A Young Scholar Award at Cambridge
   title_zh: 在剑桥大学获青年学者奖
-  body_en: I presented my research about Human-AI dialogues learning at Wolfson College, University of Cambridge, and was honored to receive the Young Scholar Award.
+  body_en: I presented my research on human–AI dialogic learning at Wolfson College, University of Cambridge, and was honored to receive the Young Scholar Award.
   body_zh: 我在剑桥大学沃尔夫森学院汇报关于人机对话学习的研究工作，并获颁青年学者奖。
   links:
   - label_en: LinkedIn update
@@ -40,7 +40,7 @@
   title_en: LAK2026 in Bergen
   title_zh: LAK2026 卑尔根之行
   body_en: I spent a fulfilling week in Bergen, Norway, attending the LAK2026 conference. I was honored to participate in the Doctoral Consortium and share our research work through both an oral presentation and a poster session.
-  body_zh: 我在挪威卑尔根参加 LAK2026，并在 Doctoral Consortium 与海报环节分享研究工作。
+  body_zh: 我在挪威卑尔根参加 LAK2026，入选博士生论坛，并完成口头报告与海报展示。
   links:
   - label_en: LinkedIn update
     label_zh: LinkedIn 动态
@@ -56,7 +56,7 @@
   title_en: SoLAR Executive Committee nomination
   title_zh: 获 SoLAR 执委会学生委员提名
   body_en: Delighted to share that I’ve been nominated as a candidate for the SoLAR Executive Committee Student Member.
-  body_zh: 我很荣幸被提名为 SoLAR Executive Committee Student Member 候选人。
+  body_zh: 很荣幸入选国际学习分析研究学会（SoLAR）执行委员会学生委员候选人。
   links:
   - label_en: Nominees announcement
     label_zh: 提名公告
@@ -74,7 +74,7 @@
   recognition_en: "Bronze Award & Feishu Special Award, Global Digital Intelligence Education Innovation Competition"
   recognition_zh: "第二届全球数字智能教育创新大赛（AI for Learning 赛道）铜奖 · 飞书专项奖"
   title_zh: AI for Learning 竞赛
-  body_en: 'I participated in the 2nd Global Digital Intelligence Education Innovation Competition (AI for Learning Track), and my project "DWZH: An AI-Based Co-Construction and Sharing Platform for University Major Learning Experiences" received the Bronze Award and the Feishu Special Award.'
+  body_en: I participated in the 2nd Global Digital Intelligence Education Innovation Competition (AI for Learning Track), where our project—an AI-powered collaborative platform for sharing university major learning experiences—received the Bronze Award and the Feishu Special Award.
   body_zh: 我参加了第二届全球数字智能教育创新大赛（AI for Learning 赛道），项目“多维智汇：基于 AI 的专业学习经验共建共享平台”获得铜奖和飞书专项奖。
   links:
   - label_en: Competition coverage
@@ -92,8 +92,8 @@
   recognition_en: "First Prize, AI-Empowered Online Teaching Innovation Competition"
   recognition_zh: "AI 赋能在线教学创新大赛一等奖"
   title_zh: cMOOC 平台获奖
-  body_en: I participated in the AI Empowered Online Teaching Innovation Competition on behalf of my team, and our project "cMOOC — The Third-Generation Online Learning Platform" was awarded First Prize. The award ceremony was held at the China National Convention Center II, and highlights from the final round were broadcast on China Education Television (CETV).
-  body_zh: 我代表团队参加 AI 赋能在线教学创新大赛，项目“cMOOC——第三代在线学习平台”获一等奖。颁奖典礼在国家会议中心Ⅱ举行，决赛精彩片段也在中国教育电视台（CETV）播出。
+  body_en: I participated in the AI-Empowered Online Teaching Innovation Competition on behalf of my team, and our project "cMOOC — The Third-Generation Online Learning Platform" was awarded First Prize. The award ceremony was held at the China National Convention Center II, and highlights from the final round were broadcast on China Education Television (CETV).
+  body_zh: 我代表团队参加 AI 赋能在线教学创新大赛，项目“cMOOC——第三代在线学习平台”获一等奖。颁奖典礼在国家会议中心二期举行，决赛精彩片段也在中国教育电视台（CETV）播出。
   links:
   - label_en: Award report
     label_zh: 获奖报道
@@ -112,7 +112,7 @@
   title_zh: 中国高等教育学会学习科学研究分会 2025 年学术年会优秀论文
   body_en: >-
     The paper "Impact of Technological Affordances on cMOOC Learners' Knowledge Creation:
-    Integrating Heterogeneous Network & Group Discourse Analysis", co-authored with Wang, C.,
+    Integrating Heterogeneous Network & Group Discourse Analysis", co-authored with Cixiao Wang,
     received the Best Paper award at the 2025 Annual Conference of the Learning Sciences
     Branch of the Chinese Association of Higher Education (CAHE).
   body_zh: 我与王辞晓合作的论文《技术可供性对 cMOOC 学习者知识创造的影响研究——整合异质交互网络分析与群体交流分析方法》获中国高等教育学会学习科学研究分会 2025 年学术年会优秀论文。
@@ -144,9 +144,9 @@
 - date: 2025-06
   talk: "2025-06"
   order: 8
-  title_en: Opening a teaching competition's training session
-  title_zh: 为教学创新大赛的赛前培训作报告
-  body_en: At the pre-competition training session for the AI-Empowered Online Teaching Innovation Competition held at Beijing Institute of Graphic Communication, I was invited to deliver a keynote presentation covering in-depth analysis of intelligent online learning platforms.
+  title_en: Pre-competition training talk on intelligent learning platforms
+  title_zh: 受邀为教学创新大赛赛前培训作报告
+  body_en: At the pre-competition training session for the AI-Empowered Online Teaching Innovation Competition held at Beijing Institute of Graphic Communication, I was invited to deliver a keynote talk offering an in-depth analysis of intelligent online learning platforms.
   body_zh: 在北京印刷学院举办的“AI 赋能在线教学创新大赛”赛前培训会上，我受邀作题为“智能在线学习平台深度解析”的专题报告。
   links:
   - label_en: Report 1
@@ -166,14 +166,14 @@
   order: 9
   title_en: Presenting at BNU's doctoral interdisciplinary forum
   title_zh: 在北师大博士生交叉创新论坛分享
-  body_en: At the 2025 Doctoral Interdisciplinary Innovation Forum held at Beijing Normal University's Changping Campus, I served as the project lead representative and presented research findings and interdisciplinary research experiences on the topic "Automatic Assessment and Improvement Path of cMOOC Learners' Interaction Level Based on Dual Networks."
+  body_en: At the 2025 Doctoral Interdisciplinary Innovation Forum held at Beijing Normal University's Changping Campus, representing project leads, I presented findings and reflections from our interdisciplinary research on "Automatic Assessment and Improvement Path of cMOOC Learners' Interaction Level Based on Dual Networks."
   body_zh: 在北京师范大学昌平校园举办的 2025 年博士生交叉创新论坛上，我作为项目主持人代表分享了“基于双重网络的 cMOOC 学习者交互水平自动评估及提升路径研究”的研究成果和跨学科研究经验。
   links:
   - label_en: Forum coverage
     label_zh: 论坛报道
     url: https://mp.weixin.qq.com/s/Xtt5sTwvtkRSr_ehQaxlyw#:~:text=%E5%8C%97%E4%BA%AC%E5%B8%88%E8%8C%83%E5%A4%A7%E5%AD%A6%E6%95%99%E8%82%B2%E5%AD%A6%E9%83%A8%E5%8D%9A%E5%A3%AB%E7%94%9F%E8%82%96%E5%BB%BA%E5%86%9B%E4%BD%9C%E4%B8%BA%E9%A1%B9%E7%9B%AE%E4%B8%BB%E6%8C%81%E4%BA%BA%E4%BB%A3%E8%A1%A8%E4%BB%A5%E2%80%9C%E5%9F%BA%E4%BA%8E%E5%8F%8C%E9%87%8D%E7%BD%91%E7%BB%9C%E7%9A%84cMOOC%E5%AD%A6%E4%B9%A0%E8%80%85%E4%BA%A4%E4%BA%92%E6%B0%B4%E5%B9%B3%E8%87%AA%E5%8A%A8%E8%AF%84%E4%BC%B0%E5%8F%8A%E6%8F%90%E5%8D%87%E8%B7%AF%E5%BE%84%E7%A0%94%E7%A9%B6%E2%80%9D%E4%B8%BA%E4%B8%BB%E9%A2%98%E5%88%86%E4%BA%AB%E4%BA%86%E7%BB%93%E9%A1%B9%E9%A1%B9%E7%9B%AE%E7%9A%84%E7%A0%94%E7%A9%B6%E6%88%90%E6%9E%9C%E4%B8%8E%E8%B7%A8%E5%AD%A6%E7%A7%91%E7%A0%94%E7%A9%B6%E7%BB%8F%E9%AA%8C
   image: /assets/img/photos/2025/55185DBD-7488-4C12-8C13-810210EEDE4D_1_105_c.jpeg
-  image_alt_en: Project lead representative and presented research findings
+  image_alt_en: Presenting research findings as a project lead representative
   image_alt_zh: 项目主持人代表分享研究成果
   image_height: 400px
   image_width: 550px
@@ -197,7 +197,7 @@
   order: 11
   title_en: Beijing Marathon volunteering
   title_zh: 北京马拉松志愿服务
-  body_en: In November 2023, I volunteered at the Beijing Marathon, providing post-run stretching services. I'd already received professional training in stretching services before that.
+  body_en: In November 2023, I volunteered at the Beijing Marathon, providing post-race stretching support for runners, after completing professional training beforehand.
   body_zh: 2023 年 11 月，我在北京马拉松担任志愿者，为跑者提供赛后拉伸服务。此前我已经接受过相关专业培训。
   image: /assets/img/photos/marathon.jpg
   image_alt_en: Marathon volunteer
@@ -226,8 +226,8 @@
   order: 13
   title_en: iFLYTEK Spark Training Camp
   title_zh: 讯飞星火训练营
-  body_en: In August 2023, I attended the iFLYTEK Spark Training Camp in Hefei, where my team and I created an evaluation report on the iFLYTEK Spark large language model and developed a shopping assistance plugin, finishing third 🥉. I made new friends and grew personally.
-  body_zh: 2023 年 8 月，我在合肥参加讯飞星火训练营，和团队一起完成了讯飞星火大模型评测报告和购物助手插件开发，获得第三名 🥉。我也在过程中认识了新朋友。
+  body_en: In August 2023, I attended the iFLYTEK Spark Training Camp in Hefei, where my team and I produced an evaluation report on the iFLYTEK Spark large language model and developed a shopping assistant plugin, winning Third Prize. It was a rewarding experience working with new teammates.
+  body_zh: 2023 年 8 月，我在合肥参加讯飞星火训练营，和团队一起完成了讯飞星火大模型评测报告和购物助手插件开发，获得三等奖。在过程中也认识了很多新朋友。
   links:
   - label_en: Competition coverage
     label_zh: 赛事报道
@@ -240,10 +240,10 @@
   category: academic
 - date: 2023-06
   order: 14
-  title_en: MSc graduation
+  title_en: M.S. graduation
   title_zh: 硕士毕业
-  body_en: I've completed my MSc in Educational Technology at Beijing Normal University. The graduation ceremony was held at Fu Jen Catholic University, followed by a trip to Beibei Farm.
-  body_zh: 我已完成北京师范大学教育技术学硕士学业。毕业典礼在辅仁大学举行，之后还去了贝贝农场。
+  body_en: I completed my M.S. in Educational Technology at Beijing Normal University. The graduation ceremony was held at BNU's historic Furen Campus, followed by a trip to Beibei Farm.
+  body_zh: 2023 年 6 月，我完成了北京师范大学教育技术学硕士学业。毕业典礼在北师大辅仁校区举行，之后还去了贝贝农场。
   image: /assets/img/photos/graduate.jpg
   image_alt_en: Graduated
   image_alt_zh: 毕业
@@ -253,9 +253,9 @@
 - date: 2022-05
   order: 15
   title_en: Foot injury during pandemic restrictions
-  title_zh: 疫情期间脚伤
-  body_en: During the pandemic, our school implemented a closed management policy. I broke my foot playing badminton, but friends and colleagues were very supportive during my recovery.
-  body_zh: 疫情期间学校实施封闭管理，我打羽毛球时把脚弄伤了，但朋友和同事在康复期间给了我很多支持。
+  title_zh: 疫情期间脚部骨折
+  body_en: During the pandemic, the university was under campus-wide restrictions. I broke my foot playing badminton, and friends and colleagues were very supportive throughout my recovery.
+  body_zh: 疫情期间学校实施封闭管理，我打羽毛球时脚部骨折，朋友和同事在康复期间给了我很多支持。
   image: /assets/img/photos/injury.jpg
   image_alt_en: Injury
   image_alt_zh: 受伤
@@ -273,7 +273,7 @@
     label_zh: 半程马拉松
     url: https://en.wikipedia.org/wiki/Half_marathon
   image: /assets/img/photos/marathon-2020-01-01.jpg
-  image_alt_en: Finish the marathon for the first time
+  image_alt_en: Finishing my first half marathon
   image_alt_zh: 首次完赛
   image_height: 400px
   image_width: 400px

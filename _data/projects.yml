@@ -93,7 +93,7 @@ items:
     title_zh: cMOOC 小程序
     category_en: Platform
     category_zh: 平台
-    description_en: A WeChat miniprogram version of the cMOOC platform.
+    description_en: A WeChat Mini Program version of the cMOOC platform.
     description_zh: cMOOC 平台的微信小程序版本。
     media:
       type: image
@@ -107,10 +107,10 @@ items:
     category_en: Prototype
     category_zh: 应用原型
     description_en: >-
-      Large Language Models for Your Shopping. iFLYTEK Spark Training Camp
-      (2023.08, bronze), General Artificial Intelligence Innovation and
-      Application Competition (2023.11, bronze), Hefei, China.
-    description_zh: "面向购物场景的大语言模型助手。iFLYTEK Spark Training Camp（2023.08，🥉），通用人工智能创新与应用竞赛（2023.11，🥉），中国合肥。"
+      An LLM-powered shopping assistant developed for the iFLYTEK Spark Training
+      Camp (Aug 2023, Bronze Award) and the General AI Innovation & Application
+      Competition (Nov 2023, Bronze Award) in Hefei, China.
+    description_zh: "面向购物场景的大语言模型助手，获 2023 年 8 月科大讯飞星火训练营及 11 月通用人工智能创新与应用竞赛（合肥）铜奖。"
     media:
       type: video
       poster: /assets/img/photos/2024/08/sparkshopping-cover.jpg
@@ -166,7 +166,7 @@ items:
     category_zh: 科研工具
     description_en: >-
       A Zotero 7 plugin for AI-assisted systematic reviews: screen titles,
-      abstracts and full texts, extract coding into a Codebook, synthesise themes,
+      abstracts, and full texts, extract coding into a codebook, synthesize themes,
       and export PRISMA data, with every extracted value traceable to a
       highlighted quote.
     description_zh: "面向系统综述的 Zotero 7 插件：AI 辅助题录与全文筛选、按 Codebook 抽取编码、主题综合，并导出 PRISMA 数据，每个抽取结果都能回溯到原文高亮引文。"

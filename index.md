@@ -1,9 +1,9 @@
 ---
 layout: page
 title: Jianjun Xiao
-subtitle: PhD Candidate @ Beijing Normal University
+subtitle: Ph.D. Candidate @ Beijing Normal University
 share-title: "Jianjun Xiao (肖建军) | Learning Analytics & AI in Education, BNU"
-share-description: "PhD candidate at Beijing Normal University studying collaborative knowledge building with learning analytics and complex networks in cMOOCs and human–AI settings."
+share-description: "Ph.D. candidate at Beijing Normal University studying collaborative knowledge building with learning analytics and complex networks in cMOOCs and human–AI settings."
 language: en
 alternate-url: /zh/
 alternate-label: 中文
@@ -31,7 +31,7 @@ js:
 <div class="homepage-shell">
   <section class="homepage-hero homepage-hero--map" id="map">
     <div class="homepage-hero__copy">
-      <p class="homepage-eyebrow">PhD Candidate &middot; Faculty of Education, BNU</p>
+      <p class="homepage-eyebrow">Ph.D. Candidate &middot; Faculty of Education, BNU</p>
       <h1>Jianjun Xiao<span>肖建军</span></h1>
       <p class="homepage-hero__question">How does online discussion become collaborative knowledge?</p>
       <p class="homepage-hero__lead">Combining <strong>learning analytics</strong> and <strong>complex networks</strong> to model how groups build knowledge together, and designing <strong>human–AI collaborative systems</strong> that support online collaborative learning.</p>

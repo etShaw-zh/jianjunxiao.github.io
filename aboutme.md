@@ -2,8 +2,8 @@
 layout: page
 title: About me
 subtitle: Ph.D. Candidate @ Beijing Normal University
-share-title: "About Jianjun Xiao | PhD Candidate at Beijing Normal University"
-share-description: "Academic background, research interests, peer-review service, and awards of Jianjun Xiao, PhD candidate at Beijing Normal University."
+share-title: "About Jianjun Xiao | Ph.D. Candidate at Beijing Normal University"
+share-description: "Academic background, research interests, peer-review service, and awards of Jianjun Xiao, Ph.D. candidate at Beijing Normal University."
 language: en
 alternate-url: /zh/aboutme/
 alternate-label: 中文
