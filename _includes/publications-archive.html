@@ -92,7 +92,7 @@
   <section class="homepage-section">
     <div class="homepage-section__header">
       <div>
-        <h2>{% if archive_lang == 'zh' %}基金{% else %}Grants{% endif %}</h2>
+        <h2>{% if archive_lang == 'zh' %}科研项目与基金{% else %}Research Grants{% endif %}</h2>
       </div>
     </div>
 
@@ -134,4 +134,12 @@
     </div>
   </section>
   {% endif %}
+
+  <footer class="archive-footer">
+    {% if archive_lang == "zh" %}
+      <p>研究过程中研发的平台与开源工具见 <a href="/zh/projects/">系统与工具</a>；学术报告记录见 <a href="/zh/talk/">学术报告</a>。</p>
+    {% else %}
+      <p>Software platforms and open-source tools built in these studies are listed in <a href="/projects/">Systems &amp; Tools</a>. For presentations and lectures, see <a href="/talk/">Talks</a>.</p>
+    {% endif %}
+  </footer>
 </div>

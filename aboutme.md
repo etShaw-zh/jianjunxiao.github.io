@@ -20,7 +20,7 @@ show-avatar: false
       <p class="homepage-eyebrow">About &middot; Research Centre of Distance Education</p>
       <h1 class="about-hero__title">Jianjun Xiao <span>肖建军</span></h1>
       <p class="about-hero__bio">
-        I am a Ph.D. candidate in Internet Education at the <a href="https://rcde.bnu.edu.cn/" target="_blank" rel="noopener">Research Centre of Distance Education (RCDE)</a>, <strong>Beijing Normal University</strong>, advised by <a href="https://fe.bnu.edu.cn/pc/cms1info/resume/51/94" target="_blank" rel="noopener">Prof. Li Chen</a>. My research investigates how learners interact, collaborate, and co-construct knowledge in open online learning environments and human&ndash;AI collaborative settings.
+        I am a Ph.D. candidate in Internet Education at the <a href="https://rcde.bnu.edu.cn/" target="_blank" rel="noopener">Research Centre of Distance Education</a>, <strong>Beijing Normal University</strong>, advised by <a href="https://fe.bnu.edu.cn/pc/cms1info/resume/51/94" target="_blank" rel="noopener">Prof. Li Chen</a>. My research investigates how learners interact, collaborate, and co-construct knowledge in open online learning environments and human&ndash;AI collaborative settings.
       </p>
       <p class="about-hero__bio">
         Since 2019, I have designed and iterated China&rsquo;s first <a href="https://cmooc.bnu.edu.cn" target="_blank" rel="noopener">cMOOC platform</a> across nine course runs serving <strong>16,712+ learners</strong> and recording over <strong>1.2 million</strong> standardized learning behaviors. Methodologically, I integrate <strong>complex network modeling</strong>, <strong>natural language processing (NLP)</strong>, <strong>explainable AI</strong>, and <strong>design-based research (DBR)</strong>.
@@ -52,7 +52,7 @@ show-avatar: false
         </div>
         <div class="about-facts__row">
           <dt>Affiliation</dt>
-          <dd>RCDE &middot; BNU</dd>
+          <dd>Faculty of Education, BNU</dd>
         </div>
         <div class="about-facts__row">
           <dt>Advisor</dt>
@@ -69,12 +69,12 @@ show-avatar: false
   <section class="about-section" id="background">
     <div class="about-two-col">
       <div>
-        <div class="about-col__title">Education</div>
+        <h2 class="about-col__title">Education</h2>
         <ol class="about-timeline">
           <li>
             <span class="about-timeline__period">Sep 2023 &ndash; Jun 2027 (Expected)</span>
             <p class="about-timeline__role">Ph.D. Candidate in Internet Education</p>
-            <p class="about-timeline__org">Beijing Normal University &middot; Faculty of Education (RCDE), Beijing</p>
+            <p class="about-timeline__org">Beijing Normal University &middot; Research Centre of Distance Education, Beijing</p>
           </li>
           <li>
             <span class="about-timeline__period">Sep 2020 &ndash; Jun 2023</span>
@@ -90,7 +90,7 @@ show-avatar: false
       </div>
 
       <div>
-        <div class="about-col__title">Experience &amp; Teaching</div>
+        <h2 class="about-col__title">Experience &amp; Teaching</h2>
         <ol class="about-timeline">
           <li>
             <span class="about-timeline__period">Jan 2019 &ndash; Present</span>
@@ -115,7 +115,7 @@ show-avatar: false
   <section class="about-section" id="service">
     <div class="about-two-col">
       <div>
-        <div class="about-col__title">Academic Service &amp; Honors</div>
+        <h2 class="about-col__title">Academic Service &amp; Honors</h2>
         <div class="about-service-block">
           <p class="about-service-block__label">Community &amp; Editorial</p>
           <p class="about-service-block__text">
@@ -135,7 +135,7 @@ show-avatar: false
 
       {% if orcid_peer_reviews and orcid_peer_reviews.journals and orcid_peer_reviews.journals.size > 0 %}
       <div>
-        <div class="about-col__title" id="peer-review">Peer Review ({{ orcid_peer_reviews.review_count }} Reviews &middot; {{ orcid_peer_reviews.journal_count | default: orcid_peer_reviews.journals.size }} Journals)</div>
+        <h2 class="about-col__title" id="peer-review">Peer Review ({{ orcid_peer_reviews.review_count }} Reviews &middot; {{ orcid_peer_reviews.journal_count | default: orcid_peer_reviews.journals.size }} Journals)</h2>
         <ul class="about-review-pills">
           {% for journal in orcid_peer_reviews.journals %}
             <li>

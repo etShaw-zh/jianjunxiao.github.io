@@ -1,10 +1,10 @@
 ---
 layout: page
 language: en
-title: Projects
-share-title: "Projects | Jianjun Xiao — cMOOC Platform & AICodingOfficer"
-subtitle: Platforms, tools, and experiments I have designed and built — from a nine-run cMOOC platform to open-source AI coding assistants.
-share-description: "Explore Jianjun Xiao's projects including cMOOC Platform and AI-powered educational tools. Open-source software for learning analytics research."
+title: Systems & Tools
+share-title: "Systems & Tools | Jianjun Xiao — cMOOC Platform & AICodingOfficer"
+subtitle: Platforms, tools, and prototypes I have designed and built — from a nine-run cMOOC platform to open-source AI coding and systematic review tools.
+share-description: "Explore Jianjun Xiao's software platforms and research tools including the cMOOC Platform, AICodingOfficer, and Zotero Evidence for learning analytics."
 alternate-url: /zh/projects/
 alternate-label: 中文
 full-width: true

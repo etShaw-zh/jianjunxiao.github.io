@@ -33,19 +33,19 @@ js:
 
       <div class="homepage-social-bar" aria-label="Academic profiles and contact">
         <a class="homepage-icon-btn" href="https://scholar.google.com/citations?hl=en&user=FaqCcFoAAAAJ" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar">
-          <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+          {% include icon.html name="scholar" %}
         </a>
         <a class="homepage-icon-btn" href="https://orcid.org/0000-0003-0000-9630" target="_blank" rel="noopener" title="ORCID" aria-label="ORCID">
-          <i class="fab fa-orcid" aria-hidden="true"></i>
+          {% include icon.html name="orcid" %}
         </a>
         <a class="homepage-icon-btn" href="https://github.com/etShaw-zh" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
-          <i class="fab fa-github" aria-hidden="true"></i>
+          {% include icon.html name="github" %}
         </a>
-        <a class="homepage-icon-btn" href="https://linkedin.com/in/建军-肖-2947a6380" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
-          <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+        <a class="homepage-icon-btn" href="https://www.linkedin.com/in/%E5%BB%BA%E5%86%9B-%E8%82%96-2947a6380" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+          {% include icon.html name="linkedin" %}
         </a>
         <a class="homepage-icon-btn" href="mailto:jianjun.xiao@mail.bnu.edu.cn" title="Email" aria-label="Email">
-          <i class="fas fa-envelope" aria-hidden="true"></i>
+          {% include icon.html name="email" %}
         </a>
         <a class="homepage-button" href="/assets/pdf/Xiao_Jianjun_Resume_EN.pdf">Download CV</a>
       </div>
@@ -140,9 +140,9 @@ js:
   <section class="homepage-section" id="projects">
     <div class="homepage-section__header">
       <div>
-        <p class="homepage-eyebrow">04 / Built Systems &amp; Tools</p>
-        <h2>Featured Projects</h2>
-        <p class="homepage-section__meta">{{ project_items | size }} projects &middot; {{ project_items | map: "category_en" | uniq | size }} categories &middot; since {{ site.data.projects.since }}</p>
+        <p class="homepage-eyebrow">04 / Open-Source &amp; Platforms</p>
+        <h2>Systems &amp; Tools</h2>
+        <p class="homepage-section__meta">{{ project_items | size }} tools &amp; systems &middot; {{ project_items | map: "category_en" | uniq | size }} categories &middot; since {{ site.data.projects.since }}</p>
       </div>
       <a class="homepage-section__link" href="/projects/">View all &rarr;</a>
     </div>
@@ -172,15 +172,15 @@ js:
       <div class="contact-intro">
         <p class="homepage-eyebrow">05 / Connect</p>
         <h2>Get in Touch</h2>
-        <p class="contact-intro__desc">Open to research collaborations, invited talks, and peer review inquiries &middot; RCDE, Beijing Normal University.</p>
+        <p class="contact-intro__desc">Open to research collaborations, invited talks, and peer review inquiries &middot; Research Centre of Distance Education, Beijing Normal University.</p>
 
         <div class="contact-links">
           <a class="contact-chip" href="mailto:jianjun.xiao@mail.bnu.edu.cn"><span class="contact-chip__k">Email</span><span class="contact-chip__v">jianjun.xiao@mail.bnu.edu.cn</span></a>
           <a class="contact-chip" href="https://scholar.google.com/citations?hl=en&user=FaqCcFoAAAAJ" target="_blank" rel="noopener"><span class="contact-chip__k">Scholar</span><span class="contact-chip__v">Profile &#8599;</span></a>
           <a class="contact-chip" href="https://orcid.org/0000-0003-0000-9630" target="_blank" rel="noopener"><span class="contact-chip__k">ORCID</span><span class="contact-chip__v">0000-0003-0000-9630</span></a>
           <a class="contact-chip" href="https://github.com/etShaw-zh" target="_blank" rel="noopener"><span class="contact-chip__k">GitHub</span><span class="contact-chip__v">@etShaw-zh</span></a>
-          <a class="contact-chip" href="https://linkedin.com/in/建军-肖-2947a6380" target="_blank" rel="noopener"><span class="contact-chip__k">LinkedIn</span><span class="contact-chip__v">Profile &#8599;</span></a>
-          <a class="contact-chip" href="https://rcde.bnu.edu.cn/" target="_blank" rel="noopener"><span class="contact-chip__k">Lab</span><span class="contact-chip__v">RCDE &middot; BNU &#8599;</span></a>
+          <a class="contact-chip" href="https://www.linkedin.com/in/%E5%BB%BA%E5%86%9B-%E8%82%96-2947a6380" target="_blank" rel="noopener"><span class="contact-chip__k">LinkedIn</span><span class="contact-chip__v">Profile &#8599;</span></a>
+          <a class="contact-chip" href="https://rcde.bnu.edu.cn/" target="_blank" rel="noopener"><span class="contact-chip__k">Centre</span><span class="contact-chip__v">Distance Education, BNU &#8599;</span></a>
         </div>
 
         <div class="contact-cv-links">
@@ -195,7 +195,7 @@ js:
           <a class="visitor-map-card__link" href="https://info.flagcounter.com/hnzv" target="_blank" rel="noopener">Stats &#8599;</a>
         </div>
         <a class="visitor-map-card__frame" href="https://info.flagcounter.com/hnzv" target="_blank" rel="noopener">
-          <img src="https://s01.flagcounter.com/map/hnzv/size_l/txt_000000/border_CCCCCC/pageviews_1/viewers_3/flags_3/" loading="lazy" decoding="async" alt="Flag Counter visitor map">
+          <img src="https://s01.flagcounter.com/map/hnzv/size_l/txt_000000/border_CCCCCC/pageviews_1/viewers_3/flags_3/" width="450" height="211" loading="lazy" decoding="async" alt="Flag Counter visitor map">
         </a>
       </div>
     </div>

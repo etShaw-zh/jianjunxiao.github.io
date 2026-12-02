@@ -1,5 +1,6 @@
 {% assign active_language = page.language | default: site.language | default: "en" %}
 {% assign navigation_links = site.data.navigation[active_language] %}
+{% assign normalized_page_url = page.url | replace: 'index.html', '' %}
 {% if active_language == "zh" %}
   {% assign default_alternate_url = "/" %}
   {% assign default_alternate_label = "EN" %}
@@ -8,6 +9,7 @@
   {% assign brand_secondary = "Jianjun Xiao" %}
   {% assign theme_aria_label = "切换外观模式" %}
   {% assign theme_initial_label = "自动" %}
+  {% assign nav_toggle_label = "切换导航菜单" %}
 {% else %}
   {% assign default_alternate_url = "/zh/" %}
   {% assign default_alternate_label = "中文" %}
@@ -16,6 +18,7 @@
   {% assign brand_secondary = "肖建军" %}
   {% assign theme_aria_label = "Switch color appearance" %}
   {% assign theme_initial_label = "Auto" %}
+  {% assign nav_toggle_label = "Toggle navigation" %}
 {% endif %}
 {% assign alternate_url = page.alternate-url | default: default_alternate_url %}
 {% assign alternate_label = page.alternate-label | default: default_alternate_label %}
@@ -28,15 +31,24 @@
       <span class="site-brand__sub">/ {{ brand_secondary }}</span>
     </a>
 
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+    <div class="site-navbar__mobile-actions">
+      <a class="site-navbar__mobile-lang" href="{{ alternate_url | relative_url }}">{{ alternate_label }}</a>
+      <button class="navbar-toggler" type="button" data-nav-toggle aria-controls="main-navbar" aria-expanded="false" aria-label="{{ nav_toggle_label }}">
+        {% include icon.html name="menu" %}
+      </button>
+    </div>
 
     <div class="collapse navbar-collapse" id="main-navbar">
       <ul class="navbar-nav ml-auto align-items-xl-center">
         {%- for link in navigation_links -%}
+          {%- assign is_active = false -%}
+          {%- unless link.url contains '#' -%}
+            {%- if normalized_page_url == link.url -%}
+              {%- assign is_active = true -%}
+            {%- endif -%}
+          {%- endunless -%}
           <li class="nav-item">
-            <a class="nav-link" href="{{ link.url | relative_url }}">{{ link.label }}</a>
+            <a class="nav-link{% if is_active %} is-active{% endif %}" href="{{ link.url | relative_url }}"{% if is_active %} aria-current="page"{% endif %}>{{ link.label }}</a>
           </li>
         {%- endfor -%}
         <li class="nav-item site-navbar__control">
@@ -48,11 +60,11 @@
             aria-label="{{ theme_aria_label }}"
             title="{{ theme_aria_label }}"
           >
-            <i class="fas fa-circle-half-stroke theme-toggle__icon" data-theme-icon aria-hidden="true"></i>
+            {% include icon.html name="theme-auto" %}
             <span class="theme-toggle__label" data-theme-label>{{ theme_initial_label }}</span>
           </button>
         </li>
-        <li class="nav-item site-navbar__control">
+        <li class="nav-item site-navbar__control site-navbar__control--lang">
           <a class="nav-link language-switch" href="{{ alternate_url | relative_url }}">{{ alternate_label }}</a>
         </li>
       </ul>

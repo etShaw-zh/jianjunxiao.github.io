@@ -20,7 +20,7 @@ show-avatar: false
       <p class="homepage-eyebrow">关于我 &middot; 北京师范大学远程教育研究中心</p>
       <h1 class="about-hero__title">肖建军 <span>Jianjun Xiao</span></h1>
       <p class="about-hero__bio">
-        我是肖建军，现为<strong>北京师范大学</strong><a href="https://rcde.bnu.edu.cn/" target="_blank" rel="noopener">远程教育研究中心（RCDE）</a>互联网教育方向博士研究生，师从<a href="https://fe.bnu.edu.cn/pc/cms1info/resume/51/94" target="_blank" rel="noopener">陈丽教授</a>。我的研究聚焦于开放学习环境与人机协同场景下学习者的交互机制、协作问题解决与知识共创过程。
+        我是肖建军，现为<strong>北京师范大学</strong><a href="https://rcde.bnu.edu.cn/" target="_blank" rel="noopener">远程教育研究中心</a>互联网教育方向博士研究生，师从<a href="https://fe.bnu.edu.cn/pc/cms1info/resume/51/94" target="_blank" rel="noopener">陈丽教授</a>。我的研究聚焦于开放学习环境与人机协同场景下学习者的交互机制、协作问题解决与知识共创过程。
       </p>
       <p class="about-hero__bio">
         自 2019 年起，我主导国内首个 <a href="https://cmooc.bnu.edu.cn" target="_blank" rel="noopener">cMOOC 平台</a> 的设计与迭代研发，支撑 9 轮课程运行，累计服务 <strong>16,712+ 名学习者</strong>并采集超过 <strong>120 万条</strong>规范化学习行为记录。研究方法上结合<strong>复杂网络建模</strong>、<strong>自然语言处理（NLP）</strong>、<strong>可解释人工智能</strong>与<strong>基于设计的研究（DBR）</strong>。
@@ -52,7 +52,7 @@ show-avatar: false
         </div>
         <div class="about-facts__row">
           <dt>所属机构</dt>
-          <dd>北师大 RCDE</dd>
+          <dd>北师大教育学部</dd>
         </div>
         <div class="about-facts__row">
           <dt>导师</dt>
@@ -69,12 +69,12 @@ show-avatar: false
   <section class="about-section" id="background">
     <div class="about-two-col">
       <div>
-        <div class="about-col__title">教育背景</div>
+        <h2 class="about-col__title">教育背景</h2>
         <ol class="about-timeline">
           <li>
             <span class="about-timeline__period">2023.09 &ndash; 2027.06（预计）</span>
             <p class="about-timeline__role">互联网教育 &middot; 博士研究生</p>
-            <p class="about-timeline__org">北京师范大学教育学部 &middot; 远程教育研究中心（RCDE），北京</p>
+            <p class="about-timeline__org">北京师范大学教育学部 &middot; 远程教育研究中心，北京</p>
           </li>
           <li>
             <span class="about-timeline__period">2020.09 &ndash; 2023.06</span>
@@ -90,7 +90,7 @@ show-avatar: false
       </div>
 
       <div>
-        <div class="about-col__title">研发与教学经历</div>
+        <h2 class="about-col__title">研发与教学经历</h2>
         <ol class="about-timeline">
           <li>
             <span class="about-timeline__period">2019.01 &ndash; 至今</span>
@@ -115,7 +115,7 @@ show-avatar: false
   <section class="about-section" id="service">
     <div class="about-two-col">
       <div>
-        <div class="about-col__title">学术服务与荣誉</div>
+        <h2 class="about-col__title">学术服务与荣誉</h2>
         <div class="about-service-block">
           <p class="about-service-block__label">学术兼职与编委</p>
           <p class="about-service-block__text">
@@ -135,7 +135,7 @@ show-avatar: false
 
       {% if orcid_peer_reviews and orcid_peer_reviews.journals and orcid_peer_reviews.journals.size > 0 %}
       <div>
-        <div class="about-col__title" id="peer-review">国际期刊审稿（{{ orcid_peer_reviews.review_count }} 次 &middot; {{ orcid_peer_reviews.journal_count | default: orcid_peer_reviews.journals.size }} 刊）</div>
+        <h2 class="about-col__title" id="peer-review">国际期刊审稿（{{ orcid_peer_reviews.review_count }} 次 &middot; {{ orcid_peer_reviews.journal_count | default: orcid_peer_reviews.journals.size }} 刊）</h2>
         <ul class="about-review-pills">
           {% for journal in orcid_peer_reviews.journals %}
             <li>

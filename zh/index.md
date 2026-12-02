@@ -33,19 +33,19 @@ js:
 
       <div class="homepage-social-bar" aria-label="学术主页与联系方式">
         <a class="homepage-icon-btn" href="https://scholar.google.com/citations?hl=zh-CN&user=FaqCcFoAAAAJ" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar">
-          <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+          {% include icon.html name="scholar" %}
         </a>
         <a class="homepage-icon-btn" href="https://orcid.org/0000-0003-0000-9630" target="_blank" rel="noopener" title="ORCID" aria-label="ORCID">
-          <i class="fab fa-orcid" aria-hidden="true"></i>
+          {% include icon.html name="orcid" %}
         </a>
         <a class="homepage-icon-btn" href="https://github.com/etShaw-zh" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
-          <i class="fab fa-github" aria-hidden="true"></i>
+          {% include icon.html name="github" %}
         </a>
-        <a class="homepage-icon-btn" href="https://linkedin.com/in/建军-肖-2947a6380" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
-          <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+        <a class="homepage-icon-btn" href="https://www.linkedin.com/in/%E5%BB%BA%E5%86%9B-%E8%82%96-2947a6380" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+          {% include icon.html name="linkedin" %}
         </a>
         <a class="homepage-icon-btn" href="mailto:jianjun.xiao@mail.bnu.edu.cn" title="电子邮箱" aria-label="电子邮箱">
-          <i class="fas fa-envelope" aria-hidden="true"></i>
+          {% include icon.html name="email" %}
         </a>
         <a class="homepage-button" href="/assets/pdf/Xiao_Jianjun_Resume_CN.pdf">下载简历</a>
       </div>
@@ -140,9 +140,9 @@ js:
   <section class="homepage-section" id="projects">
     <div class="homepage-section__header">
       <div>
-        <p class="homepage-eyebrow">04 / 系统与工具</p>
-        <h2>代表项目</h2>
-        <p class="homepage-section__meta">{{ project_items | size }} 个项目 &middot; {{ project_items | map: "category_en" | uniq | size }} 个类别 &middot; 始于 {{ site.data.projects.since }}</p>
+        <p class="homepage-eyebrow">04 / 开源与平台</p>
+        <h2>系统与工具</h2>
+        <p class="homepage-section__meta">{{ project_items | size }} 项系统与工具 &middot; {{ project_items | map: "category_en" | uniq | size }} 个类别 &middot; 始于 {{ site.data.projects.since }}</p>
       </div>
       <a class="homepage-section__link" href="/zh/projects/">查看全部 &rarr;</a>
     </div>
@@ -179,8 +179,8 @@ js:
           <a class="contact-chip" href="https://scholar.google.com/citations?hl=zh-CN&user=FaqCcFoAAAAJ" target="_blank" rel="noopener"><span class="contact-chip__k">Scholar</span><span class="contact-chip__v">主页 &#8599;</span></a>
           <a class="contact-chip" href="https://orcid.org/0000-0003-0000-9630" target="_blank" rel="noopener"><span class="contact-chip__k">ORCID</span><span class="contact-chip__v">0000-0003-0000-9630</span></a>
           <a class="contact-chip" href="https://github.com/etShaw-zh" target="_blank" rel="noopener"><span class="contact-chip__k">GitHub</span><span class="contact-chip__v">@etShaw-zh</span></a>
-          <a class="contact-chip" href="https://linkedin.com/in/建军-肖-2947a6380" target="_blank" rel="noopener"><span class="contact-chip__k">LinkedIn</span><span class="contact-chip__v">主页 &#8599;</span></a>
-          <a class="contact-chip" href="https://rcde.bnu.edu.cn/" target="_blank" rel="noopener"><span class="contact-chip__k">机构</span><span class="contact-chip__v">北师大 RCDE &#8599;</span></a>
+          <a class="contact-chip" href="https://www.linkedin.com/in/%E5%BB%BA%E5%86%9B-%E8%82%96-2947a6380" target="_blank" rel="noopener"><span class="contact-chip__k">LinkedIn</span><span class="contact-chip__v">主页 &#8599;</span></a>
+          <a class="contact-chip" href="https://rcde.bnu.edu.cn/" target="_blank" rel="noopener"><span class="contact-chip__k">机构</span><span class="contact-chip__v">远程教育研究中心 &#8599;</span></a>
         </div>
 
         <div class="contact-cv-links">
@@ -195,7 +195,7 @@ js:
           <a class="visitor-map-card__link" href="https://info.flagcounter.com/hnzv" target="_blank" rel="noopener">详情 &#8599;</a>
         </div>
         <a class="visitor-map-card__frame" href="https://info.flagcounter.com/hnzv" target="_blank" rel="noopener">
-          <img src="https://s01.flagcounter.com/map/hnzv/size_l/txt_000000/border_CCCCCC/pageviews_1/viewers_3/flags_3/" loading="lazy" decoding="async" alt="Flag Counter 访客地图">
+          <img src="https://s01.flagcounter.com/map/hnzv/size_l/txt_000000/border_CCCCCC/pageviews_1/viewers_3/flags_3/" width="450" height="211" loading="lazy" decoding="async" alt="Flag Counter 访客地图">
         </a>
       </div>
     </div>

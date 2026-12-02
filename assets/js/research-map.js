@@ -26,9 +26,9 @@
         tealRgb: '78, 192, 204',
         ink: '#ece8dc',
         inkRgb: '236, 232, 220',
-        muted: '#8f8d84',
-        nodeFill: '#2a2d27',
-        nodeBorder: 'rgba(236, 232, 220, 0.55)',
+        muted: '#9c9a90',
+        nodeFill: '#50564c',
+        nodeBorder: 'rgba(236, 232, 220, 0.68)',
         ringStroke: 'rgba(236, 232, 220, 0.14)',
         ringStrokeStrong: 'rgba(236, 232, 220, 0.24)',
         axisStroke: 'rgba(236, 232, 220, 0.08)',
@@ -46,7 +46,7 @@
       tealRgb: '13, 116, 128',
       ink: '#232620',
       inkRgb: '35, 38, 32',
-      muted: '#6f746a',
+      muted: '#5d6259',
       nodeFill: '#2f322d',
       nodeBorder: 'rgba(35, 38, 32, 0.42)',
       ringStroke: 'rgba(35, 38, 32, 0.11)',
@@ -168,8 +168,8 @@
       title_en: 'Jianjun Xiao (肖建军)',
       title_zh: '肖建军 (Jianjun Xiao)',
       authors: lang === 'zh'
-        ? '北京师范大学教育学部 · 远程教育研究中心（RCDE）'
-        : 'Research Centre of Distance Education (RCDE), Faculty of Education, BNU',
+        ? '北京师范大学教育学部 · 远程教育研究中心'
+        : 'Research Centre of Distance Education, Faculty of Education, BNU',
       venue_en: items.length + ' papers across Learning Analytics, AI in Education, and Connectivist MOOCs.',
       venue_zh: '共收录 ' + items.length + ' 篇学术论文，聚焦学习分析、人工智能教育与联通主义 MOOC。',
       url: aboutUrl,
@@ -450,6 +450,7 @@
     }
 
     function drawOrbits(g) {
+      var ringLabelRects = [];
       ctx.save();
 
       ctx.strokeStyle = palette.axisStroke;
@@ -497,6 +498,9 @@
           ? String(ringYears[i])
           : CITATION_TIER_LABELS[lang][i];
         if (width >= 520 || i === 0 || i === count - 1) {
+          var lw = ctx.measureText(ringText).width + 8;
+          var lh = 14;
+          ringLabelRects.push({ x: labelPos.x - lw / 2, y: labelPos.y - 6 - lh / 2, w: lw, h: lh, owner: null });
           ctx.fillText(ringText, labelPos.x, labelPos.y - 6);
         }
       }
@@ -516,6 +520,7 @@
       }
 
       ctx.restore();
+      return ringLabelRects;
     }
 
     function drawOrbitalTrails(g) {
@@ -568,7 +573,7 @@
       ctx.restore();
     }
 
-    function drawNodes(time) {
+    function drawNodes(time, g, ringLabelRects) {
       var labelsToDraw = [];
       var sec = time * 0.001;
 
@@ -638,6 +643,20 @@
       });
 
       var placedRects = [];
+      // Reserve the center portrait + sun rays and ring year/tier labels as obstacles.
+      var avatarGuard = g.avatarR + 18;
+      placedRects.push({
+        x: g.cx - avatarGuard,
+        y: g.cy - avatarGuard,
+        w: avatarGuard * 2,
+        h: avatarGuard * 2,
+        owner: null
+      });
+      if (ringLabelRects && ringLabelRects.length) {
+        for (var rl = 0; rl < ringLabelRects.length; rl++) {
+          placedRects.push(ringLabelRects[rl]);
+        }
+      }
       // Treat every star body as an obstacle so labels never cover other stars.
       nodeStates.forEach(function (s) {
         if (s.alpha > 0.4) {
@@ -725,14 +744,29 @@
       ctx.clearRect(0, 0, width, height);
       var g = computeGeometry();
       drawAmbientDust(time);
-      drawOrbits(g);
+      var ringLabelRects = drawOrbits(g);
       drawOrbitalTrails(g);
       drawConstellationLines();
       drawCenterAvatar(g, time);
-      drawNodes(time);
+      drawNodes(time, g, ringLabelRects);
     }
 
     var rafId = null;
+    var inViewport = true;
+    var pageVisible = !document.hidden;
+
+    function shouldAnimate() {
+      return !reducedMotion && inViewport && pageVisible;
+    }
+
+    function stopAnimating() {
+      if (rafId != null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      lastFrameTime = null;
+    }
+
     function tick(time) {
       if (lastFrameTime === null) lastFrameTime = time;
       var dt = Math.min(0.05, Math.max(0, (time - lastFrameTime) * 0.001));
@@ -757,7 +791,7 @@
       });
 
       draw(time);
-      if (!reducedMotion) {
+      if (shouldAnimate()) {
         rafId = window.requestAnimationFrame(tick);
       } else {
         rafId = null;
@@ -765,6 +799,12 @@
     }
 
     function ensureAnimating() {
+      if (!shouldAnimate()) {
+        if (reducedMotion) {
+          draw(0);
+        }
+        return;
+      }
       if (rafId == null) {
         lastFrameTime = null;
         rafId = window.requestAnimationFrame(tick);
@@ -1015,6 +1055,22 @@
       });
       observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     }
+
+    if (window.IntersectionObserver) {
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries || !entries.length) return;
+        inViewport = entries[0].isIntersecting;
+        if (inViewport) ensureAnimating();
+        else stopAnimating();
+      }, { threshold: 0.01 });
+      io.observe(canvas);
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      pageVisible = !document.hidden;
+      if (pageVisible) ensureAnimating();
+      else stopAnimating();
+    });
 
     window.addEventListener('resize', resize);
     resize();

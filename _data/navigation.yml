@@ -1,22 +1,26 @@
 en:
-  - label: News
-    url: /#news
   - label: Publications
-    url: /#publications
-  - label: Projects
-    url: /#projects
-  - label: Contact
-    url: /#contact
+    url: /publications/
+  - label: Software
+    url: /projects/
+  - label: Talks
+    url: /talk/
+  - label: News
+    url: /life/
   - label: About
     url: /aboutme/
+  - label: Contact
+    url: /#contact
 zh:
-  - label: 动态
-    url: /zh/#news
   - label: 论文
-    url: /zh/#publications
-  - label: 项目
-    url: /zh/#projects
-  - label: 联系
-    url: /zh/#contact
+    url: /zh/publications/
+  - label: 研发
+    url: /zh/projects/
+  - label: 报告
+    url: /zh/talk/
+  - label: 动态
+    url: /zh/life/
   - label: 关于
     url: /zh/aboutme/
+  - label: 联系
+    url: /zh/#contact

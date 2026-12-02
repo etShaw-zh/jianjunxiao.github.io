@@ -236,6 +236,14 @@ exclude:
   - "*.docx"
   - assets/pdf/Xiao_Jianjun_Resume_CN.docx
   - assets/pdf/Xiao_Jianjun_Resume_EN.docx
+  - assets/css/bootstrap.min.css
+  - assets/css/bootstrap-social.css
+  - assets/css/beautifuljekyll.css
+  - assets/js/jquery-3.5.1.slim.min.js
+  - assets/js/popper.min.js
+  - assets/js/bootstrap.min.js
+  - assets/js/beautifuljekyll.js
+  - assets/example/
 
 plugins:
   - jekyll-sitemap

@@ -4,25 +4,24 @@ layout: null
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    {% if site.title %}
-    <title>{{ site.title | xml_escape }}</title>
-    {% endif %}
-    {% if site.rss-description %}
-    <description>{{ site.rss-description | xml_escape }}</description>
-    {% endif %}
+    <title>{{ site.title | xml_escape }} — Research News &amp; Updates</title>
+    <description>{{ site.description | default: site.rss-description | xml_escape }}</description>
     <link>{{ '' | absolute_url }}</link>
-    <atom:link href="{{ 'feed.xml' | absolute_url }}" rel="self" type="application/rss+xml" />
-    {% assign excerpt_length = site.excerpt_length | default: 50 %}
-    {% for post in site.posts limit:20 %}
+    <language>en-us</language>
+    <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+    <atom:link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml" />
+    {% assign feed_items = site.data.news | sort: "date" | reverse %}
+    {% for item in feed_items limit:20 %}
+      {% assign item_anchor = "news-" | append: item.date | append: "-" | append: item.order %}
+      {% assign item_url = "/life/#" | append: item_anchor | absolute_url %}
+      {% assign item_date_iso = item.date | append: "-01" %}
       <item>
-        <title>{{ post.title | xml_escape }}</title>
-        <description>
-          {% if post.subtitle %}{{ post.subtitle | xml_escape }} - {% endif %}
-          {{ post.content | strip_html | xml_escape | truncatewords: excerpt_length }}
-        </description>
-        <pubDate>{{ post.date | date: "%a, %d %b %Y %H:%M:%S %z" }}</pubDate>
-        <link>{{ post.url | absolute_url }}</link>
-        <guid isPermaLink="true">{{ post.url | absolute_url }}</guid>
+        <title>{{ item.title_en | xml_escape }}</title>
+        <description>{{ item.body_en | strip_html | xml_escape }}</description>
+        <pubDate>{{ item_date_iso | date_to_rfc822 }}</pubDate>
+        <link>{{ item_url }}</link>
+        <guid isPermaLink="true">{{ item_url }}</guid>
+        {% if item.category %}<category>{{ item.category | xml_escape }}</category>{% endif %}
       </item>
     {% endfor %}
   </channel>

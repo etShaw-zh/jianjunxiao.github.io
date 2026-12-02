@@ -167,15 +167,18 @@
           {{ item.body_en }}
         {% endif %}
       </div>
-      {% if item.links %}
+      {% if item.links or item.talk %}
         <div class="publication-item__meta">
-          {% for link in item.links %}
-            <a href="{{ link.url }}" target="_blank" rel="noopener">{% if include.language == 'zh' %}{{ link.label_zh }}{% else %}{{ link.label_en }}{% endif %}</a>{% unless forloop.last %}&nbsp;·&nbsp;{% endunless %}
-          {% endfor %}
+          {% if item.links %}
+            {% for link in item.links %}
+              <a href="{{ link.url }}" target="_blank" rel="noopener">{% if include.language == 'zh' %}{{ link.label_zh }}{% else %}{{ link.label_en }}{% endif %}</a>{% unless forloop.last %}&nbsp;·&nbsp;{% endunless %}
+            {% endfor %}
+          {% endif %}
+          {% if item.links and item.talk %}&nbsp;·&nbsp;{% endif %}
+          {% if item.talk %}
+            <a href="{{ talk_base | relative_url }}#{{ item.talk }}">{% if include.language == 'zh' %}学术档案 &rarr;{% else %}Talk archive &rarr;{% endif %}</a>
+          {% endif %}
         </div>
-      {% endif %}
-      {% if item.talk %}
-        <a class="news-item__talk" href="{{ talk_base | relative_url }}#{{ item.talk }}">{% if include.language == 'zh' %}学术档案 &rarr;{% else %}Talk archive &rarr;{% endif %}</a>
       {% endif %}
     </div>
     {% if item.image %}

@@ -1,26 +1,48 @@
+{% assign footer_lang = page.language | default: site.language | default: "en" %}
 {% assign citation_sync = site.data.paper_citations.last_synced_at | default: site.data.orcid_work_stats.last_synced_at %}
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <div class="site-footer__meta">
-      <span class="site-footer__brand">
-        {% if site.author %}{{ site.author }}{% endif %}
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <span class="site-footer__author">{% if footer_lang == "zh" %}肖建军{% else %}{{ site.author }}{% endif %}</span>
         {% if site.url-pretty %}
-          <span aria-hidden="true">&middot;</span>
-          <a href="{% if site.url-canonical %}{{ site.url-canonical }}{% else %}{{ '' | absolute_url }}{% endif %}">{{ site.url-pretty }}</a>
+          <span class="site-footer__sep" aria-hidden="true">&middot;</span>
+          <a class="site-footer__domain" href="{% if footer_lang == 'zh' %}{{ '/zh/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">{{ site.url-pretty }}</a>
         {% endif %}
-      </span>
-      <span class="site-footer__note">
-        &copy; {{ site.time | date: '%Y' }} &middot; Beijing Normal University
-      </span>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="{% if footer_lang == 'zh' %}页脚导航{% else %}Footer navigation{% endif %}">
+        {% if footer_lang == "zh" %}
+          <a href="{{ '/zh/publications/' | relative_url }}">论文</a>
+          <a href="{{ '/zh/projects/' | relative_url }}">研发</a>
+          <a href="{{ '/zh/talk/' | relative_url }}">报告</a>
+          <a href="{{ '/zh/life/' | relative_url }}">动态</a>
+          <a href="{{ '/zh/aboutme/' | relative_url }}">关于</a>
+          <a href="{{ '/feed.xml' | relative_url }}" title="RSS Feed (English)">RSS</a>
+        {% else %}
+          <a href="{{ '/publications/' | relative_url }}">Publications</a>
+          <a href="{{ '/projects/' | relative_url }}">Software</a>
+          <a href="{{ '/talk/' | relative_url }}">Talks</a>
+          <a href="{{ '/life/' | relative_url }}">News</a>
+          <a href="{{ '/aboutme/' | relative_url }}">About</a>
+          <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+        {% endif %}
+      </nav>
     </div>
 
-    <div class="site-footer__meta">
-      {% if site.social-network-links.ORCID %}
-        <span>ORCID {{ site.social-network-links.ORCID }}</span>
-      {% endif %}
-      {% if citation_sync %}
-        <span>Synced {{ citation_sync | date: "%Y-%m-%d" }}</span>
-      {% endif %}
+    <div class="site-footer__bottom">
+      <div class="site-footer__note">
+        &copy; {{ site.time | date: '%Y' }} &middot; {% if footer_lang == "zh" %}北京师范大学{% else %}Beijing Normal University{% endif %}
+      </div>
+
+      <div class="site-footer__meta">
+        {% if site.social-network-links.ORCID %}
+          <a class="site-footer__meta-link" href="https://orcid.org/{{ site.social-network-links.ORCID }}" target="_blank" rel="noopener">ORCID {{ site.social-network-links.ORCID }} <span aria-hidden="true">&#8599;</span></a>
+        {% endif %}
+        {% if citation_sync %}
+          <span class="site-footer__sync">{% if footer_lang == "zh" %}同步于{% else %}Synced{% endif %} <time datetime="{{ citation_sync | date: '%Y-%m-%d' }}">{{ citation_sync | date: "%Y-%m-%d" }}</time></span>
+        {% endif %}
+      </div>
     </div>
   </div>
 </footer>

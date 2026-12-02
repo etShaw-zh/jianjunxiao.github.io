@@ -33,8 +33,8 @@ items:
     title_zh: AICodingOfficer
     subtitle_en: AICO
     subtitle_zh: AICO
-    category_en: Application
-    category_zh: 应用
+    category_en: Research Tool
+    category_zh: 科研工具
     home_order: 2
     home_meta_en: "PyQt6 · Open Source · Win / macOS / Linux"
     home_meta_zh: "PyQt6 · 开源工具 · Win / macOS / Linux"
@@ -64,8 +64,8 @@ items:
   - key: facihub
     title_en: FaciHub
     title_zh: FaciHub
-    category_en: Research prototype
-    category_zh: 研究原型
+    category_en: Prototype
+    category_zh: 应用原型
     home_order: 3
     home_meta_en: "Human–AI Workflow · DBR · 2026"
     home_meta_zh: "人机协同工作流 · 基于设计的研究 · 2026"
@@ -105,7 +105,7 @@ items:
     title_en: Spark Shopping
     title_zh: Spark Shopping
     category_en: Prototype
-    category_zh: 原型
+    category_zh: 应用原型
     description_en: >-
       Large Language Models for Your Shopping. iFLYTEK Spark Training Camp
       (2023.08, bronze), General Artificial Intelligence Innovation and
@@ -124,8 +124,8 @@ items:
   - key: smart-learning-analysis
     title_en: Smart Learning Analysis System
     title_zh: 智慧线学习分析系统
-    category_en: Tool
-    category_zh: 工具
+    category_en: Research Tool
+    category_zh: 科研工具
     description_en: A real-time feedback questionnaire and analysis system.
     description_zh: 实时反馈问卷与分析系统。
     media:
@@ -136,12 +136,12 @@ items:
     links: []
 
   - key: bnu-etd-exporter
-    title_en: 小鸦PDF
+    title_en: BNU ETD Exporter
     title_zh: 小鸦PDF
-    subtitle_en: BNU ETD Exporter
+    subtitle_en: 小鸦PDF
     subtitle_zh: 北师大学位论文导出
-    category_en: Extension
-    category_zh: 扩展
+    category_en: Research Tool
+    category_zh: 科研工具
     description_en: >-
       A Chrome extension that turns Beijing Normal University degree theses into
       PDF in one click: it reads the title and author from the detail page, opens
@@ -162,8 +162,8 @@ items:
   - key: zotero-evidence
     title_en: Zotero Evidence
     title_zh: Zotero Evidence
-    category_en: Plugin
-    category_zh: 插件
+    category_en: Research Tool
+    category_zh: 科研工具
     description_en: >-
       A Zotero 7 plugin for AI-assisted systematic reviews: screen titles,
       abstracts and full texts, extract coding into a Codebook, synthesise themes,
