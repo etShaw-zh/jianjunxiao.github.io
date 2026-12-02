@@ -1475,8 +1475,12 @@ html[lang^="zh"] .rg-pub-entry__abstract {
 .rg-figures-bar {
   align-items: center;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   margin-bottom: 0.45rem;
+}
+
+.rg-figures-bar:has(.rg-figures-bar__controls[hidden]) {
+  display: none;
 }
 
 .rg-figures-bar__label {

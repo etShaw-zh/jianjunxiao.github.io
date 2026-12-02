@@ -5,8 +5,8 @@
   order: 1
   title_en: Guest speaker at UIBE's AI for Science forum
   title_zh: 在对外经济贸易大学的 AI for Science 分论坛作特邀分享
-  body_en: I was invited as a guest speaker at the "AI for Science" sub-forum of the 2026 Graduate Youth Growth and Development Forum at the University of International Business and Economics (UIBE), sharing practical human–AI collaborative research workflows and reflecting on why research taste, independent judgment, and scholarly dialogue cannot be outsourced to AI.
-  body_zh: 我受对外经济贸易大学研究生会邀请，作为特邀嘉宾出席“新时代 新梦想 新力量”研究生青年成长发展论坛（2026）“AI for Science”分论坛，围绕人机协同科研工作流与工具链实践展开分享，并探讨了 AI 时代科研审美、独立判断与学术对话的不可替代性。
+  body_en: Gave an invited talk at UIBE's AI for Science forum on practical human–AI collaborative research workflows, reflecting on why research taste, independent judgment, and scholarly dialogue cannot be outsourced to AI.
+  body_zh: 受邀在对外经济贸易大学 AI for Science 分论坛分享人机协同科研工作流与工具链实践，探讨 AI 时代的科研审美、独立判断与学术对话。
   image: /assets/img/photos/2026/UIBE-AI4Science.jpg
   image_alt_en: Selected slides from the invited talk on AI for Science at UIBE
   image_alt_zh: 在对外经济贸易大学 AI for Science 分论坛的分享课件节选
@@ -20,7 +20,7 @@
   order: 2
   title_en: A Young Scholar Award at Cambridge
   title_zh: 在剑桥大学获青年学者奖
-  body_en: I presented my research on human–AI dialogic learning at Wolfson College, University of Cambridge, and was honored to receive the Young Scholar Award.
+  body_en: I presented my research on human–AI dialogic learning at Wolfson College, University of Cambridge, and received the Young Scholar Award.
   body_zh: 我在剑桥大学沃尔夫森学院汇报关于人机对话学习的研究工作，并获颁青年学者奖。
   links:
   - label_en: LinkedIn update
@@ -39,7 +39,7 @@
   order: 3
   title_en: LAK2026 in Bergen
   title_zh: LAK2026 卑尔根之行
-  body_en: I spent a fulfilling week in Bergen, Norway, attending the LAK2026 conference. I was honored to participate in the Doctoral Consortium and share our research work through both an oral presentation and a poster session.
+  body_en: Attended LAK2026 in Bergen, Norway, participated in the Doctoral Consortium, and presented our work in oral and poster sessions.
   body_zh: 我在挪威卑尔根参加 LAK2026，入选博士生论坛，并完成口头报告与海报展示。
   links:
   - label_en: LinkedIn update
@@ -55,7 +55,7 @@
   order: 4
   title_en: SoLAR Executive Committee nomination
   title_zh: 获 SoLAR 执委会学生委员提名
-  body_en: Delighted to share that I’ve been nominated as a candidate for the SoLAR Executive Committee Student Member.
+  body_en: Honored to be nominated for the student member position on the SoLAR Executive Committee.
   body_zh: 很荣幸入选国际学习分析研究学会（SoLAR）执行委员会学生委员候选人。
   links:
   - label_en: Nominees announcement
@@ -146,8 +146,8 @@
   order: 8
   title_en: Pre-competition training talk on intelligent learning platforms
   title_zh: 受邀为教学创新大赛赛前培训作报告
-  body_en: At the pre-competition training session for the AI-Empowered Online Teaching Innovation Competition held at Beijing Institute of Graphic Communication, I was invited to deliver a keynote talk offering an in-depth analysis of intelligent online learning platforms.
-  body_zh: 在北京印刷学院举办的“AI 赋能在线教学创新大赛”赛前培训会上，我受邀作题为“智能在线学习平台深度解析”的专题报告。
+  body_en: Gave an invited keynote talk at Beijing Institute of Graphic Communication on intelligent online learning platforms.
+  body_zh: 受邀在北京印刷学院作题为“智能在线学习平台深度解析”的赛前培训报告。
   links:
   - label_en: Report 1
     label_zh: 报道 1
@@ -166,8 +166,8 @@
   order: 9
   title_en: Presenting at BNU's doctoral interdisciplinary forum
   title_zh: 在北师大博士生交叉创新论坛分享
-  body_en: At the 2025 Doctoral Interdisciplinary Innovation Forum held at Beijing Normal University's Changping Campus, representing project leads, I presented findings and reflections from our interdisciplinary research on "Automatic Assessment and Improvement Path of cMOOC Learners' Interaction Level Based on Dual Networks."
-  body_zh: 在北京师范大学昌平校园举办的 2025 年博士生交叉创新论坛上，我作为项目主持人代表分享了“基于双重网络的 cMOOC 学习者交互水平自动评估及提升路径研究”的研究成果和跨学科研究经验。
+  body_en: Representing project leads at BNU's 2025 Doctoral Interdisciplinary Innovation Forum, I presented findings and interdisciplinary reflections from our dual-network study on assessing cMOOC learner interactions.
+  body_zh: 作为项目主持人代表参加北京师范大学 2025 年博士生交叉创新论坛，分享了基于双重网络的 cMOOC 交互评估研究成果与跨学科研究经验。
   links:
   - label_en: Forum coverage
     label_zh: 论坛报道

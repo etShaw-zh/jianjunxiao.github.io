@@ -142,7 +142,7 @@ js:
       <div>
         <p class="homepage-eyebrow">04 / 开源与平台</p>
         <h2>系统与工具</h2>
-        <p class="homepage-section__meta">{{ project_items | size }} 项系统与工具 &middot; {{ project_items | map: "category_en" | uniq | size }} 个类别 &middot; 始于 {{ site.data.projects.since }}</p>
+        <p class="homepage-section__meta">{{ project_items | size }} 项系统与工具 &middot; 始于 {{ site.data.projects.since }}</p>
       </div>
       <a class="homepage-section__link" href="/zh/projects/">查看全部 &rarr;</a>
     </div>
@@ -172,7 +172,7 @@ js:
       <div class="contact-intro">
         <p class="homepage-eyebrow">05 / 联系</p>
         <h2>与我交流</h2>
-        <p class="contact-intro__desc">欢迎就科研合作、学术报告与期刊审稿与我联系 &middot; 北京师范大学远程教育研究中心。</p>
+        <p class="contact-intro__desc">欢迎就科研合作、学术报告与期刊审稿与我联系。</p>
 
         <div class="contact-links">
           <a class="contact-chip" href="mailto:jianjun.xiao@mail.bnu.edu.cn"><span class="contact-chip__k">邮箱</span><span class="contact-chip__v">jianjun.xiao@mail.bnu.edu.cn</span></a>

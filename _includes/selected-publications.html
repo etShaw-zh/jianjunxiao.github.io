@@ -3,7 +3,6 @@
 
 <div class="rg-pub-list">
   {% for pub in selected_items %}
-    {% assign total_figs = pub.figures.size | plus: 1 %}
     {% assign extra_figs = pub.figures.size %}
     <article class="rg-pub-entry">
       <div class="rg-pub-entry__top">
@@ -44,10 +43,9 @@
       </div>
 
       <details class="rg-figures-details">
-        <summary>{% if pub_lang == 'zh' %}查看全部 {{ total_figs }} 张图表{% else %}View all {{ total_figs }} figures &amp; tables{% endif %}</summary>
+        <summary>{% if pub_lang == 'zh' %}查看另外 {{ extra_figs }} 张图表{% else %}View {{ extra_figs }} more figures &amp; tables{% endif %}</summary>
         <div class="rg-figures-wrap" data-rg-strip>
           <div class="rg-figures-bar">
-            <span class="rg-figures-bar__label">{% if pub_lang == 'zh' %}更多图表 &middot; {{ extra_figs }}{% else %}More figures &amp; tables &middot; {{ extra_figs }}{% endif %}</span>
             <div class="rg-figures-bar__controls">
               <button type="button" class="rg-figures-nav" data-rg-prev aria-label="{% if pub_lang == 'zh' %}向左滚动图表{% else %}Scroll figures left{% endif %}">&#8249;</button>
               <button type="button" class="rg-figures-nav" data-rg-next aria-label="{% if pub_lang == 'zh' %}向右滚动图表{% else %}Scroll figures right{% endif %}">&#8250;</button>

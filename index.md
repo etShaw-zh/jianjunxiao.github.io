@@ -142,7 +142,7 @@ js:
       <div>
         <p class="homepage-eyebrow">04 / Open-Source &amp; Platforms</p>
         <h2>Systems &amp; Tools</h2>
-        <p class="homepage-section__meta">{{ project_items | size }} tools &amp; systems &middot; {{ project_items | map: "category_en" | uniq | size }} categories &middot; since {{ site.data.projects.since }}</p>
+        <p class="homepage-section__meta">{{ project_items | size }} tools &amp; systems &middot; since {{ site.data.projects.since }}</p>
       </div>
       <a class="homepage-section__link" href="/projects/">View all &rarr;</a>
     </div>
@@ -172,7 +172,7 @@ js:
       <div class="contact-intro">
         <p class="homepage-eyebrow">05 / Connect</p>
         <h2>Get in Touch</h2>
-        <p class="contact-intro__desc">Open to research collaborations, invited talks, and peer review inquiries &middot; Research Centre of Distance Education, Beijing Normal University.</p>
+        <p class="contact-intro__desc">Open to research collaborations, invited talks, and peer review inquiries.</p>
 
         <div class="contact-links">
           <a class="contact-chip" href="mailto:jianjun.xiao@mail.bnu.edu.cn"><span class="contact-chip__k">Email</span><span class="contact-chip__v">jianjun.xiao@mail.bnu.edu.cn</span></a>

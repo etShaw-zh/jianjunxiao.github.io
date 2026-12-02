@@ -894,7 +894,10 @@
           metaParts.push(lang === 'zh' ? '暂未收录引用' : 'Not yet indexed');
         }
       }
-      if (item.badge) metaParts.push(item.badge);
+      var badgeText = lang === 'zh' ? (item.badge_zh || item.badge) : item.badge;
+      if (badgeText && badgeText !== typeText && badgeText.toLowerCase() !== item.type) {
+        metaParts.push(badgeText);
+      }
 
       detailMeta.textContent = metaParts.join(' · ');
 

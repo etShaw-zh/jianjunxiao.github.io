@@ -75,7 +75,7 @@
               </p>
             </div>
             <div class="pub-archive-row__aside">
-              <span class="chip chip--accent">{{ item.badge }}</span>
+              <span class="chip chip--accent">{% if archive_lang == 'zh' %}{{ item.badge_zh | default: item.badge }}{% else %}{{ item.badge }}{% endif %}</span>
               {% if item.url and item.url != "" %}
                 <a class="pub-archive-row__ext" href="{{ item.url }}" target="_blank" rel="noopener">
                   {% if archive_lang == 'zh' %}{{ item.url_label_zh | default: '链接' }}{% else %}{{ item.url_label_en | default: 'Link' }}{% endif %} &#8599;

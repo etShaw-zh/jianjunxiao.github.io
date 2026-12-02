@@ -23,13 +23,14 @@ show-avatar: false
         I am a Ph.D. candidate in Internet Education at the <a href="https://rcde.bnu.edu.cn/" target="_blank" rel="noopener">Research Centre of Distance Education</a>, <strong>Beijing Normal University</strong>, advised by <a href="https://fe.bnu.edu.cn/pc/cms1info/resume/51/94" target="_blank" rel="noopener">Prof. Li Chen</a>. My research investigates how learners interact, collaborate, and co-construct knowledge in open online learning environments and human&ndash;AI collaborative settings.
       </p>
       <p class="about-hero__bio">
-        Since 2019, I have designed and iterated China&rsquo;s first <a href="https://cmooc.bnu.edu.cn" target="_blank" rel="noopener">cMOOC platform</a> across nine course runs serving <strong>16,712+ learners</strong> and recording over <strong>1.2 million</strong> standardized learning behaviors. Methodologically, I integrate <strong>complex network modeling</strong>, <strong>natural language processing (NLP)</strong>, <strong>explainable AI</strong>, and <strong>design-based research (DBR)</strong>.
+        Since 2019, I have designed and iterated China&rsquo;s first <a href="https://cmooc.bnu.edu.cn" target="_blank" rel="noopener">cMOOC platform</a> across nine course runs, serving <strong>16,712+ learners</strong> and recording over <strong>1.2 million</strong> standardized learning behaviors.
       </p>
 
       <ul class="about-tags" aria-label="Research interests">
         <li class="chip">Connectivism &amp; cMOOCs</li>
         <li class="chip">Learning Analytics</li>
         <li class="chip">Complex Networks</li>
+        <li class="chip">Natural Language Processing</li>
         <li class="chip">Human&ndash;AI Collaboration</li>
         <li class="chip">Explainable AI</li>
         <li class="chip">Design-Based Research</li>
@@ -95,7 +96,7 @@ show-avatar: false
           <li>
             <span class="about-timeline__period">Jan 2019 &ndash; Present</span>
             <p class="about-timeline__role">Lead Platform Architect &amp; R&amp;D Engineer</p>
-            <p class="about-timeline__org">Research Centre of Distance Education, BNU &middot; Designed and iterated China&rsquo;s first cMOOC platform across 9 course runs (16,712+ learners).</p>
+            <p class="about-timeline__org">Research Centre of Distance Education, BNU &middot; Responsible for cMOOC platform architecture, feature development, and ongoing maintenance.</p>
           </li>
           <li>
             <span class="about-timeline__period">Aug 2023</span>
