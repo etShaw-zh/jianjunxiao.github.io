@@ -1793,8 +1793,7 @@ a.chip:focus-visible {
   background: var(--surface-subtle);
   border-bottom: 1px solid var(--border);
   display: block;
-  object-fit: contain;
-  padding: 0.35rem;
+  object-fit: cover;
   width: 100%;
 }
 
@@ -2469,7 +2468,7 @@ a.chip:focus-visible {
 
 .project-feature__media,
 .project-item__media {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -2482,14 +2481,14 @@ a.chip:focus-visible {
 .project-item__media video {
   display: block;
   height: 100%;
-  object-fit: contain;
-  padding: 0.45rem;
+  object-fit: cover;
   width: 100%;
 }
 
 .project-feature__media video,
 .project-item__media video {
   background: #000000;
+  object-fit: contain;
   padding: 0;
 }
 
