@@ -37,8 +37,8 @@
   location: "Bergen, Norway"
   location_zh: "挪威 卑尔根"
   country: "Norway"
-  note: "Oral presentation & Doctoral Consortium"
-  note_zh: "口头报告与博士生论坛（Doctoral Consortium）"
+  note: "Oral & poster presentations · Doctoral Consortium"
+  note_zh: "口头报告、海报展示与博士生论坛"
   spoken: en
   links:
     - label: "DOI"
@@ -60,9 +60,9 @@
 
 - date: 2025-06
   kind: invited
-  title: "AI-Powered Innovation in Online Teaching: Intelligent Online Learning Platforms & cMOOC Case Sharing"
+  title: "An In-Depth Analysis of Intelligent Online Learning Platforms"
   title_zh: "智能在线学习平台深度解析"
-  venue: "Beijing Institute of Graphic Communication"
+  venue: "Pre-Competition Training, AI-Empowered Online Teaching Innovation Competition, Beijing Institute of Graphic Communication"
   venue_zh: "北京印刷学院 · AI 赋能在线教学创新大赛赛前培训"
   location: "Beijing, China"
   location_zh: "中国 北京"
@@ -88,8 +88,8 @@
 
 - date: 2024-11
   kind: salon
-  title: "Construction and Application of the cMOOC Platform: Salon Replay on Learning Recommendations"
-  title_zh: "cMOOC 平台的建设与应用：学习推荐主题沙龙回放"
+  title: "Construction and Application of the cMOOC Platform: Learning Recommendations"
+  title_zh: "cMOOC 平台的建设与应用：学习推荐主题沙龙"
   venue: "cMOOC Salon"
   venue_zh: "cMOOC 沙龙"
   location: "Online"
@@ -103,8 +103,8 @@
   kind: conference
   title: "A connectivist perspective on learning and the design and implementation of cMOOC platforms"
   title_zh: "联通主义学习视角下的 cMOOC 平台设计与实践"
-  venue: "ASSRT 2024, Kansai University"
-  venue_zh: "ASSRT 2024，关西大学"
+  venue: "The Asian Students’ Seminar & Round Table (ASSRT 2024), Kansai University"
+  venue_zh: "2024 亚洲学生研讨会（ASSRT 2024），关西大学"
   location: "Osaka, Japan"
   location_zh: "日本 大阪"
   country: "Japan"

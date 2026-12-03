@@ -101,7 +101,7 @@ show-avatar: false
           <li>
             <span class="about-timeline__period">Aug 2023</span>
             <p class="about-timeline__role">Team Lead</p>
-            <p class="about-timeline__org">iFLYTEK Spark Training Camp &middot; Led a 6-member team in evaluating Spark LLM 2.5 and developing the Spark Shopping plugin (Bronze Award).</p>
+            <p class="about-timeline__org">iFLYTEK Spark Training Camp &middot; Led a 6-member team in evaluating Spark LLM 2.5 and developing the Spark Shopping plugin (Third Prize).</p>
           </li>
           <li>
             <span class="about-timeline__period">Sep 2021 &ndash; Jan 2022</span>

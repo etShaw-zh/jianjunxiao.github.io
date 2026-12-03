@@ -108,9 +108,9 @@ items:
     category_zh: 应用原型
     description_en: >-
       An LLM-powered shopping assistant developed for the iFLYTEK Spark Training
-      Camp (Aug 2023, Bronze Award) and the General AI Innovation & Application
-      Competition (Nov 2023, Bronze Award) in Hefei, China.
-    description_zh: "面向购物场景的大语言模型助手，获 2023 年 8 月科大讯飞星火训练营及 11 月通用人工智能创新与应用竞赛（合肥）铜奖。"
+      Camp (Aug 2023, Third Prize) and the General AI Innovation & Application
+      Competition (Nov 2023, Third Prize) in Hefei, China.
+    description_zh: "面向购物场景的大语言模型助手，获 2023 年 8 月科大讯飞星火训练营及 11 月通用人工智能创新与应用竞赛（合肥）三等奖。"
     media:
       type: video
       poster: /assets/img/photos/2024/08/sparkshopping-cover.jpg
@@ -150,7 +150,7 @@ items:
     media:
       type: image
       src: /assets/img/photos/2026/bnu-etd-extension.jpg
-      alt_en: 小鸦PDF extension popup over a coastal landscape
+      alt_en: BNU ETD Exporter extension popup
       alt_zh: 小鸦PDF 扩展弹窗界面
     links:
       - label_en: GitHub
