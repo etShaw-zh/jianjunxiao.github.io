@@ -1137,6 +1137,7 @@ html[lang="zh"] .homepage-metrics__footer {
     align-self: stretch;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     padding-top: 0.75rem;
   }
 
@@ -1146,11 +1147,11 @@ html[lang="zh"] .homepage-metrics__footer {
   }
 
   html[lang="zh"] .homepage-social-bar {
-    margin-bottom: 1.75rem;
+    margin-bottom: 0;
   }
 
   html[lang="zh"] .homepage-metrics {
-    margin-top: auto;
+    margin-top: 1.5rem;
   }
 }
 
@@ -3054,6 +3055,29 @@ footer.site-footer {
   padding: 4.5rem 0 2.75rem;
 }
 
+@media (min-width: 992px) {
+  .about-hero {
+    column-gap: clamp(2.5rem, 4vw, 4rem);
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+
+  html[lang="en"] .about-hero__bio,
+  html[lang="en"] .about-hero .about-tags {
+    max-width: 78ch;
+    font-size: 0.98rem;
+  }
+
+  .about-hero .about-portrait img {
+    aspect-ratio: 5 / 4;
+    object-position: 50% 0%;
+  }
+
+  .about-hero .about-facts {
+    gap: 0.4rem;
+    padding-block: 0.65rem;
+  }
+}
+
 .about-hero__title {
   color: var(--text-strong);
   font-family: var(--font-display);
@@ -3106,6 +3130,11 @@ footer.site-footer {
   padding: 0;
 }
 
+html[lang="en"] .about-tags {
+  font-size: 0.98rem;
+  max-width: 62ch;
+}
+
 .about-tags .chip {
   gap: 0;
 }
@@ -3122,6 +3151,27 @@ footer.site-footer {
   flex-wrap: wrap;
   gap: 0.55rem;
   margin-top: 1.4rem;
+}
+
+@media (min-width: 992px) {
+  html[lang="zh"] .about-hero > div {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  html[lang="zh"] .about-hero__bio {
+    line-height: 1.9;
+    max-width: 48em;
+    text-wrap: pretty;
+  }
+
+  html[lang="zh"] .about-tags {
+    font-size: 0.98rem;
+    max-width: 48em;
+    line-height: 1.8;
+  }
 }
 
 .about-aside {
