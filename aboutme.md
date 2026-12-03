@@ -23,7 +23,7 @@ show-avatar: false
         I am a Ph.D. candidate in Internet Education at the <a href="https://rcde.bnu.edu.cn/" target="_blank" rel="noopener">Research Centre of Distance Education</a>, <strong>Beijing Normal University</strong>, advised by <a href="https://fe.bnu.edu.cn/pc/cms1info/resume/51/94" target="_blank" rel="noopener">Prof. Li Chen</a>. My research investigates how learners interact, collaborate, and co-construct knowledge in open online learning environments and human&ndash;AI collaborative settings.
       </p>
       <p class="about-hero__bio">
-        Since 2019, I have designed and iterated China&rsquo;s first <a href="https://cmooc.bnu.edu.cn" target="_blank" rel="noopener">cMOOC platform</a> across nine course runs, serving <strong>16,712+ learners</strong> and recording over <strong>1.2 million</strong> standardized learning behaviors.
+        Since 2019, I have led the design and ongoing development of China&rsquo;s first <a href="https://cmooc.bnu.edu.cn" target="_blank" rel="noopener">cMOOC platform</a> across nine course runs. The platform has served <strong>16,712+ learners</strong> and collected over <strong>1.2 million</strong> learning activity records in a standardized format.
       </p>
 
       <ul class="about-tags" aria-label="Research interests">
@@ -95,7 +95,7 @@ show-avatar: false
         <ol class="about-timeline">
           <li>
             <span class="about-timeline__period">Jan 2019 &ndash; Present</span>
-            <p class="about-timeline__role">Lead Platform Architect &amp; R&amp;D Engineer</p>
+            <p class="about-timeline__role">Research Assistant &amp; Platform Development Lead</p>
             <p class="about-timeline__org">Research Centre of Distance Education, BNU &middot; Responsible for cMOOC platform architecture, feature development, and ongoing maintenance.</p>
           </li>
           <li>
@@ -106,7 +106,7 @@ show-avatar: false
           <li>
             <span class="about-timeline__period">Sep 2021 &ndash; Jan 2022</span>
             <p class="about-timeline__role">Teaching Assistant</p>
-            <p class="about-timeline__org">Data Management and Analysis, BNU &middot; Undergraduate public elective course (35 students).</p>
+            <p class="about-timeline__org">Data Management and Analysis, BNU &middot; Undergraduate elective course (35 students).</p>
           </li>
         </ol>
       </div>
@@ -116,9 +116,9 @@ show-avatar: false
   <section class="about-section" id="service">
     <div class="about-two-col">
       <div>
-        <h2 class="about-col__title">Community &amp; Editorial</h2>
+        <h2 class="about-col__title">Academic Service</h2>
         <p class="about-service-block__text">
-          Nominee, SoLAR Executive Committee Student Member (2026) &middot; Editorial Board Member, <a href="https://ojs.bonfuturepress.com/index.php/CETR/editorial_board#:~:text=Xiao%20Jianjun" target="_blank" rel="noopener">Contemporary Education and Teaching Research</a> (2025).
+          Nominee for the student member position on the SoLAR Executive Committee (2026) &middot; Editorial Board Member, <a href="https://ojs.bonfuturepress.com/index.php/CETR/editorial_board#:~:text=Xiao%20Jianjun" target="_blank" rel="noopener">Contemporary Education and Teaching Research</a> (2025).
         </p>
       </div>
 

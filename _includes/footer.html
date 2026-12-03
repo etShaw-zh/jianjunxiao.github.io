@@ -40,7 +40,7 @@
           <a class="site-footer__meta-link" href="https://orcid.org/{{ site.social-network-links.ORCID }}" target="_blank" rel="noopener">ORCID {{ site.social-network-links.ORCID }} <span aria-hidden="true">&#8599;</span></a>
         {% endif %}
         {% if citation_sync %}
-          <span class="site-footer__sync">{% if footer_lang == "zh" %}同步于{% else %}Synced{% endif %} <time datetime="{{ citation_sync | date: '%Y-%m-%d' }}">{{ citation_sync | date: "%Y-%m-%d" }}</time></span>
+          <span class="site-footer__sync">{% if footer_lang == "zh" %}更新于{% else %}Updated{% endif %} <time datetime="{{ citation_sync | date: '%Y-%m-%d' }}">{{ citation_sync | date: "%Y-%m-%d" }}</time></span>
         {% endif %}
       </div>
     </div>

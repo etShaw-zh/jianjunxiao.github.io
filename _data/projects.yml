@@ -10,14 +10,14 @@ items:
     home_order: 1
     home_meta_en: "WordPress · 16,712+ users · since 2019"
     home_meta_zh: "WordPress · 16,712+ 用户 · 自 2019"
-    home_blurb_en: "Connectivist MOOC platform architecture and iteration supporting collaborative learning communities at BNU."
-    home_blurb_zh: "面向联通主义在线课程的学习平台设计与迭代，支撑大规模协作学习社群实践。"
+    home_blurb_en: "A connectivist MOOC platform supporting collaborative learning communities at BNU."
+    home_blurb_zh: "支持联通主义在线课程与大规模协作学习社群的平台。"
     featured: true
     description_en: >-
       An online learning platform supporting connectivist MOOCs (cMOOCs).
-      Since 2019, I have led its architecture design and iterative development
-      across nine course runs, serving 16,712+ learners and an active learning
-      community at Beijing Normal University.
+      Since 2019, I have led its architectural design and ongoing development.
+      It has supported nine course runs and served 16,712+ learners at
+      Beijing Normal University.
     description_zh: "支持联通主义 MOOCs（cMOOCs）的在线学习平台。自 2019 年起，我主导其架构设计与多轮功能迭代，支撑 9 轮课程运行，累计服务 16,712+ 名学习者。"
     media:
       type: image
@@ -38,18 +38,18 @@ items:
     home_order: 2
     home_meta_en: "PyQt6 · Open Source · Win / macOS / Linux"
     home_meta_zh: "PyQt6 · 开源工具 · Win / macOS / Linux"
-    home_blurb_en: "Cross-platform AI text-coding assistant with integrated classifiers for qualitative discourse analysis."
-    home_blurb_zh: "集成多分类器的跨平台 AI 文本编码助手，提升教育研究内容分析效率。"
+    home_blurb_en: "A cross-platform AI coding assistant for qualitative text and discourse analysis, with support for multiple classification models."
+    home_blurb_zh: "支持多种分类模型的跨平台 AI 文本编码助手，用于质性文本与话语分析。"
     featured: true
     description_en: >-
-      An AI text-coding assistant designed to improve the efficiency of
-      qualitative discourse and text encoding. Built with PyQt6, it runs on
+      An AI coding assistant for qualitative text and discourse analysis, with
+      support for multiple classification models. Built with PyQt6, it runs on
       Windows, macOS, and Linux.
-    description_zh: "面向质性与话语文本编码提效的人工智能文本编码助手。该应用基于 PyQt6 构建，可运行于 Windows、macOS 和 Linux。"
+    description_zh: "支持多种分类模型的 AI 文本编码助手，用于质性文本与话语分析。基于 PyQt6 开发，可运行于 Windows、macOS 和 Linux。"
     media:
       type: image
       src: /assets/img/screenshot_2.jpg
-      alt_en: AICodingOfficer automatic encoding workspace
+      alt_en: AICodingOfficer automated coding workspace
       alt_zh: AICodingOfficer 自动编码工作区
     links:
       - label_en: GitHub
@@ -70,12 +70,12 @@ items:
     home_meta_en: "Human–AI Workflow · DBR · 2026"
     home_meta_zh: "人机协同工作流 · 基于设计的研究 · 2026"
     home_blurb_en: "AI-in-the-loop discussion facilitation workflow for cMOOCs: AI drafts replies, humans review them; tested with 178 participants across two design iterations."
-    home_blurb_zh: "面向 cMOOC 的 AI-in-the-loop 讨论促进工作流：AI 生成回复、人工审核后发布，经两轮设计迭代，在 178 名参与者中验证。"
+    home_blurb_zh: "面向 cMOOC 的 AI-in-the-loop 讨论促进工作流：AI 生成回复、人工审核后发布，经两轮设计迭代，在 178 名参与者的研究中完成评估。"
     description_en: >-
       AI-in-the-loop discussion facilitation workflow for cMOOCs: AI drafts
       replies, humans review them; tested with 178 participants across two
       design iterations.
-    description_zh: "面向 cMOOC 的 AI-in-the-loop 讨论促进工作流：AI 生成回复、人工审核后发布，经两轮设计迭代，在 178 名参与者中验证。"
+    description_zh: "面向 cMOOC 的 AI-in-the-loop 讨论促进工作流：AI 生成回复、人工审核后发布，经两轮设计迭代，在 178 名参与者的研究中完成评估。"
     media:
       type: image
       src: /assets/img/photos/2026/figures/pca26-fig2-interface.jpg
@@ -126,8 +126,8 @@ items:
     title_zh: 智慧线学习分析系统
     category_en: Research Tool
     category_zh: 科研工具
-    description_en: A real-time feedback questionnaire and analysis system.
-    description_zh: 实时反馈问卷与分析系统。
+    description_en: A questionnaire and analysis system with real-time feedback.
+    description_zh: 提供实时反馈的问卷与分析系统。
     media:
       type: image
       src: /assets/img/photos/202001-learning-analysis-system-min.jpg
@@ -143,10 +143,10 @@ items:
     category_en: Research Tool
     category_zh: 科研工具
     description_en: >-
-      A Chrome extension that turns Beijing Normal University degree theses into
-      PDF in one click: it reads the title and author from the detail page, opens
-      the full-text reader, and saves a file named title_author.pdf.
-    description_zh: "一键把北师大学位论文导出为 PDF 的浏览器扩展：读取详情页的标题与作者，打开全文阅读器后自动保存为「标题_作者.pdf」。"
+      A Chrome extension that exports Beijing Normal University theses and
+      dissertations as PDFs in one click, automatically naming each file
+      title_author.pdf.
+    description_zh: "一键导出北师大学位论文 PDF 的浏览器扩展，自动以「标题_作者.pdf」命名文件。"
     media:
       type: image
       src: /assets/img/photos/2026/bnu-etd-extension.jpg
@@ -166,10 +166,10 @@ items:
     category_zh: 科研工具
     description_en: >-
       A Zotero 7 plugin for AI-assisted systematic reviews: screen titles,
-      abstracts, and full texts, extract coding into a codebook, synthesize themes,
+      abstracts, and full texts, extract data using a codebook, synthesize themes,
       and export PRISMA data, with every extracted value traceable to a
       highlighted quote.
-    description_zh: "面向系统综述的 Zotero 7 插件：AI 辅助题录与全文筛选、按 Codebook 抽取编码、主题综合，并导出 PRISMA 数据，每个抽取结果都能回溯到原文高亮引文。"
+    description_zh: "面向系统综述的 Zotero 7 插件：借助 AI 筛选题录与全文、依据编码手册提取数据、开展主题综合，并导出 PRISMA 数据。每项提取结果均可追溯至高亮标注的原文。"
     media:
       type: image
       src: /assets/img/photos/2026/zotero-evidence.jpg

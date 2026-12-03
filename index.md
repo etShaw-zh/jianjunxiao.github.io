@@ -60,7 +60,7 @@ js:
           <div class="homepage-metrics__item">
             <dt class="homepage-metrics__label">Citations &middot; Google Scholar</dt>
             <dd class="homepage-metrics__value">{{ total_citations }}</dd>
-            <dd class="homepage-metrics__breakdown">{{ paper_count }} papers mapped</dd>
+            <dd class="homepage-metrics__breakdown">{{ paper_count }} papers in the map</dd>
           </div>
           <div class="homepage-metrics__item">
             <dt class="homepage-metrics__label">ORCID Works</dt>
@@ -71,7 +71,7 @@ js:
         <div class="homepage-metrics__footer">
           <a href="#publications">Explore selected research &darr;</a>
           {% if citation_sync %}
-            <span class="homepage-metrics__note">ORCID includes software &amp; patents &middot; Synced {{ citation_sync | date: "%Y-%m-%d" }}</span>
+            <span class="homepage-metrics__note">ORCID includes software &amp; patents &middot; Updated {{ citation_sync | date: "%Y-%m-%d" }}</span>
           {% endif %}
         </div>
       </div>
@@ -128,7 +128,7 @@ js:
       <div>
         <h2>Selected Publications</h2>
       </div>
-      <a class="homepage-section__link" href="/publications/">All publications &rarr;</a>
+      <a class="homepage-section__link" href="/publications/">View all &rarr;</a>
     </div>
 
     {% include selected-publications.html language=page.language %}

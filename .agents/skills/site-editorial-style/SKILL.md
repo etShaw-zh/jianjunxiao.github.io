@@ -34,7 +34,7 @@ Use these rules whenever authoring or revising English and Chinese content in th
 - **Page header stacking**: Assign distinct roles to the three header lines—eyebrow (format or category), H1 (short section name), subtitle (research scope or practical purpose). Avoid repeating synonyms across all three lines, and omit low-value meta counts such as "3 categories".
 - **Publication fields (`_data/publications.yml`)**:
   - `venue_en` / `venue_zh`: Journal or conference name, volume/pages, city, and publication status only. For preprints, use the bare identifier (e.g., `arXiv:2603.29285v2`). Never append `(SSCI Q1)`, `(CSSCI)`, `(Best Paper)`, or `(Young Scholar Award)` inside `venue`—this also keeps Schema.org JSON-LD (`_includes/head.html`) clean.
-  - `badge` / `badge_zh`: Indexing/quartile (`SSCI Q1`, `SSCI Q1 · A&HCI`, `CSSCI`), authorship (`Solo` / `独作`), awards (`Best Paper` / `优秀论文`, `Young Scholar Award` / `青年学者奖`), or output type (`Preprint` / `预印本`, `Oral Talk` / `口头报告`).
+  - `badge` / `badge_zh`: Indexing/quartile (`SSCI Q1`, `SSCI Q1 · A&HCI`, `CSSCI`), authorship (`Sole author` / `独立作者`), awards (`Best Paper` / `优秀论文`, `Young Scholar Award` / `青年学者奖`), or output type (`Preprint` / `预印本`, `Oral Talk` / `口头报告`).
   - `url` / `url_label_*`: Navigation action only (`DOI`, `arXiv`, `Report`).
 
 ### Preserve these intentional overlaps
@@ -47,7 +47,7 @@ Use these rules whenever authoring or revising English and Chinese content in th
 
 ## 3. Bilingual Parity & Localization
 
-- **Localize non-index badges on Chinese pages**: Keep international indexing/domain standards (`SSCI Q1`, `CSSCI`, `A&HCI`, `cMOOC`, `arXiv`, `AI for Science`), but always supply `badge_zh` for descriptive labels (`LAK26 · 长文`, `SSCI Q1 · 独作`, `优秀论文`, `青年学者奖`, `口头报告`, `会议论文`, `期刊论文`, `预印本`) and natural Chinese terms in prose (`博士生论坛` instead of bare `Doctoral Consortium`).
+- **Localize non-index badges on Chinese pages**: Keep international indexing/domain standards (`SSCI Q1`, `CSSCI`, `A&HCI`, `cMOOC`, `arXiv`, `AI for Science`), but always supply `badge_zh` for descriptive labels (`LAK26 · 长文`, `SSCI Q1 · 独立作者`, `优秀论文`, `青年学者奖`, `口头报告`, `会议论文`, `期刊论文`, `预印本`) and natural Chinese terms in prose (`博士生论坛` instead of bare `Doctoral Consortium`).
 - **Avoid opaque pinyin acronyms in English**: Translate Chinese project acronyms (such as `DWZH`) into plain functional English descriptions.
 - **Sync facts across EN and ZH**: Verify that key facts (e.g., both oral and poster sessions, exact injury/award details, dates) match in both languages.
 

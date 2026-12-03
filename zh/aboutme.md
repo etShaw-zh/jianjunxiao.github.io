@@ -23,7 +23,7 @@ show-avatar: false
         我是肖建军，现为<strong>北京师范大学</strong><a href="https://rcde.bnu.edu.cn/" target="_blank" rel="noopener">远程教育研究中心</a>互联网教育方向博士研究生，师从<a href="https://fe.bnu.edu.cn/pc/cms1info/resume/51/94" target="_blank" rel="noopener">陈丽教授</a>。我的研究聚焦于开放学习环境与人机协同场景下学习者的交互机制、协作问题解决与知识共创过程。
       </p>
       <p class="about-hero__bio">
-        自 2019 年起，我主导国内首个 <a href="https://cmooc.bnu.edu.cn" target="_blank" rel="noopener">cMOOC 平台</a> 的设计与迭代研发，支撑 9 轮课程运行，累计服务 <strong>16,712+ 名学习者</strong>并采集超过 <strong>120 万条</strong>规范化学习行为记录。
+        自 2019 年起，我主导国内首个 <a href="https://cmooc.bnu.edu.cn" target="_blank" rel="noopener">cMOOC 平台</a> 的设计与迭代研发，支撑 9 轮课程运行，累计服务 <strong>16,712+ 名学习者</strong>，并按统一规范采集了超过 <strong>120 万条</strong>学习行为记录。
       </p>
 
       <ul class="about-tags" aria-label="研究兴趣">
@@ -116,7 +116,7 @@ show-avatar: false
   <section class="about-section" id="service">
     <div class="about-two-col">
       <div>
-        <h2 class="about-col__title">学术兼职与编委</h2>
+        <h2 class="about-col__title">学术服务</h2>
         <p class="about-service-block__text">
           国际学习分析研究学会（SoLAR）执行委员会学生委员候选人（2026） &middot; 《<a href="https://ojs.bonfuturepress.com/index.php/CETR/editorial_board#:~:text=Xiao%20Jianjun" target="_blank" rel="noopener">Contemporary Education and Teaching Research</a>》编委（2025）。
         </p>

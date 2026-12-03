@@ -71,7 +71,7 @@ js:
         <div class="homepage-metrics__footer">
           <a href="#publications">查看代表研究 &darr;</a>
           {% if citation_sync %}
-            <span class="homepage-metrics__note">ORCID 含软件与专利 &middot; 同步于 {{ citation_sync | date: "%Y-%m-%d" }}</span>
+            <span class="homepage-metrics__note">ORCID 含软件与专利 &middot; 更新于 {{ citation_sync | date: "%Y-%m-%d" }}</span>
           {% endif %}
         </div>
       </div>
@@ -128,7 +128,7 @@ js:
       <div>
         <h2>精选论文</h2>
       </div>
-      <a class="homepage-section__link" href="/zh/publications/">全部论文 &rarr;</a>
+      <a class="homepage-section__link" href="/zh/publications/">查看全部 &rarr;</a>
     </div>
 
     {% include selected-publications.html language=page.language %}
