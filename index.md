@@ -114,7 +114,6 @@ js:
   <section class="homepage-section" id="news">
     <div class="homepage-section__header">
       <div>
-        <p class="homepage-eyebrow">02 / Updates</p>
         <h2>Latest News</h2>
       </div>
       <a class="homepage-section__link" href="/life/">View all &rarr;</a>
@@ -127,9 +126,7 @@ js:
   <section class="homepage-section" id="publications">
     <div class="homepage-section__header">
       <div>
-        <p class="homepage-eyebrow">03 / Publications</p>
         <h2>Selected Publications</h2>
-        <p class="homepage-section__meta">{{ academic_works | where: "type", "journal" | size }} journal &middot; {{ academic_works | where: "type", "conference" | size }} conference &middot; {{ academic_works | where: "type", "preprint" | size }} preprint &middot; {{ grant_count }} grants</p>
       </div>
       <a class="homepage-section__link" href="/publications/">All publications &rarr;</a>
     </div>
@@ -140,9 +137,7 @@ js:
   <section class="homepage-section" id="projects">
     <div class="homepage-section__header">
       <div>
-        <p class="homepage-eyebrow">04 / Open-Source &amp; Platforms</p>
         <h2>Systems &amp; Tools</h2>
-        <p class="homepage-section__meta">{{ project_items | size }} tools &amp; systems &middot; since {{ site.data.projects.since }}</p>
       </div>
       <a class="homepage-section__link" href="/projects/">View all &rarr;</a>
     </div>
@@ -153,7 +148,6 @@ js:
         <article class="project-card">
           <img class="project-card__media" src="{{ p.media.src }}" loading="lazy" decoding="async" alt="{% if page.language == 'zh' %}{{ p.media.alt_zh | default: p.title_zh }}{% else %}{{ p.media.alt_en | default: p.title_en }}{% endif %}">
           <div class="project-card__body">
-            <div class="project-card__meta">0{{ forloop.index }} &middot; {% if page.language == 'zh' %}{{ p.home_meta_zh }}{% else %}{{ p.home_meta_en }}{% endif %}</div>
             <h3>{% if page.language == 'zh' %}{{ p.title_zh }}{% else %}{{ p.title_en }}{% endif %}{% if p.subtitle_en %} ({{ p.subtitle_en }}){% endif %}</h3>
             <p>{% if page.language == 'zh' %}{{ p.home_blurb_zh }}{% else %}{{ p.home_blurb_en }}{% endif %}</p>
             <div class="project-card__links">
@@ -170,7 +164,6 @@ js:
   <section class="homepage-section homepage-contact" id="contact">
     <div class="contact-grid">
       <div class="contact-intro">
-        <p class="homepage-eyebrow">05 / Connect</p>
         <h2>Get in Touch</h2>
         <p class="contact-intro__desc">Open to research collaborations, invited talks, and peer review inquiries.</p>
 

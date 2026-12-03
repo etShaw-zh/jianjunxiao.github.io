@@ -1,46 +1,19 @@
 {% assign talk_lang = include.language | default: "en" %}
 {% assign talks = site.data.talks | sort: "date" | reverse %}
-{% assign talks_with_place = talks | where_exp: "t", "t.country" %}
-{% assign talks_with_award = talks | where_exp: "t", "t.award" %}
-{% assign country_count = talks_with_place | map: "country" | uniq | size %}
 {% assign month_names = "January,February,March,April,May,June,July,August,September,October,November,December" | split: "," %}
 
 {% if talk_lang == "zh" %}
-  {% assign ui_eyebrow = "会议报告 · 特邀讲座 · 工作坊" %}
   {% assign ui_title = "学术报告" %}
   {% assign ui_sub = "围绕学习分析、cMOOC 与人工智能教育的研究与实践。" %}
-  {% assign ui_stat_talks = "报告" %}
-  {% assign ui_stat_countries = "国家" %}
-  {% assign ui_stat_awards = "奖项" %}
 {% else %}
-  {% assign ui_eyebrow = "Talks &amp; Invited Lectures" %}
   {% assign ui_title = "Talks" %}
   {% assign ui_sub = "Research and practice across learning analytics, cMOOC platforms, and AI-supported education." %}
-  {% assign ui_stat_talks = "Talks" %}
-  {% assign ui_stat_countries = "Countries" %}
-  {% assign ui_stat_awards = "Awards" %}
 {% endif %}
 
 <div class="homepage-shell talks-page">
   <header class="archive-page__header">
-    <p class="homepage-eyebrow">{{ ui_eyebrow }}</p>
     <h1 class="archive-page__title">{{ ui_title }}</h1>
     <p class="archive-page__sub">{{ ui_sub }}</p>
-
-    <dl class="archive-stats">
-      <div class="archive-stats__item">
-        <dt>{{ ui_stat_talks }}</dt>
-        <dd>{% if talks.size < 10 %}0{% endif %}{{ talks.size }}</dd>
-      </div>
-      <div class="archive-stats__item">
-        <dt>{{ ui_stat_countries }}</dt>
-        <dd>{% if country_count < 10 %}0{% endif %}{{ country_count }}</dd>
-      </div>
-      <div class="archive-stats__item">
-        <dt>{{ ui_stat_awards }}</dt>
-        <dd>{% if talks_with_award.size < 10 %}0{% endif %}{{ talks_with_award.size }}</dd>
-      </div>
-    </dl>
   </header>
 
   <div class="talks-timeline">

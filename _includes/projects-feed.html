@@ -2,42 +2,21 @@
 {% assign all_projects = site.data.projects.items %}
 {% assign featured_projects = all_projects | where: "featured", true %}
 {% assign more_projects = all_projects | where_exp: "p", "p.featured != true" %}
-{% assign since = site.data.projects.since %}
 
 {% if project_lang == "zh" %}
-  {% assign ui_eyebrow = "软件与平台" %}
   {% assign ui_title = "系统与工具" %}
   {% assign ui_sub = "支持在线协作学习、文本编码与系统综述的研究平台和工具。" %}
-  {% assign ui_stat_projects = "项研发" %}
-  {% assign ui_stat_since = "始于" %}
   {% assign ui_more_title = "更多工具与原型" %}
-  {% assign ui_more_eyebrow = "索引" %}
 {% else %}
-  {% assign ui_eyebrow = "Software &amp; Platforms" %}
   {% assign ui_title = "Systems &amp; Tools" %}
   {% assign ui_sub = "Research platforms and open-source tools for online collaborative learning, qualitative coding, and systematic reviews." %}
-  {% assign ui_stat_projects = "Systems" %}
-  {% assign ui_stat_since = "Since" %}
   {% assign ui_more_title = "More tools &amp; prototypes" %}
-  {% assign ui_more_eyebrow = "Index" %}
 {% endif %}
 
 <div class="homepage-shell projects-page">
   <header class="archive-page__header">
-    <p class="homepage-eyebrow">{{ ui_eyebrow }}</p>
     <h1 class="archive-page__title">{{ ui_title }}</h1>
     <p class="archive-page__sub">{{ ui_sub }}</p>
-
-    <dl class="archive-stats">
-      <div class="archive-stats__item">
-        <dt>{{ ui_stat_projects }}</dt>
-        <dd>{% if all_projects.size < 10 %}0{% endif %}{{ all_projects.size }}</dd>
-      </div>
-      <div class="archive-stats__item">
-        <dt>{{ ui_stat_since }}</dt>
-        <dd>{{ since }}</dd>
-      </div>
-    </dl>
   </header>
 
   <section class="projects-featured">
@@ -89,7 +68,6 @@
     <section class="projects-more">
       <div class="homepage-section__header">
         <div>
-          <p class="homepage-eyebrow">{{ ui_more_eyebrow }}</p>
           <h2>{{ ui_more_title }}</h2>
         </div>
         <span class="projects-more__count">{% if more_projects.size < 10 %}0{% endif %}{{ more_projects.size }}</span>

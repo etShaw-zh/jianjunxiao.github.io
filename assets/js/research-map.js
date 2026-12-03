@@ -1108,8 +1108,9 @@
         tab.addEventListener('click', function () {
           var filter = tab.getAttribute('data-pub-filter');
           tabs.forEach(function (t) {
-            t.classList.toggle('is-active', t === tab);
-            t.setAttribute('aria-pressed', String(t === tab));
+            var active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-pressed', String(active));
           });
           rows.forEach(function (row) {
             var match = filter === 'all' || row.getAttribute('data-pub-type') === filter;

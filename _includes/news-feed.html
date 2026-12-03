@@ -7,12 +7,8 @@
   {% assign month_names = "January,February,March,April,May,June,July,August,September,October,November,December" | split: "," %}
 
   {% if include.language == 'zh' %}
-    {% assign ui_eyebrow = "学术与生活" %}
     {% assign ui_title = "动态与记录" %}
     {% assign ui_sub = "学术报告、会议交流、获奖进展与生活节点，按时间倒序排列。" %}
-    {% assign ui_stat_all = "条动态" %}
-    {% assign ui_stat_academic = "学术" %}
-    {% assign ui_stat_life = "生活" %}
     {% assign ui_all = "全部" %}
     {% assign ui_academic = "学术动态" %}
     {% assign ui_personal = "个人与生活" %}
@@ -20,12 +16,8 @@
     {% assign ui_cat_life = "生活" %}
     {% assign ui_more = "全部学术报告档案" %}
   {% else %}
-    {% assign ui_eyebrow = "Academic Life" %}
     {% assign ui_title = "News &amp; Updates" %}
     {% assign ui_sub = "Academic talks, awards, conferences, and selected milestones, newest first." %}
-    {% assign ui_stat_all = "Updates" %}
-    {% assign ui_stat_academic = "Academic" %}
-    {% assign ui_stat_life = "Personal" %}
     {% assign ui_all = "All" %}
     {% assign ui_academic = "Academic" %}
     {% assign ui_personal = "Personal" %}
@@ -36,24 +28,8 @@
 
   <div class="homepage-shell news-page" data-news-archive>
     <header class="archive-page__header">
-      <p class="homepage-eyebrow">{{ ui_eyebrow }}</p>
       <h1 class="archive-page__title">{{ ui_title }}</h1>
       <p class="archive-page__sub">{{ ui_sub }}</p>
-
-      <dl class="archive-stats">
-        <div class="archive-stats__item">
-          <dt>{{ ui_stat_all }}</dt>
-          <dd>{% if news_items.size < 10 %}0{% endif %}{{ news_items.size }}</dd>
-        </div>
-        <div class="archive-stats__item">
-          <dt>{{ ui_stat_academic }}</dt>
-          <dd>{% if academic_count < 10 %}0{% endif %}{{ academic_count }}</dd>
-        </div>
-        <div class="archive-stats__item">
-          <dt>{{ ui_stat_life }}</dt>
-          <dd>{% if life_count < 10 %}0{% endif %}{{ life_count }}</dd>
-        </div>
-      </dl>
     </header>
 
     <div class="news-archive__toolbar">

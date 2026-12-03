@@ -114,7 +114,6 @@ js:
   <section class="homepage-section" id="news">
     <div class="homepage-section__header">
       <div>
-        <p class="homepage-eyebrow">02 / 学术动态</p>
         <h2>最新动态</h2>
       </div>
       <a class="homepage-section__link" href="/zh/life/">查看全部 &rarr;</a>
@@ -127,9 +126,7 @@ js:
   <section class="homepage-section" id="publications">
     <div class="homepage-section__header">
       <div>
-        <p class="homepage-eyebrow">03 / 学术论文</p>
         <h2>精选论文</h2>
-        <p class="homepage-section__meta">期刊 {{ academic_works | where: "type", "journal" | size }} 篇 &middot; 会议 {{ academic_works | where: "type", "conference" | size }} 篇 &middot; 预印本 {{ academic_works | where: "type", "preprint" | size }} 篇 &middot; 基金 {{ grant_count }} 项</p>
       </div>
       <a class="homepage-section__link" href="/zh/publications/">全部论文 &rarr;</a>
     </div>
@@ -140,9 +137,7 @@ js:
   <section class="homepage-section" id="projects">
     <div class="homepage-section__header">
       <div>
-        <p class="homepage-eyebrow">04 / 开源与平台</p>
         <h2>系统与工具</h2>
-        <p class="homepage-section__meta">{{ project_items | size }} 项系统与工具 &middot; 始于 {{ site.data.projects.since }}</p>
       </div>
       <a class="homepage-section__link" href="/zh/projects/">查看全部 &rarr;</a>
     </div>
@@ -153,7 +148,6 @@ js:
         <article class="project-card">
           <img class="project-card__media" src="{{ p.media.src }}" loading="lazy" decoding="async" alt="{% if page.language == 'zh' %}{{ p.media.alt_zh | default: p.title_zh }}{% else %}{{ p.media.alt_en | default: p.title_en }}{% endif %}">
           <div class="project-card__body">
-            <div class="project-card__meta">0{{ forloop.index }} &middot; {% if page.language == 'zh' %}{{ p.home_meta_zh }}{% else %}{{ p.home_meta_en }}{% endif %}</div>
             <h3>{% if page.language == 'zh' %}{{ p.title_zh }}{% else %}{{ p.title_en }}{% endif %}{% if p.subtitle_en %} ({{ p.subtitle_en }}){% endif %}</h3>
             <p>{% if page.language == 'zh' %}{{ p.home_blurb_zh }}{% else %}{{ p.home_blurb_en }}{% endif %}</p>
             <div class="project-card__links">
@@ -170,7 +164,6 @@ js:
   <section class="homepage-section homepage-contact" id="contact">
     <div class="contact-grid">
       <div class="contact-intro">
-        <p class="homepage-eyebrow">05 / 联系</p>
         <h2>与我交流</h2>
         <p class="contact-intro__desc">欢迎就科研合作、学术报告与期刊审稿与我联系。</p>
 
