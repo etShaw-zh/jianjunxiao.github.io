@@ -3,8 +3,6 @@ en:
     url: /publications/
   - label: Software
     url: /projects/
-  - label: Talks
-    url: /talk/
   - label: News
     url: /life/
   - label: About
@@ -16,8 +14,6 @@ zh:
     url: /zh/publications/
   - label: 研发
     url: /zh/projects/
-  - label: 报告
-    url: /zh/talk/
   - label: 动态
     url: /zh/life/
   - label: 关于

@@ -14,11 +14,12 @@ layout: null
     {% for item in feed_items limit:20 %}
       {% assign item_anchor = "news-" | append: item.date | append: "-" | append: item.order %}
       {% assign item_url = "/life/#" | append: item_anchor | absolute_url %}
-      {% assign item_date_iso = item.date | append: "-01" %}
+      {% assign item_date_iso = item.date %}
+      {% if item.date.size == 7 %}{% assign item_date_iso = item.date | append: "-01" %}{% endif %}
       <item>
         <title>{{ item.title_en | xml_escape }}</title>
         <description>{{ item.body_en | strip_html | xml_escape }}</description>
-        <pubDate>{{ item_date_iso | date_to_rfc822 }}</pubDate>
+        {% if item.date.size >= 7 %}<pubDate>{{ item_date_iso | date_to_rfc822 }}</pubDate>{% endif %}
         <link>{{ item_url }}</link>
         <guid isPermaLink="true">{{ item_url }}</guid>
         {% if item.category %}<category>{{ item.category | xml_escape }}</category>{% endif %}

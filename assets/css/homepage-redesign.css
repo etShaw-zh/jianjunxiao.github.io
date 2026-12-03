@@ -2841,6 +2841,26 @@ a.chip:focus-visible {
   margin-bottom: 0;
 }
 
+.news-entry__report-title {
+  color: var(--text);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  margin: 0.65rem 0 0;
+}
+
+.news-entry__report-meta {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  margin: 0.2rem 0 0;
+}
+
+@media (min-width: 992px) {
+  .news-entry:not(:has(.news-entry__thumb-btn)) .news-entry__body {
+    grid-column: 2 / -1;
+  }
+}
+
 .news-entry__links {
   display: flex;
   flex-wrap: wrap;

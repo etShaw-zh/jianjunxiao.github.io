@@ -1,5 +1,4 @@
 {% assign news_items = site.data.news | sort: "date" | reverse %}
-{% if include.language == 'zh' %}{% assign talk_base = '/zh/talk/' %}{% else %}{% assign talk_base = '/talk/' %}{% endif %}
 
 {% if include.mode == 'archive' %}
   {% assign academic_count = news_items | where: "category", "academic" | size %}
@@ -14,7 +13,6 @@
     {% assign ui_personal = "个人与生活" %}
     {% assign ui_cat_academic = "学术" %}
     {% assign ui_cat_life = "生活" %}
-    {% assign ui_more = "全部学术报告档案" %}
   {% else %}
     {% assign ui_title = "News &amp; Updates" %}
     {% assign ui_sub = "Academic talks, awards, conferences, and selected milestones, newest first." %}
@@ -23,7 +21,6 @@
     {% assign ui_personal = "Personal" %}
     {% assign ui_cat_academic = "Academic" %}
     {% assign ui_cat_life = "Personal" %}
-    {% assign ui_more = "All talks in the archive" %}
   {% endif %}
 
   <div class="homepage-shell news-page" data-news-archive>
@@ -44,7 +41,6 @@
           {{ ui_personal }} ({{ life_count }})
         </button>
       </div>
-      <a class="news-archive__more" href="{{ talk_base | relative_url }}">{{ ui_more }} &rarr;</a>
     </div>
 
     <div class="news-timeline">
@@ -64,7 +60,7 @@
 
         <li class="news-entry" data-news-category="{{ item_cat }}" id="news-{{ item.date }}-{{ item.order }}">
           <div class="news-entry__meta">
-            <span class="news-entry__month">{% if include.language == 'zh' %}{{ month_num }} 月{% else %}{{ month_names[month_idx] | slice: 0, 3 }}{% endif %}</span>
+            {% if item.date.size >= 7 %}<span class="news-entry__month">{% if include.language == 'zh' %}{{ month_num }} 月{% else %}{{ month_names[month_idx] | slice: 0, 3 }}{% endif %}</span>{% endif %}
             {% if item_cat == "life" %}
               <span class="news-entry__cat">{{ ui_cat_life }}</span>
             {% endif %}
@@ -79,15 +75,32 @@
                 {{ item.body_en }}
               {% endif %}
             </div>
+            {% if item.presentation %}
+              {% assign presentation = item.presentation %}
+              {% assign report_title = presentation.title %}
+              {% assign report_venue = presentation.venue %}
+              {% assign report_location = presentation.location %}
+              {% assign report_note = presentation.note %}
+              {% if include.language == 'zh' %}
+                {% assign report_title = presentation.title_zh %}
+                {% assign report_venue = presentation.venue_zh %}
+                {% assign report_location = presentation.location_zh %}
+                {% assign report_note = presentation.note_zh %}
+              {% endif %}
+              {% unless report_title == item.title_en or report_title == item.title_zh %}
+                <p class="news-entry__report-title">{% if include.language == 'zh' %}报告题目：{% else %}Talk: {% endif %}{{ report_title | escape }}</p>
+              {% endunless %}
+              {% if report_venue != '' or report_location != '' %}
+                <p class="news-entry__report-meta">{{ report_venue | escape }}{% if report_venue != '' and report_location != '' %} &middot; {% endif %}{{ report_location | escape }}</p>
+              {% endif %}
+              {% if report_note %}<p class="news-entry__report-meta">{{ report_note | escape }}</p>{% endif %}
+            {% endif %}
             {% if item.links %}
               <div class="news-entry__links">
                 {% for link in item.links %}
                   <a href="{{ link.url }}" target="_blank" rel="noopener">{% if include.language == 'zh' %}{{ link.label_zh }}{% else %}{{ link.label_en }}{% endif %} <span aria-hidden="true">&#8599;</span></a>
                 {% endfor %}
               </div>
-            {% endif %}
-            {% if item.talk %}
-              <a class="news-item__talk" href="{{ talk_base | relative_url }}#{{ item.talk }}">{% if include.language == 'zh' %}学术档案 &rarr;{% else %}Talk archive &rarr;{% endif %}</a>
             {% endif %}
           </div>
 
@@ -143,16 +156,12 @@
           {{ item.body_en }}
         {% endif %}
       </div>
-      {% if item.links or item.talk %}
+      {% if item.links %}
         <div class="publication-item__meta">
           {% if item.links %}
             {% for link in item.links %}
               <a href="{{ link.url }}" target="_blank" rel="noopener">{% if include.language == 'zh' %}{{ link.label_zh }}{% else %}{{ link.label_en }}{% endif %}</a>{% unless forloop.last %}&nbsp;·&nbsp;{% endunless %}
             {% endfor %}
-          {% endif %}
-          {% if item.links and item.talk %}&nbsp;·&nbsp;{% endif %}
-          {% if item.talk %}
-            <a href="{{ talk_base | relative_url }}#{{ item.talk }}">{% if include.language == 'zh' %}学术档案 &rarr;{% else %}Talk archive &rarr;{% endif %}</a>
           {% endif %}
         </div>
       {% endif %}

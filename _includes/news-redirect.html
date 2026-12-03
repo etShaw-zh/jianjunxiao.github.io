@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="{{ page.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{{ page.redirect-target | absolute_url }}">
+  <meta http-equiv="refresh" content="0; url={{ page.redirect-target | relative_url }}">
+  <title>{% if page.language == 'zh' %}报告已合并至动态{% else %}Talks have moved to News{% endif %}</title>
+</head>
+<body>
+  <p><a href="{{ page.redirect-target | relative_url }}">{% if page.language == 'zh' %}前往动态与记录{% else %}Continue to News &amp; Updates{% endif %}</a></p>
+  <script>
+    (function () {
+      var target = {{ page.redirect-target | relative_url | jsonify }};
+      var anchors = {
+        {% assign migrated = site.data.news | where_exp: "n", "n.legacy_talk" %}
+        {% for item in migrated %}{{ item.legacy_talk | jsonify }}: "news-{{ item.date }}-{{ item.order }}"{% unless forloop.last %},{% endunless %}{% endfor %}
+      };
+      var anchor = anchors[window.location.hash.slice(1)];
+      window.location.replace(target + (anchor ? '#' + anchor : ''));
+    })();
+  </script>
+</body>
+</html>
