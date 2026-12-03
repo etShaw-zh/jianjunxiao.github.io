@@ -1125,6 +1125,35 @@ table td {
   line-height: 1.4;
 }
 
+html[lang="zh"] .homepage-metrics__footer {
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.6rem;
+}
+
+@media (min-width: 992px) {
+  html[lang="zh"] .homepage-hero__copy {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    padding-top: 0.75rem;
+  }
+
+  html[lang="zh"] .homepage-hero__lead {
+    line-height: 1.9;
+    max-width: 24em;
+  }
+
+  html[lang="zh"] .homepage-social-bar {
+    margin-bottom: 1.75rem;
+  }
+
+  html[lang="zh"] .homepage-metrics {
+    margin-top: auto;
+  }
+}
+
 .homepage-metrics__footer a {
   color: var(--text-strong);
   font-family: var(--font-mono);
@@ -1284,7 +1313,7 @@ table td {
 
 .rg-pub-entry {
   border-bottom: 1px solid var(--border);
-  padding: 1.25rem 0;
+  padding: 1rem 0;
 }
 
 .rg-pub-entry:first-child {
@@ -1357,9 +1386,9 @@ table td {
 .rg-pub-entry__overview {
   align-items: start;
   display: grid;
-  gap: 1.5rem;
-  grid-template-columns: minmax(0, 1fr) 252px;
-  margin-top: 0.7rem;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  margin-top: 0.45rem;
 }
 
 .rg-pub-entry__copy {
@@ -1436,7 +1465,7 @@ html[lang^="zh"] .rg-pub-entry__abstract {
 }
 
 .rg-figures-details {
-  margin-top: 0.35rem;
+  margin-top: 0.15rem;
 }
 
 .rg-figures-details > summary {
