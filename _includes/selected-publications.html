@@ -35,7 +35,7 @@
           <button type="button" class="rg-figure-tile" data-zoom-group="{{ pub.zoom_group }}" data-zoom-img="{{ pub.preview.img }}" data-zoom-caption="{% if pub_lang == 'zh' %}{{ pub.preview.zoom_caption_zh | escape }}{% else %}{{ pub.preview.zoom_caption_en | escape }}{% endif %}">
             <span class="rg-figure-tile__thumb">
               <span class="rg-figure-tile__kind{% if pub.preview.kind == 'table' %} rg-figure-tile__kind--table{% endif %}">{% if pub.preview.kind == 'table' %}{% if pub_lang == 'zh' %}表{% else %}TABLE{% endif %}{% else %}{% if pub_lang == 'zh' %}图{% else %}FIG{% endif %}{% endif %}</span>
-              <img src="{{ pub.preview.img }}" loading="lazy" decoding="async" alt="{% if pub_lang == 'zh' %}{{ pub.preview.alt_zh | escape }}{% else %}{{ pub.preview.alt_en | escape }}{% endif %}">
+              <img src="{{ pub.preview.img | split: '.' | first }}-480.jpg" loading="lazy" decoding="async" alt="{% if pub_lang == 'zh' %}{{ pub.preview.alt_zh | escape }}{% else %}{{ pub.preview.alt_en | escape }}{% endif %}">
             </span>
             <span class="rg-figure-tile__cap">{% if pub_lang == 'zh' %}{{ pub.preview.cap_zh }}{% else %}{{ pub.preview.cap_en }}{% endif %}</span>
           </button>
@@ -56,7 +56,7 @@
               <button type="button" class="rg-figure-tile" data-zoom-group="{{ pub.zoom_group }}" data-zoom-img="{{ fig.img }}" data-zoom-caption="{% if pub_lang == 'zh' %}{{ fig.zoom_caption_zh | escape }}{% else %}{{ fig.zoom_caption_en | escape }}{% endif %}">
                 <span class="rg-figure-tile__thumb">
                   <span class="rg-figure-tile__kind{% if fig.kind == 'table' %} rg-figure-tile__kind--table{% endif %}">{% if fig.kind == 'table' %}{% if pub_lang == 'zh' %}表{% else %}TABLE{% endif %}{% else %}{% if pub_lang == 'zh' %}图{% else %}FIG{% endif %}{% endif %}</span>
-                  <img src="{{ fig.img }}" loading="lazy" decoding="async" alt="{% if pub_lang == 'zh' %}{{ fig.alt_zh | escape }}{% else %}{{ fig.alt_en | escape }}{% endif %}">
+                  <img src="{{ fig.img | split: '.' | first }}-480.jpg" loading="lazy" decoding="async" alt="{% if pub_lang == 'zh' %}{{ fig.alt_zh | escape }}{% else %}{{ fig.alt_en | escape }}{% endif %}">
                 </span>
                 <span class="rg-figure-tile__cap">{% if pub_lang == 'zh' %}{{ fig.cap_zh }}{% else %}{{ fig.cap_en }}{% endif %}</span>
               </button>

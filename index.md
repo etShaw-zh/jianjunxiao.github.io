@@ -147,7 +147,7 @@ js:
     <div class="project-grid">
       {% for p in home_projects %}
         <article class="project-card">
-          <img class="project-card__media" src="{{ p.media.src }}" loading="lazy" decoding="async" alt="{% if page.language == 'zh' %}{{ p.media.alt_zh | default: p.title_zh }}{% else %}{{ p.media.alt_en | default: p.title_en }}{% endif %}">
+          <img class="project-card__media" src="{{ p.media.src | split: '.' | first }}-800.jpg" loading="lazy" decoding="async" alt="{% if page.language == 'zh' %}{{ p.media.alt_zh | default: p.title_zh }}{% else %}{{ p.media.alt_en | default: p.title_en }}{% endif %}">
           <div class="project-card__body">
             <h3>{% if page.language == 'zh' %}{{ p.title_zh }}{% else %}{{ p.title_en }}{% endif %}{% if p.subtitle_en %} ({{ p.subtitle_en }}){% endif %}</h3>
             <p>{% if page.language == 'zh' %}{{ p.home_blurb_zh }}{% else %}{{ p.home_blurb_en }}{% endif %}</p>

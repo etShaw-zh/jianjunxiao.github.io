@@ -42,7 +42,7 @@
                 <source src="{{ project.media.src }}" type="video/mp4">
               </video>
             {% else %}
-              <img src="{{ project.media.src }}" alt="{{ p_alt | escape }}" loading="lazy" decoding="async">
+              <img src="{{ project.media.src | split: '.' | first }}-800.jpg" srcset="{{ project.media.src | split: '.' | first }}-800.jpg 800w, {{ project.media.src }} {{ project.media.src_w }}w" sizes="(max-width: 767px) calc(100vw - 2rem), 570px" alt="{{ p_alt | escape }}" loading="lazy" decoding="async">
             {% endif %}
           {% else %}
             <span aria-hidden="true">{{ p_title }}</span>
@@ -96,7 +96,7 @@
                     <source src="{{ project.media.src }}" type="video/mp4">
                   </video>
                 {% else %}
-                  <img src="{{ project.media.src }}" alt="{{ p_alt | escape }}" loading="lazy" decoding="async">
+                  <img src="{{ project.media.src | split: '.' | first }}-800.jpg" alt="{{ p_alt | escape }}" loading="lazy" decoding="async">
                 {% endif %}
               {% else %}
                 <span aria-hidden="true">{{ p_title }}</span>

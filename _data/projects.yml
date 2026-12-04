@@ -22,6 +22,7 @@ items:
     media:
       type: image
       src: /assets/img/photos/cmooc_platform.jpg
+      src_w: 1280
       alt_en: cMOOC Platform homepage
       alt_zh: cMOOC 平台首页
     links:
@@ -49,6 +50,7 @@ items:
     media:
       type: image
       src: /assets/img/screenshot_2.jpg
+      src_w: 1280
       alt_en: AICodingOfficer automated coding workspace
       alt_zh: AICodingOfficer 自动编码工作区
     links:

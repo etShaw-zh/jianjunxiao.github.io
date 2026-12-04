@@ -7,7 +7,7 @@
 
   {% if include.language == 'zh' %}
     {% assign ui_title = "动态与记录" %}
-    {% assign ui_sub = "学术报告、会议交流、获奖进展与生活节点，按时间倒序排列。" %}
+    {% assign ui_sub = "学术报告、会议交流、获奖进展与生活节点。" %}
     {% assign ui_all = "全部" %}
     {% assign ui_academic = "学术动态" %}
     {% assign ui_personal = "个人与生活" %}
@@ -15,7 +15,7 @@
     {% assign ui_cat_life = "生活" %}
   {% else %}
     {% assign ui_title = "News &amp; Updates" %}
-    {% assign ui_sub = "Academic talks, awards, conferences, and selected milestones, newest first." %}
+    {% assign ui_sub = "Academic talks, awards, conferences, and selected milestones." %}
     {% assign ui_all = "All" %}
     {% assign ui_academic = "Academic" %}
     {% assign ui_personal = "Personal" %}
@@ -107,8 +107,9 @@
           {% if item.image %}
             {% assign item_image_alt = item.image_alt_en | default: item.title_en %}
             {% if include.language == 'zh' %}{% assign item_image_alt = item.image_alt_zh | default: item.title_zh %}{% endif %}
+            {% assign img_base = item.image | split: '.' | first %}
             <button type="button" class="news-thumb-btn news-entry__thumb-btn" data-zoom-img="{{ item.image }}" data-zoom-caption="{{ item_image_alt | escape }}" aria-label="{% if include.language == 'zh' %}查看大图：{% else %}View larger image: {% endif %}{{ item_image_alt | escape }}">
-              <img class="news-entry__thumb" src="{{ item.image }}" loading="lazy" decoding="async" alt="{{ item_image_alt | escape }}">
+              <img class="news-entry__thumb" src="{{ img_base }}-640.jpg" srcset="{{ img_base }}-320.jpg 320w, {{ img_base }}-640.jpg 640w" sizes="(max-width: 767px) 318px, 240px" loading="lazy" decoding="async" alt="{{ item_image_alt | escape }}">
             </button>
           {% endif %}
         </li>
@@ -169,8 +170,9 @@
     {% if item.image %}
       {% assign item_image_alt = item.image_alt_en | default: item.title_en %}
       {% if include.language == 'zh' %}{% assign item_image_alt = item.image_alt_zh | default: item.title_zh %}{% endif %}
+      {% assign img_base = item.image | split: '.' | first %}
       <button type="button" class="news-thumb-btn" data-zoom-img="{{ item.image }}" data-zoom-caption="{{ item_image_alt | escape }}" aria-label="{% if include.language == 'zh' %}查看大图：{% else %}View larger image: {% endif %}{{ item_image_alt | escape }}">
-        <img class="news-item__thumb" src="{{ item.image }}" loading="lazy" decoding="async" alt="{{ item_image_alt | escape }}">
+        <img class="news-item__thumb" src="{{ img_base }}-320.jpg" srcset="{{ img_base }}-320.jpg 320w, {{ img_base }}-640.jpg 640w" sizes="82px" loading="lazy" decoding="async" alt="{{ item_image_alt | escape }}">
       </button>
     {% endif %}
   </li>
