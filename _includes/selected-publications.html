@@ -4,6 +4,7 @@
 <div class="rg-pub-list">
   {% for pub in selected_items %}
     {% assign extra_figs = pub.figures.size %}
+    {% assign total_figs = pub.figures.size | plus: 1 %}
     <article class="rg-pub-entry">
       <div class="rg-pub-entry__top">
         <div class="rg-pub-entry__meta">
@@ -43,7 +44,10 @@
       </div>
 
       <details class="rg-figures-details">
-        <summary>{% if pub_lang == 'zh' %}查看另外 {{ extra_figs }} 张图表{% else %}View {{ extra_figs }} more figures &amp; tables{% endif %}</summary>
+        <summary>
+          <span class="rg-figures-summary--desktop">{% if pub_lang == 'zh' %}查看另外 {{ extra_figs }} 张图表{% else %}View {{ extra_figs }} more figures &amp; tables{% endif %}</span>
+          <span class="rg-figures-summary--mobile">{% if pub_lang == 'zh' %}查看全部 {{ total_figs }} 张图表{% else %}View all {{ total_figs }} figures &amp; tables{% endif %}</span>
+        </summary>
         <div class="rg-figures-wrap" data-rg-strip>
           <div class="rg-figures-bar">
             <div class="rg-figures-bar__controls">
@@ -52,6 +56,13 @@
             </div>
           </div>
           <div class="rg-figures-grid" aria-label="{% if pub_lang == 'zh' %}{{ pub.gallery_aria_zh | escape }}{% else %}{{ pub.gallery_aria_en | escape }}{% endif %}">
+            <button type="button" class="rg-figure-tile rg-figure-tile--mobile-only" data-zoom-group="{{ pub.zoom_group }}" data-zoom-img="{{ pub.preview.img }}" data-zoom-caption="{% if pub_lang == 'zh' %}{{ pub.preview.zoom_caption_zh | escape }}{% else %}{{ pub.preview.zoom_caption_en | escape }}{% endif %}">
+              <span class="rg-figure-tile__thumb">
+                <span class="rg-figure-tile__kind{% if pub.preview.kind == 'table' %} rg-figure-tile__kind--table{% endif %}">{% if pub.preview.kind == 'table' %}{% if pub_lang == 'zh' %}表{% else %}TABLE{% endif %}{% else %}{% if pub_lang == 'zh' %}图{% else %}FIG{% endif %}{% endif %}</span>
+                <img src="{{ pub.preview.img | split: '.' | first }}-480.jpg" loading="lazy" decoding="async" alt="{% if pub_lang == 'zh' %}{{ pub.preview.alt_zh | escape }}{% else %}{{ pub.preview.alt_en | escape }}{% endif %}">
+              </span>
+              <span class="rg-figure-tile__cap">{% if pub_lang == 'zh' %}{{ pub.preview.cap_zh }}{% else %}{{ pub.preview.cap_en }}{% endif %}</span>
+            </button>
             {% for fig in pub.figures %}
               <button type="button" class="rg-figure-tile" data-zoom-group="{{ pub.zoom_group }}" data-zoom-img="{{ fig.img }}" data-zoom-caption="{% if pub_lang == 'zh' %}{{ fig.zoom_caption_zh | escape }}{% else %}{{ fig.zoom_caption_en | escape }}{% endif %}">
                 <span class="rg-figure-tile__thumb">

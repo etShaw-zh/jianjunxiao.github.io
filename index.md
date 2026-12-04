@@ -53,7 +53,7 @@ js:
         <a class="homepage-icon-btn" href="mailto:jianjun.xiao@mail.bnu.edu.cn" title="Email" aria-label="Email">
           {% include icon.html name="email" %}
         </a>
-        <a class="homepage-button" href="/assets/pdf/Xiao_Jianjun_Resume_EN.pdf"><span class="hero-cv-label">Download </span>CV</a>
+        <a class="homepage-button" href="/assets/pdf/Xiao_Jianjun_Resume_EN.pdf"><span><span class="hero-cv-label">Download </span>CV</span></a>
       </div>
 
     </div>

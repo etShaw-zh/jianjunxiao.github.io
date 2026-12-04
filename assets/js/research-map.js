@@ -1202,13 +1202,25 @@
       var groupButtons = groupName
         ? zoomButtons.filter(function (b) { return b.getAttribute('data-zoom-group') === groupName; })
         : [btn];
-      activeGroup = groupButtons.map(function (b) {
-        return {
-          src: b.getAttribute('data-zoom-img'),
+      var seenSrc = {};
+      activeGroup = [];
+      groupButtons.forEach(function (b) {
+        var src = b.getAttribute('data-zoom-img');
+        if (!src || seenSrc[src]) return;
+        seenSrc[src] = true;
+        activeGroup.push({
+          src: src,
           caption: b.getAttribute('data-zoom-caption') || ''
-        };
+        });
       });
-      activeIdx = Math.max(0, groupButtons.indexOf(btn));
+      var clickedSrc = btn.getAttribute('data-zoom-img');
+      activeIdx = 0;
+      for (var gi = 0; gi < activeGroup.length; gi++) {
+        if (activeGroup[gi].src === clickedSrc) {
+          activeIdx = gi;
+          break;
+        }
+      }
 
       if (!overlay) {
         overlay = document.createElement('div');

@@ -27,10 +27,17 @@
     if ('IntersectionObserver' in window) {
       var observer = new IntersectionObserver(function (entries) {
         if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
-        if (!frame.classList.contains('is-loaded')) timer = setTimeout(unavailable, 10000);
         observer.disconnect();
+        if (frame.classList.contains('is-loaded')) return;
+        if (img.complete && !img.naturalWidth) {
+          unavailable();
+          return;
+        }
+        timer = setTimeout(unavailable, 10000);
       });
       observer.observe(frame);
+    } else if (img.complete && !img.naturalWidth) {
+      unavailable();
     } else {
       timer = setTimeout(unavailable, 10000);
     }

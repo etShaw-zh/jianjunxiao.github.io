@@ -489,7 +489,7 @@ table td {
   grid-template-columns: minmax(340px, 410px) minmax(0, 1fr);
   min-height: auto;
   padding: 3.6rem 0 1.6rem;
-  row-gap: 1.5rem;
+  row-gap: 1.15rem;
   scroll-margin-top: 4rem;
 }
 
@@ -1027,7 +1027,7 @@ table td {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
-  margin-top: 1.65rem;
+  margin-top: 1.35rem;
 }
 
 .homepage-social-bar .homepage-button {
@@ -1178,7 +1178,7 @@ html[lang="zh"] .homepage-metrics__footer {
 }
 
 @media (min-width: 992px) {
-  html[lang="zh"] .homepage-metrics {
+  .homepage-metrics {
     align-self: end;
   }
 
@@ -4088,10 +4088,24 @@ li.service-more {
   }
 }
 
+.rg-figure-tile--mobile-only,
+.rg-figures-summary--mobile {
+  display: none;
+}
+
 @media (max-width: 640px) {
-  /* Figure preview stays reachable through "View N more figures & tables" */
-  .rg-pub-entry__preview {
+  /* Move the lead preview figure into the collapsible strip on small screens */
+  .rg-pub-entry__preview,
+  .rg-figures-summary--desktop {
     display: none;
+  }
+
+  .rg-figure-tile--mobile-only {
+    display: flex;
+  }
+
+  .rg-figures-summary--mobile {
+    display: inline;
   }
 }
 
