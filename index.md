@@ -12,6 +12,7 @@ hide-page-heading: true
 show-avatar: false
 js:
   - "/assets/js/research-map.js"
+  - "/assets/js/visitor-map.js"
 ---
 
 {% assign orcid_work_stats = site.data.orcid_work_stats %}
@@ -52,7 +53,7 @@ js:
         <a class="homepage-icon-btn" href="mailto:jianjun.xiao@mail.bnu.edu.cn" title="Email" aria-label="Email">
           {% include icon.html name="email" %}
         </a>
-        <a class="homepage-button" href="/assets/pdf/Xiao_Jianjun_Resume_EN.pdf">Download CV</a>
+        <a class="homepage-button" href="/assets/pdf/Xiao_Jianjun_Resume_EN.pdf"><span class="hero-cv-label">Download </span>CV</a>
       </div>
 
     </div>
@@ -64,7 +65,7 @@ js:
     <div class="homepage-metrics">
       <dl class="homepage-metrics__grid">
         <div class="homepage-metrics__item">
-          <dt class="homepage-metrics__label">Citations &middot; Google Scholar</dt>
+          <dt class="homepage-metrics__label">Citations</dt>
           <dd class="homepage-metrics__value">{{ total_citations }}</dd>
           <dd class="homepage-metrics__breakdown">{{ paper_count }} papers in the map</dd>
         </div>
@@ -91,7 +92,7 @@ js:
       </div>
       <ul class="service-ribbon__list">
         {% for journal in orcid_peer_reviews.journals %}
-          <li{% if forloop.index > 5 %} class="service-pill--extra"{% endif %}><a class="chip service-pill" href="{{ journal.url }}" target="_blank" rel="noopener"><span class="service-pill__label">{{ journal.title }}</span><span class="chip__count">{{ journal.review_count }}</span></a></li>
+          <li{% if forloop.index > 5 %} class="service-pill--extra"{% elsif forloop.index > 2 %} class="service-pill--mobile-extra"{% endif %}><a class="chip service-pill" href="{{ journal.url }}" target="_blank" rel="noopener"><span class="service-pill__label">{{ journal.title }}</span><span class="chip__count">{{ journal.review_count }}</span></a></li>
         {% endfor %}
           {% if orcid_peer_reviews.journals.size > 5 %}
             <li class="service-more"><button type="button" class="service-more__btn" data-service-more aria-expanded="false">+{{ orcid_peer_reviews.journals.size | minus: 5 }} more</button></li>
@@ -103,10 +104,18 @@ js:
         var ribbon = document.getElementById('service');
         var btn = ribbon && ribbon.querySelector('[data-service-more]');
         if (!btn) return;
+        var mobile = window.matchMedia('(max-width: 767px)');
+        function updateLabel() {
+          var count = ribbon.querySelectorAll('.service-pill--extra').length +
+            (mobile.matches ? ribbon.querySelectorAll('.service-pill--mobile-extra').length : 0);
+          btn.textContent = ribbon.classList.contains('is-open') ? 'Show less' : '+' + count + ' more';
+        }
+        mobile.addEventListener('change', updateLabel);
+        updateLabel();
         btn.addEventListener('click', function () {
           var open = ribbon.classList.toggle('is-open');
           btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-          btn.textContent = open ? 'Show less' : '+' + (document.querySelectorAll('.service-pill--extra').length) + ' more';
+          updateLabel();
         });
       })();
     </script>
@@ -188,7 +197,7 @@ js:
           <span class="visitor-map-card__label">Visitors &middot; Flag Map</span>
           <a class="visitor-map-card__link" href="https://info.flagcounter.com/hnzv" target="_blank" rel="noopener">Stats &#8599;</a>
         </div>
-        <a class="visitor-map-card__frame" href="https://info.flagcounter.com/hnzv" target="_blank" rel="noopener" data-placeholder="Loading visitor map…">
+        <a class="visitor-map-card__frame" href="https://info.flagcounter.com/hnzv" target="_blank" rel="noopener" data-placeholder="Loading visitor map…" data-unavailable="Map unavailable · View visitor stats ↗">
           <img src="https://s01.flagcounter.com/map/hnzv/size_l/txt_000000/border_CCCCCC/pageviews_1/viewers_3/flags_3/" width="450" height="211" loading="lazy" decoding="async" alt="Flag Counter visitor map">
         </a>
       </div>

@@ -2163,8 +2163,8 @@ a.chip:focus-visible {
 
 .visitor-map-card__frame {
   align-items: center;
-  aspect-ratio: 450 / 211;
-  background: #ffffff;
+  min-height: 88px;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 0.55rem;
   display: flex;
@@ -2175,8 +2175,7 @@ a.chip:focus-visible {
   transition: border-color 0.18s ease;
 }
 
-/* Placeholder sits behind the third-party image so a slow or blocked
-   flagcounter.com never leaves an empty white box. */
+/* Loading and unavailable states stay compact until the remote image loads. */
 .visitor-map-card__frame::before {
   color: var(--muted);
   content: attr(data-placeholder);
@@ -2188,6 +2187,22 @@ a.chip:focus-visible {
   place-items: center;
   position: absolute;
   text-align: center;
+}
+
+.visitor-map-card__frame.is-loaded {
+  aspect-ratio: 450 / 211;
+  background: #fff;
+}
+
+.visitor-map-card__frame.is-loaded::before {
+  content: none;
+}
+
+.visitor-map-card__frame:not(.is-loaded) img {
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  visibility: hidden;
 }
 
 .visitor-map-card__frame:hover {
@@ -4076,18 +4091,47 @@ li.service-more {
   }
 }
 
-/* Below ~450px a 26-character label no longer fits beside its neighbour, so the
-   two stats stack instead of wrapping the label and misaligning the numbers. */
-@media (max-width: 480px) {
-  .homepage-metrics__grid {
-    gap: 0.85rem;
-    grid-template-columns: minmax(0, 1fr);
+/* Keep mobile statistics compact while aligning values beneath wrapped labels. */
+@media (max-width: 767px) {
+  .homepage-metrics__label {
+    line-height: 1.4;
+    min-height: 2.8em;
   }
 
-  .homepage-metrics__item + .homepage-metrics__item {
-    border-left: 0;
-    border-top: 1px solid var(--border);
-    padding-left: 0;
-    padding-top: 0.85rem;
+  .homepage-social-bar {
+    display: grid;
+    gap: 0.25rem;
+    grid-template-columns: repeat(5, minmax(2.75rem, 1fr)) auto;
+  }
+
+  .homepage-social-bar .homepage-icon-btn {
+    width: 100%;
+  }
+
+  .homepage-social-bar .homepage-button {
+    margin-left: 0;
+    padding-inline: 0.6rem;
+  }
+
+  .hero-cv-label {
+    display: none;
+  }
+
+  .service-ribbon .service-ribbon__list li.service-pill--mobile-extra {
+    display: none;
+  }
+
+  .service-ribbon.is-open .service-ribbon__list li.service-pill--mobile-extra {
+    display: list-item;
+  }
+
+  .service-ribbon__list {
+    gap: 0.15rem 1rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .research-map__mobile-meta-label {
+    display: none;
   }
 }

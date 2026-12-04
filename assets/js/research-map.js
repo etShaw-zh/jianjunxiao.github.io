@@ -1068,7 +1068,7 @@
         if (titleEl) {
           titleEl.textContent = lang === 'zh'
             ? (open ? '收起论文引用星图' : '探索交互式论文星图')
-            : (open ? 'Hide citation orbit map' : 'Explore citation orbit map');
+            : (open ? 'Hide research map' : 'Explore research map');
         }
         if (open) {
           resize();
