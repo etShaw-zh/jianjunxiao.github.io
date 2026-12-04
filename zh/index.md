@@ -55,30 +55,31 @@ js:
         <a class="homepage-button" href="/assets/pdf/Xiao_Jianjun_Resume_CN.pdf">下载简历</a>
       </div>
 
-      <div class="homepage-metrics">
-        <dl class="homepage-metrics__grid">
-          <div class="homepage-metrics__item">
-            <dt class="homepage-metrics__label">总被引 &middot; Google Scholar</dt>
-            <dd class="homepage-metrics__value">{{ total_citations }}</dd>
-            <dd class="homepage-metrics__breakdown">星图收录 {{ paper_count }} 篇论文</dd>
-          </div>
-          <div class="homepage-metrics__item">
-            <dt class="homepage-metrics__label">ORCID 成果</dt>
-            <dd class="homepage-metrics__value">{{ work_total }}</dd>
-            <dd class="homepage-metrics__breakdown">{{ journal_articles }} 期刊 &middot; {{ conference_outputs }} 会议</dd>
-          </div>
-        </dl>
-        <div class="homepage-metrics__footer">
-          <a href="#publications">查看代表研究 &darr;</a>
-          {% if citation_sync %}
-            <span class="homepage-metrics__note">ORCID 含软件与专利 &middot; 更新于 {{ citation_sync | date: "%Y-%m-%d" }}</span>
-          {% endif %}
-        </div>
-      </div>
     </div>
 
     <div class="homepage-hero__map">
       {% include research-map.html language=page.language %}
+    </div>
+
+    <div class="homepage-metrics">
+      <dl class="homepage-metrics__grid">
+        <div class="homepage-metrics__item">
+          <dt class="homepage-metrics__label">总被引 &middot; Google Scholar</dt>
+          <dd class="homepage-metrics__value">{{ total_citations }}</dd>
+          <dd class="homepage-metrics__breakdown">星图收录 {{ paper_count }} 篇论文</dd>
+        </div>
+        <div class="homepage-metrics__item">
+          <dt class="homepage-metrics__label">ORCID 成果</dt>
+          <dd class="homepage-metrics__value">{{ work_total }}</dd>
+          <dd class="homepage-metrics__breakdown">{{ journal_articles }} 期刊 &middot; {{ conference_outputs }} 会议</dd>
+        </div>
+      </dl>
+      <div class="homepage-metrics__footer">
+        <a href="#publications">查看代表研究 &darr;</a>
+        {% if citation_sync %}
+          <span class="homepage-metrics__note">ORCID 含软件与专利 &middot; 更新于 {{ citation_sync | date: "%Y-%m-%d" }}</span>
+        {% endif %}
+      </div>
     </div>
   </section>
 
@@ -187,7 +188,7 @@ js:
           <span class="visitor-map-card__label">访客地图 &middot; Flag Map</span>
           <a class="visitor-map-card__link" href="https://info.flagcounter.com/hnzv" target="_blank" rel="noopener">详情 &#8599;</a>
         </div>
-        <a class="visitor-map-card__frame" href="https://info.flagcounter.com/hnzv" target="_blank" rel="noopener">
+        <a class="visitor-map-card__frame" href="https://info.flagcounter.com/hnzv" target="_blank" rel="noopener" data-placeholder="访客地图加载中…">
           <img src="https://s01.flagcounter.com/map/hnzv/size_l/txt_000000/border_CCCCCC/pageviews_1/viewers_3/flags_3/" width="450" height="211" loading="lazy" decoding="async" alt="Flag Counter 访客地图">
         </a>
       </div>

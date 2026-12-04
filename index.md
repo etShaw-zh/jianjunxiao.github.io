@@ -55,30 +55,31 @@ js:
         <a class="homepage-button" href="/assets/pdf/Xiao_Jianjun_Resume_EN.pdf">Download CV</a>
       </div>
 
-      <div class="homepage-metrics">
-        <dl class="homepage-metrics__grid">
-          <div class="homepage-metrics__item">
-            <dt class="homepage-metrics__label">Citations &middot; Google Scholar</dt>
-            <dd class="homepage-metrics__value">{{ total_citations }}</dd>
-            <dd class="homepage-metrics__breakdown">{{ paper_count }} papers in the map</dd>
-          </div>
-          <div class="homepage-metrics__item">
-            <dt class="homepage-metrics__label">ORCID Works</dt>
-            <dd class="homepage-metrics__value">{{ work_total }}</dd>
-            <dd class="homepage-metrics__breakdown">{{ journal_articles }} journal &middot; {{ conference_outputs }} conf</dd>
-          </div>
-        </dl>
-        <div class="homepage-metrics__footer">
-          <a href="#publications">Explore selected research &darr;</a>
-          {% if citation_sync %}
-            <span class="homepage-metrics__note">ORCID includes software &amp; patents &middot; Updated {{ citation_sync | date: "%Y-%m-%d" }}</span>
-          {% endif %}
-        </div>
-      </div>
     </div>
 
     <div class="homepage-hero__map">
       {% include research-map.html language=page.language %}
+    </div>
+
+    <div class="homepage-metrics">
+      <dl class="homepage-metrics__grid">
+        <div class="homepage-metrics__item">
+          <dt class="homepage-metrics__label">Citations &middot; Google Scholar</dt>
+          <dd class="homepage-metrics__value">{{ total_citations }}</dd>
+          <dd class="homepage-metrics__breakdown">{{ paper_count }} papers in the map</dd>
+        </div>
+        <div class="homepage-metrics__item">
+          <dt class="homepage-metrics__label">ORCID Works</dt>
+          <dd class="homepage-metrics__value">{{ work_total }}</dd>
+          <dd class="homepage-metrics__breakdown">{{ journal_articles }} journal &middot; {{ conference_outputs }} conf</dd>
+        </div>
+      </dl>
+      <div class="homepage-metrics__footer">
+        <a href="#publications">Explore selected research &darr;</a>
+        {% if citation_sync %}
+          <span class="homepage-metrics__note">ORCID includes software &amp; patents &middot; Updated {{ citation_sync | date: "%Y-%m-%d" }}</span>
+        {% endif %}
+      </div>
     </div>
   </section>
 
@@ -187,7 +188,7 @@ js:
           <span class="visitor-map-card__label">Visitors &middot; Flag Map</span>
           <a class="visitor-map-card__link" href="https://info.flagcounter.com/hnzv" target="_blank" rel="noopener">Stats &#8599;</a>
         </div>
-        <a class="visitor-map-card__frame" href="https://info.flagcounter.com/hnzv" target="_blank" rel="noopener">
+        <a class="visitor-map-card__frame" href="https://info.flagcounter.com/hnzv" target="_blank" rel="noopener" data-placeholder="Loading visitor map…">
           <img src="https://s01.flagcounter.com/map/hnzv/size_l/txt_000000/border_CCCCCC/pageviews_1/viewers_3/flags_3/" width="450" height="211" loading="lazy" decoding="async" alt="Flag Counter visitor map">
         </a>
       </div>
