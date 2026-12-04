@@ -7,7 +7,7 @@
   body_en: I gave an invited talk on practical human–AI collaborative research workflows,
     reflecting on why research taste, independent judgment, and scholarly dialogue
     cannot be outsourced to AI.
-  body_zh: 受邀分享人机协同科研工作流与工具链实践，探讨 AI 时代的科研审美、独立判断与学术对话。
+  body_zh: 受邀分享人机协同科研工作流与工具链实践，探讨 AI 时代的科研审美、独立判断与学术对话，以及它们为何无法外包给 AI。
   image: "/assets/img/photos/2026/UIBE-AI4Science.jpg"
   image_alt_en: Selected slides from the invited talk on AI for Science at UIBE
   image_alt_zh: 在对外经济贸易大学 AI for Science 分论坛的分享课件节选
@@ -64,12 +64,12 @@
   recognition_zh: LAK26 博士生论坛入选
   pinned: true
   order: 3
-  title_en: LAK2026 in Bergen
-  title_zh: LAK2026 卑尔根之行
-  body_en: I attended LAK2026 in Bergen, Norway, joined the Doctoral Consortium, and
+  title_en: LAK26 in Bergen
+  title_zh: LAK26 卑尔根之行
+  body_en: I attended LAK26 in Bergen, Norway, joined the Doctoral Consortium, and
     presented our work on collaborative problem solving dynamics in oral and poster
     sessions.
-  body_zh: 在挪威卑尔根参加 LAK2026，入选博士生论坛，并通过口头报告与海报展示分享协作问题解决动态建模研究。
+  body_zh: 在挪威卑尔根参加 LAK26，入选博士生论坛，并通过口头报告与海报展示分享协作问题解决动态建模研究。
   links:
   - label_en: LinkedIn update
     label_zh: LinkedIn 动态
@@ -78,8 +78,8 @@
     label_zh: DOI
     url: https://doi.org/10.1145/3785022.3785049
   image: "/assets/img/photos/2026/LAK26-bergen.jpg"
-  image_alt_en: At LAK2026 in Bergen, Norway
-  image_alt_zh: 在挪威卑尔根参加 LAK2026
+  image_alt_en: At LAK26 in Bergen, Norway
+  image_alt_zh: 在挪威卑尔根参加 LAK26
   image_width: 700px
   category: academic
   legacy_talk: 2026-04

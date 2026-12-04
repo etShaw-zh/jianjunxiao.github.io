@@ -3843,6 +3843,7 @@ html[lang="en"] .about-tags {
   }
 
   .project-grid {
+    display: grid;
     grid-template-columns: minmax(0, 1fr);
   }
 

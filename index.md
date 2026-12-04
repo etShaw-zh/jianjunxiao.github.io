@@ -69,9 +69,9 @@ js:
           <dd class="homepage-metrics__breakdown">{{ paper_count }} papers in the map</dd>
         </div>
         <div class="homepage-metrics__item">
-          <dt class="homepage-metrics__label">ORCID Works</dt>
+          <dt class="homepage-metrics__label">ORCID outputs</dt>
           <dd class="homepage-metrics__value">{{ work_total }}</dd>
-          <dd class="homepage-metrics__breakdown">{{ journal_articles }} journal &middot; {{ conference_outputs }} conf</dd>
+          <dd class="homepage-metrics__breakdown">{{ journal_articles }} journal &middot; {{ conference_outputs }} conference</dd>
         </div>
       </dl>
       <div class="homepage-metrics__footer">
@@ -174,7 +174,7 @@ js:
           <a class="contact-chip" href="https://orcid.org/0000-0003-0000-9630" target="_blank" rel="noopener"><span class="contact-chip__k">ORCID</span><span class="contact-chip__v">0000-0003-0000-9630</span></a>
           <a class="contact-chip" href="https://github.com/etShaw-zh" target="_blank" rel="noopener"><span class="contact-chip__k">GitHub</span><span class="contact-chip__v">@etShaw-zh</span></a>
           <a class="contact-chip" href="https://www.linkedin.com/in/%E5%BB%BA%E5%86%9B-%E8%82%96-2947a6380" target="_blank" rel="noopener"><span class="contact-chip__k">LinkedIn</span><span class="contact-chip__v">Profile &#8599;</span></a>
-          <a class="contact-chip" href="https://rcde.bnu.edu.cn/" target="_blank" rel="noopener"><span class="contact-chip__k">Centre</span><span class="contact-chip__v">Distance Education, BNU &#8599;</span></a>
+          <a class="contact-chip" href="https://rcde.bnu.edu.cn/" target="_blank" rel="noopener"><span class="contact-chip__k">Center</span><span class="contact-chip__v">Distance Education, BNU &#8599;</span></a>
         </div>
 
         <div class="contact-cv-links">

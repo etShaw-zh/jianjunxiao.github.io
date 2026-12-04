@@ -185,8 +185,8 @@ js:
 
       <div class="visitor-map-card" id="visitors">
         <div class="visitor-map-card__head">
-          <span class="visitor-map-card__label">访客地图 &middot; Flag Map</span>
-          <a class="visitor-map-card__link" href="https://info.flagcounter.com/hnzv" target="_blank" rel="noopener">详情 &#8599;</a>
+          <span class="visitor-map-card__label">访客地图</span>
+          <a class="visitor-map-card__link" href="https://info.flagcounter.com/hnzv" target="_blank" rel="noopener">统计 &#8599;</a>
         </div>
         <a class="visitor-map-card__frame" href="https://info.flagcounter.com/hnzv" target="_blank" rel="noopener" data-placeholder="访客地图加载中…">
           <img src="https://s01.flagcounter.com/map/hnzv/size_l/txt_000000/border_CCCCCC/pageviews_1/viewers_3/flags_3/" width="450" height="211" loading="lazy" decoding="async" alt="Flag Counter 访客地图">

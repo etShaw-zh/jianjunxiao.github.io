@@ -29,7 +29,7 @@
     aria-controls="research-map-body"
   >
     <span class="research-map__mobile-toggle-title">
-      {% if map_lang == 'zh' %}收起交互式论文星图{% else %}Hide citation orbit map{% endif %}
+      {% if map_lang == 'zh' %}收起论文引用星图{% else %}Hide citation orbit map{% endif %}
     </span>
     <span class="research-map__mobile-toggle-meta">
       {% if map_lang == 'zh' %}{{ count_all }} 篇 &middot; {{ total_cites }} 引{% else %}{{ count_all }} papers &middot; {{ total_cites }} cites{% endif %}
