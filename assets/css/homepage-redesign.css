@@ -4075,3 +4075,19 @@ li.service-more {
     display: none;
   }
 }
+
+/* Below ~450px a 26-character label no longer fits beside its neighbour, so the
+   two stats stack instead of wrapping the label and misaligning the numbers. */
+@media (max-width: 480px) {
+  .homepage-metrics__grid {
+    gap: 0.85rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .homepage-metrics__item + .homepage-metrics__item {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    padding-left: 0;
+    padding-top: 0.85rem;
+  }
+}
