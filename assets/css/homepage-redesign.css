@@ -1178,6 +1178,10 @@ html[lang="zh"] .homepage-metrics__footer {
 }
 
 @media (min-width: 992px) {
+  html[lang="zh"] .homepage-metrics {
+    align-self: end;
+  }
+
   html[lang="zh"] .homepage-hero__copy {
     align-self: stretch;
     display: flex;
