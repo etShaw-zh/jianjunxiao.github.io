@@ -183,3 +183,27 @@ items:
       - label_en: Releases
         label_zh: 下载
         url: https://github.com/etShaw-zh/zotero-evidence/releases
+  - key: zotracer
+    title_en: ZoTracer
+    title_zh: ZoTracer
+    category_en: Research Tool
+    category_zh: 科研工具
+    description_en: >-
+      A local research history and dashboard plugin for Zotero 7+: tracks
+      reading, annotations, notes, and library activity with calendar heatmaps,
+      trends, collection breakdowns, and focus rankings, plus idea rediscovery,
+      optional AI insights, milestones, and CSV or Flomo export.
+    description_zh: "面向 Zotero 7+ 的本地研究历史面板插件：记录阅读、批注、笔记与文库整理，以日历热力图、活动趋势、分类分布与高频关注排行呈现研究轨迹，并支持研究回顾、可选 AI 洞察、里程碑及 CSV 与 Flomo 导出。"
+    media:
+      type: image
+      src: /assets/img/photos/2026/zotracer.jpg
+      src_w: 1280
+      alt_en: ZoTracer overview with research activity trends and calendar heatmap
+      alt_zh: ZoTracer 活动概览，展示研究趋势与日历热力图
+    links:
+      - label_en: GitHub
+        label_zh: GitHub
+        url: https://github.com/etShaw-zh/zotracer
+      - label_en: Releases
+        label_zh: 下载
+        url: https://github.com/etShaw-zh/zotracer/releases
