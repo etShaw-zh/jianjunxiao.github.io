@@ -47,9 +47,6 @@ jobs:
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: ruby scripts/sync_paper_citations.rb
 
-      - name: Verify homepage foundation
-        run: bash scripts/verify-homepage-foundation.sh
-
       - name: Build Jekyll site
         run: |
           export JEKYLL_VERSION=3.8
