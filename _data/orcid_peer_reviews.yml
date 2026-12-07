@@ -2,9 +2,9 @@
 orcid_id: 0000-0003-0000-9630
 source: orcid
 source_url: https://orcid.org/0000-0003-0000-9630
-last_synced_at: '2026-11-30T05:10:24Z'
-review_count: 30
-journal_count: 14
+last_synced_at: '2026-12-07T08:24:44Z'
+review_count: 31
+journal_count: 15
 journals:
 - issn: 1873-782x
   title: Computers & Education
@@ -61,4 +61,8 @@ journals:
 - issn: 2662-9283
   title: SN Social Sciences
   url: https://portal.issn.org/resource/ISSN/2662-9283
+  review_count: 1
+- issn: 2296-2565
+  title: Frontiers in public health
+  url: https://portal.issn.org/resource/ISSN/2296-2565
   review_count: 1
