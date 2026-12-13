@@ -29,35 +29,39 @@ items:
       - label_en: Website
         label_zh: 网站
         url: https://cmooc.bnu.edu.cn
-  - key: aicodingofficer
-    title_en: AICodingOfficer
-    title_zh: AICodingOfficer
-    subtitle_en: AICO
-    subtitle_zh: AICO
+  - key: zotracer
+    title_en: ZoTracer
+    title_zh: ZoTracer
     category_en: Research Tool
     category_zh: 科研工具
+    home_order: 2
+    home_meta_en: "Zotero 7+ Plugin · Open Source"
+    home_meta_zh: "Zotero 7+ 插件 · 开源工具"
+    home_blurb_en: "A local research history and dashboard plugin for Zotero 7+ with calendar heatmaps, activity trends, idea rediscovery, and optional AI insights."
+    home_blurb_zh: "面向 Zotero 7+ 的本地研究历史面板插件，提供日历热力图、活动趋势、研究回顾与可选 AI 洞察。"
     featured: true
     description_en: >-
-      An AI assistant for qualitative coding of text and discourse, with
-      support for multiple classification models. Built with PyQt6, it runs on
-      Windows, macOS, and Linux.
-    description_zh: "支持多种分类模型的 AI 文本编码助手，用于质性文本与话语分析。基于 PyQt6 开发，可运行于 Windows、macOS 和 Linux。"
+      A local research history and dashboard plugin for Zotero 7+: tracks
+      reading, annotations, notes, and library activity with calendar heatmaps,
+      trends, collection breakdowns, and focus rankings, plus idea rediscovery,
+      optional AI insights, milestones, and CSV or Flomo export.
+    description_zh: "面向 Zotero 7+ 的本地研究历史面板插件：记录阅读、批注、笔记与文库整理，以日历热力图、活动趋势、分类分布与高频关注排行呈现研究轨迹，并支持研究回顾、可选 AI 洞察、里程碑及 CSV 与 Flomo 导出。"
     media:
       type: image
-      src: /assets/img/screenshot_2.jpg
+      src: /assets/img/photos/2026/zotracer.jpg
       src_w: 1280
-      alt_en: AICodingOfficer automated coding workspace
-      alt_zh: AICodingOfficer 自动编码工作区
+      alt_en: ZoTracer dashboard with activity heatmap and trends alongside the Zotero reader annotation sidebar
+      alt_zh: ZoTracer 研究面板活动热力图与趋势图，以及 Zotero 阅读器批注导航侧栏
     links:
+      - label_en: Website
+        label_zh: 官网
+        url: https://zotracer.xiaojianjun.cn
       - label_en: GitHub
         label_zh: GitHub
-        url: https://github.com/etShaw-zh/AICodingAssistant-Pro
-      - label_en: Docs
-        label_zh: 文档
-        url: https://aicodingassistant-pro.readthedocs.io/en/latest/index.html
+        url: https://github.com/etShaw-zh/zotracer
       - label_en: Releases
         label_zh: 下载
-        url: https://github.com/etShaw-zh/AICodingAssistant-Pro/releases
+        url: https://github.com/etShaw-zh/zotracer/releases
   - key: facihub
     title_en: FaciHub
     title_zh: FaciHub
@@ -178,35 +182,31 @@ items:
       - label_en: Releases
         label_zh: 下载
         url: https://github.com/etShaw-zh/zotero-evidence/releases
-  - key: zotracer
-    title_en: ZoTracer
-    title_zh: ZoTracer
+  - key: aicodingofficer
+    title_en: AICodingOfficer
+    title_zh: AICodingOfficer
+    subtitle_en: AICO
+    subtitle_zh: AICO
     category_en: Research Tool
     category_zh: 科研工具
-    home_order: 2
-    home_meta_en: "Zotero 7+ Plugin · Open Source"
-    home_meta_zh: "Zotero 7+ 插件 · 开源工具"
-    home_blurb_en: "A local research history and dashboard plugin for Zotero 7+ with calendar heatmaps, activity trends, idea rediscovery, and optional AI insights."
-    home_blurb_zh: "面向 Zotero 7+ 的本地研究历史面板插件，提供日历热力图、活动趋势、研究回顾与可选 AI 洞察。"
     description_en: >-
-      A local research history and dashboard plugin for Zotero 7+: tracks
-      reading, annotations, notes, and library activity with calendar heatmaps,
-      trends, collection breakdowns, and focus rankings, plus idea rediscovery,
-      optional AI insights, milestones, and CSV or Flomo export.
-    description_zh: "面向 Zotero 7+ 的本地研究历史面板插件：记录阅读、批注、笔记与文库整理，以日历热力图、活动趋势、分类分布与高频关注排行呈现研究轨迹，并支持研究回顾、可选 AI 洞察、里程碑及 CSV 与 Flomo 导出。"
+      An AI assistant for qualitative coding of text and discourse, with
+      support for multiple classification models. Built with PyQt6, it runs on
+      Windows, macOS, and Linux.
+    description_zh: "支持多种分类模型的 AI 文本编码助手，用于质性文本与话语分析。基于 PyQt6 开发，可运行于 Windows、macOS 和 Linux。"
     media:
       type: image
-      src: /assets/img/photos/2026/zotracer.jpg
+      src: /assets/img/screenshot_2.jpg
       src_w: 1280
-      alt_en: ZoTracer overview with research activity trends and calendar heatmap
-      alt_zh: ZoTracer 活动概览，展示研究趋势与日历热力图
+      alt_en: AICodingOfficer automated coding workspace
+      alt_zh: AICodingOfficer 自动编码工作区
     links:
-      - label_en: Website
-        label_zh: 官网
-        url: https://zotracer.xiaojianjun.cn
       - label_en: GitHub
         label_zh: GitHub
-        url: https://github.com/etShaw-zh/zotracer
+        url: https://github.com/etShaw-zh/AICodingAssistant-Pro
+      - label_en: Docs
+        label_zh: 文档
+        url: https://aicodingassistant-pro.readthedocs.io/en/latest/index.html
       - label_en: Releases
         label_zh: 下载
-        url: https://github.com/etShaw-zh/zotracer/releases
+        url: https://github.com/etShaw-zh/AICodingAssistant-Pro/releases
