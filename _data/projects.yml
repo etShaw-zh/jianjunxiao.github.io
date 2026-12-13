@@ -201,6 +201,9 @@ items:
       alt_en: ZoTracer overview with research activity trends and calendar heatmap
       alt_zh: ZoTracer 活动概览，展示研究趋势与日历热力图
     links:
+      - label_en: Website
+        label_zh: 官网
+        url: https://zotracer.xiaojianjun.cn
       - label_en: GitHub
         label_zh: GitHub
         url: https://github.com/etShaw-zh/zotracer
