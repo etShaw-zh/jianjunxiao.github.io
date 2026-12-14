@@ -73,7 +73,8 @@ items:
     description_zh: "面向 cMOOC 的 AI-in-the-loop 讨论促进工作流：AI 生成回复、人工审核后发布，在一门为期 5 周的 cMOOC（N = 606）中完成评估。"
     media:
       type: image
-      src: /assets/img/photos/2026/figures/pca26-fig2-interface.jpg
+      src: /assets/img/photos/2026/facihub.jpg
+      src_w: 1280
       alt_en: FaciHub interface screenshot
       alt_zh: FaciHub 交互界面截图
     links:
@@ -93,6 +94,7 @@ items:
     media:
       type: image
       src: /assets/img/photos/minicmooc.jpg
+      src_w: 1260
       alt_en: Mini cMOOC Platform
       alt_zh: cMOOC 小程序
     links: []
@@ -126,6 +128,7 @@ items:
     media:
       type: image
       src: /assets/img/photos/202001-learning-analysis-system-min.jpg
+      src_w: 1280
       alt_en: Smart learning analysis system
       alt_zh: 智慧线学习分析系统
     links: []
@@ -145,6 +148,7 @@ items:
     media:
       type: image
       src: /assets/img/photos/2026/bnu-etd-extension.jpg
+      src_w: 900
       alt_en: BNU ETD Exporter extension popup
       alt_zh: 小鸦PDF 扩展弹窗界面
     links:
@@ -173,6 +177,7 @@ items:
     media:
       type: image
       src: /assets/img/photos/2026/zotero-evidence.jpg
+      src_w: 900
       alt_en: Zotero Evidence workflow inside the Zotero library pane
       alt_zh: Zotero Evidence 在 Zotero 文献库中的审查流程界面
     links:
