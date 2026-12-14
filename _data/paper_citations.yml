@@ -1,7 +1,7 @@
 ---
 source: google_scholar+openalex
 google_scholar_user: FaqCcFoAAAAJ
-last_synced_at: '2026-12-07T13:05:09Z'
+last_synced_at: '2026-12-14T18:58:07Z'
 google_scholar_synced_at: '2026-12-07T08:24:47Z'
 paper_count: 19
 tracked_papers: 13
@@ -52,7 +52,7 @@ papers:
     citations: 106
     source: google_scholar
     citations_gs: 106
-    citations_openalex: 98
+    citations_openalex: 101
     doi: 10.1057/s41599-025-05097-z
   role-recognition-2025:
     citations: 12
