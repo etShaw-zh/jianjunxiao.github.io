@@ -14,7 +14,7 @@
 {% assign total_cites = site.data.paper_citations.total_citations | default: 0 %}
 
 <div
-  class="research-map is-mobile-open"
+  class="research-map"
   data-research-map
   data-lang="{{ map_lang }}"
   data-avatar="{{ '/assets/img/jianjunxiao-hero-320.jpg' | relative_url }}"
@@ -25,11 +25,11 @@
     type="button"
     class="research-map__mobile-toggle"
     data-map-mobile-toggle
-    aria-expanded="true"
+    aria-expanded="false"
     aria-controls="research-map-body"
   >
     <span class="research-map__mobile-toggle-title">
-      {% if map_lang == 'zh' %}收起论文引用星图{% else %}Hide research map{% endif %}
+      {% if map_lang == 'zh' %}探索论文引用星图{% else %}Explore research map{% endif %}
     </span>
     <span class="research-map__mobile-toggle-meta">
       {% if map_lang == 'zh' %}{{ count_all }} 篇 &middot; {{ total_cites }} 引{% else %}{{ count_all }}<span class="research-map__mobile-meta-label"> papers</span> &middot; {{ total_cites }}<span class="research-map__mobile-meta-label"> cites</span>{% endif %}
