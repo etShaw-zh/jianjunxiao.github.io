@@ -50,8 +50,8 @@ items:
       type: image
       src: /assets/img/photos/2026/zotracer.jpg
       src_w: 1280
-      alt_en: ZoTracer dashboard with activity heatmap and trends alongside the Zotero reader annotation sidebar
-      alt_zh: ZoTracer 研究面板活动热力图与趋势图，以及 Zotero 阅读器批注导航侧栏
+      alt_en: ZoTracer social preview featuring reading history, Literature Radar, and the status bar
+      alt_zh: ZoTracer 社交预览图，展示阅读历史、文献雷达与状态栏功能
     links:
       - label_en: Website
         label_zh: 官网
