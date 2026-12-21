@@ -5,7 +5,7 @@
   {% for pub in selected_items %}
     {% assign extra_figs = pub.figures.size %}
     {% assign total_figs = pub.figures.size | plus: 1 %}
-    <article class="rg-pub-entry">
+    <article class="rg-pub-entry" id="selected-{{ pub.id }}" tabindex="-1">
       <div class="rg-pub-entry__top">
         <div class="rg-pub-entry__meta">
           <span class="rg-pub-entry__num">{{ pub.num }}</span>
@@ -14,8 +14,11 @@
         </div>
         <div class="rg-pub-entry__links">
           {% for link in pub.links %}
-            <a class="rg-pub-entry__link{% if link.muted %} rg-pub-entry__link--muted{% endif %}" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }} &#8599;</a>
+            <a class="rg-pub-entry__link{% if link.muted %} rg-pub-entry__link--muted{% endif %}" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
           {% endfor %}
+          {% if pub.project_key %}
+            <a class="rg-pub-entry__link" href="{% if pub_lang == 'zh' %}/zh{% endif %}/projects/#{{ pub.project_key }}">{% if pub_lang == 'zh' %}查看系统{% else %}View system{% endif %}</a>
+          {% endif %}
         </div>
       </div>
 
@@ -28,6 +31,12 @@
             <p class="rg-pub-entry__takeaway">
               <span class="rg-pub-entry__label">{% if pub_lang == 'zh' %}核心发现{% else %}Key finding{% endif %}</span>
               {% if pub_lang == 'zh' %}{{ pub.takeaway_zh }}{% else %}{{ pub.takeaway_en }}{% endif %}
+            </p>
+          {% endif %}
+          {% if pub.contribution_en or pub.contribution_zh %}
+            <p class="rg-pub-entry__contribution">
+              <span class="rg-pub-entry__label">{% if pub_lang == 'zh' %}个人贡献{% else %}My contribution{% endif %}</span>
+              {% if pub_lang == 'zh' %}{{ pub.contribution_zh }}{% else %}{{ pub.contribution_en }}{% endif %}
             </p>
           {% endif %}
         </div>

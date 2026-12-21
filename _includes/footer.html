@@ -34,6 +34,12 @@
       </div>
 
       <div class="site-footer__meta">
+        {% if page.url == '/' or page.url == '/zh/' %}
+          <a id="visitors" class="site-footer__meta-link site-footer__visitors" href="https://info.flagcounter.com/hnzv" target="_blank" rel="noopener">
+            <img src="https://s01.flagcounter.com/map/hnzv/size_l/txt_000000/border_CCCCCC/pageviews_1/viewers_3/flags_3/" width="38" height="18" loading="lazy" decoding="async" alt="">
+            {% if footer_lang == "zh" %}访客统计{% else %}Visitor statistics{% endif %}
+          </a>
+        {% endif %}
         {% if site.social-network-links.ORCID %}
           <a class="site-footer__meta-link" href="https://orcid.org/{{ site.social-network-links.ORCID }}" target="_blank" rel="noopener">ORCID {{ site.social-network-links.ORCID }} <span aria-hidden="true">&#8599;</span></a>
         {% endif %}

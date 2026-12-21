@@ -1,0 +1,10 @@
+<details class="homepage-metrics__sources">
+  <summary>{% if include.language == 'zh' %}统计说明{% else %}About the counts{% endif %}</summary>
+  {% if include.language == 'zh' %}
+    <p>每篇论文只取一个来源的被引数，来源包括 Google Scholar、OpenAlex、Crossref 和知网。总被引取各篇之和与 Google Scholar 个人主页总数中的较大值。</p>
+    <p>ORCID 成果还包括软件、专利等。{% if citation_sync %}引用数据更新于 {{ citation_sync | date: "%Y-%m-%d" }}。{% endif %}</p>
+  {% else %}
+    <p>Each paper uses one citation count from Google Scholar, OpenAlex, Crossref, or CNKI. The total is the higher of the sum across papers and the Google Scholar profile total.</p>
+    <p>ORCID also includes software, patents, and other outputs.{% if citation_sync %} Citations updated {{ citation_sync | date: "%Y-%m-%d" }}.{% endif %}</p>
+  {% endif %}
+</details>

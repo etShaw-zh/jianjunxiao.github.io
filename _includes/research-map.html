@@ -6,7 +6,7 @@
     {% assign paper_items = paper_items | push: item %}
   {% endunless %}
 {% endfor %}
-{% assign count_all = paper_items | size %}
+{% assign paper_years = paper_items | map: "year" | sort %}
 {% assign count_la = paper_items | where: "theme", "learning-analytics" | size %}
 {% assign count_ai = paper_items | where: "theme", "ai-education" | size %}
 {% assign count_cmooc = paper_items | where: "theme", "cmooc" | size %}
@@ -31,9 +31,6 @@
     <span class="research-map__mobile-toggle-title">
       {% if map_lang == 'zh' %}探索论文引用星图{% else %}Explore research map{% endif %}
     </span>
-    <span class="research-map__mobile-toggle-meta">
-      {% if map_lang == 'zh' %}{{ count_all }} 篇 &middot; {{ total_cites }} 引{% else %}{{ count_all }}<span class="research-map__mobile-meta-label"> papers</span> &middot; {{ total_cites }}<span class="research-map__mobile-meta-label"> cites</span>{% endif %}
-    </span>
   </button>
 
   <div class="research-map__body" id="research-map-body">
@@ -41,37 +38,17 @@
       <canvas
         class="research-map__canvas"
         data-map-canvas
-        aria-label="{% if map_lang == 'zh' %}交互式论文引用星图：展示 2021 至 2026 年的学术论文与真实引用数{% else %}Interactive paper citation orbit map showing publications from 2021 to 2026 sized by citations{% endif %}"
+        aria-label="{% if map_lang == 'zh' %}交互式论文引用星图：展示 {{ paper_years.first }} 至 {{ paper_years.last }} 年的学术论文，节点大小表示被引数{% else %}Interactive paper citation orbit map showing publications from {{ paper_years.first }} to {{ paper_years.last }} sized by citations{% endif %}"
       ></canvas>
 
-      <div class="research-map__detail" data-map-detail hidden role="dialog" aria-live="polite" tabindex="-1">
-        <button type="button" class="research-map__detail-close" data-map-detail-close aria-label="{% if map_lang == 'zh' %}关闭详情{% else %}Close details{% endif %}">&times;</button>
-        <div class="research-map__detail-nav" data-map-detail-nav hidden>
-          <button type="button" class="research-map__detail-navbtn" data-map-detail-prev aria-label="{% if map_lang == 'zh' %}上一篇{% else %}Previous paper{% endif %}">&#8249;</button>
-          <span class="research-map__detail-rank" data-map-detail-rank></span>
-          <button type="button" class="research-map__detail-navbtn" data-map-detail-next aria-label="{% if map_lang == 'zh' %}下一篇{% else %}Next paper{% endif %}">&#8250;</button>
-        </div>
-        <p class="research-map__detail-meta" data-map-detail-meta></p>
-        <div class="research-map__detail-stat" data-map-detail-stat hidden>
-          <div class="research-map__detail-stat-row">
-            <span class="research-map__detail-stat-value" data-map-detail-stat-value></span>
-            <span class="research-map__detail-stat-label" data-map-detail-stat-label></span>
-          </div>
-          <div class="research-map__detail-bar" aria-hidden="true"><span data-map-detail-bar-fill></span></div>
-          <p class="research-map__detail-stat-sub" data-map-detail-stat-sub></p>
-        </div>
-        <div class="research-map__detail-title" data-map-detail-title></div>
-        <p class="research-map__detail-authors" data-map-detail-authors></p>
-        <p class="research-map__detail-venue" data-map-detail-venue></p>
-        <div class="research-map__detail-actions" data-map-detail-actions></div>
-      </div>
-
-      <ul class="research-map__sr-list" aria-label="{% if map_lang == 'zh' %}全部论文（键盘可达）{% else %}All papers (keyboard accessible){% endif %}">
+      <ul class="research-map__sr-list" aria-label="{% if map_lang == 'zh' %}论文列表（键盘可达）{% else %}Papers (keyboard accessible){% endif %}">
         {% for item in paper_items %}
           {% assign cite_entry = citation_map[item.id] %}
           {% assign cite_num = cite_entry.citations | default: 0 %}
+          {% assign selected = site.data.selected_publications.items | where: "id", item.id | first %}
           <li>
-            <button type="button" class="research-map__sr-btn" data-map-item-id="{{ item.id }}">
+            <button type="button" class="research-map__sr-btn" data-map-item-id="{{ item.id }}"{% if selected %} data-map-selected="{{ selected.num }}"{% endif %}>
+              {% if selected %}{% if map_lang == 'zh' %}精选论文{% else %}Selected paper{% endif %} {{ selected.num }} {% endif %}
               {% if map_lang == 'zh' %}{{ item.title_zh }}（{{ item.year }} 年，被引 {{ cite_num }} 次）{% else %}{{ item.title_en }} ({{ item.year }}, {{ cite_num }} citations){% endif %}
             </button>
           </li>
@@ -96,7 +73,7 @@
 
       <div class="research-map__filters" role="group" aria-label="{% if map_lang == 'zh' %}按研究主题连线筛选{% else %}Filter constellation by research theme{% endif %}">
         <button type="button" class="research-map__filter is-active" aria-pressed="true" data-map-filter="all">
-          {% if map_lang == 'zh' %}全部论文{% else %}All Papers{% endif %} <span>{{ count_all }}</span>
+          {% if map_lang == 'zh' %}全部论文{% else %}All Papers{% endif %} <span>{{ paper_items.size }}</span>
         </button>
         <button type="button" class="research-map__filter" aria-pressed="false" data-map-filter="learning-analytics">
           {% if map_lang == 'zh' %}学习分析{% else %}Learning Analytics{% endif %} <span>{{ count_la }}</span>
@@ -108,6 +85,28 @@
           {% if map_lang == 'zh' %}联通主义 MOOC{% else %}cMOOC{% endif %} <span>{{ count_cmooc }}</span>
         </button>
       </div>
+    </div>
+
+    <div class="research-map__detail" data-map-detail hidden role="dialog" aria-labelledby="research-map-paper-title" aria-live="polite" tabindex="-1">
+      <button type="button" class="research-map__detail-close" data-map-detail-close aria-label="{% if map_lang == 'zh' %}关闭详情{% else %}Close details{% endif %}">&times;</button>
+      <div class="research-map__detail-nav" data-map-detail-nav hidden>
+        <button type="button" class="research-map__detail-navbtn" data-map-detail-prev aria-label="{% if map_lang == 'zh' %}上一篇{% else %}Previous paper{% endif %}">&#8249;</button>
+        <span class="research-map__detail-rank" data-map-detail-rank></span>
+        <button type="button" class="research-map__detail-navbtn" data-map-detail-next aria-label="{% if map_lang == 'zh' %}下一篇{% else %}Next paper{% endif %}">&#8250;</button>
+      </div>
+      <p class="research-map__detail-meta" data-map-detail-meta></p>
+      <div class="research-map__detail-stat" data-map-detail-stat hidden>
+        <div class="research-map__detail-stat-row">
+          <span class="research-map__detail-stat-value" data-map-detail-stat-value></span>
+          <span class="research-map__detail-stat-label" data-map-detail-stat-label></span>
+        </div>
+        <div class="research-map__detail-bar" aria-hidden="true"><span data-map-detail-bar-fill></span></div>
+        <p class="research-map__detail-stat-sub" data-map-detail-stat-sub></p>
+      </div>
+      <div class="research-map__detail-title" id="research-map-paper-title" data-map-detail-title></div>
+      <p class="research-map__detail-authors" data-map-detail-authors></p>
+      <p class="research-map__detail-venue" data-map-detail-venue></p>
+      <div class="research-map__detail-actions" data-map-detail-actions></div>
     </div>
   </div>
 

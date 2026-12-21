@@ -69,6 +69,16 @@ assert_contains zh/index.md '最新动态'
 assert_contains zh/index.md 'site.data.orcid_peer_reviews'
 assert_contains zh/index.md 'site.data.orcid_work_stats'
 assert_contains zh/index.md 'news-feed.html'
+for home in index.md zh/index.md; do
+  assert_contains "$home" 'include research-counts.html'
+  assert_contains "$home" 'include research-map.html'
+  assert_contains "$home" 'include selected-publications.html'
+  assert_contains "$home" 'href="#publications"'
+  assert_contains "$home" '/assets/js/research-map.js'
+done
+assert_contains _includes/research-map.html 'data-map-selected="{{ selected.num }}"'
+assert_contains _includes/selected-publications.html 'id="selected-{{ pub.id }}"'
+assert_contains _includes/selected-publications.html 'rg-pub-entry__contribution'
 assert_contains life.md 'news-feed.html'
 assert_contains life.md 'mode="archive"'
 

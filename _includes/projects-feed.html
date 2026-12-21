@@ -34,7 +34,7 @@
         {% assign p_category = project.category_en %}
         {% assign p_alt = project.media.alt_en | default: project.title_en %}
       {% endif %}
-      <article class="project-feature">
+      <article class="project-feature" id="{{ project.key }}">
         <div class="project-feature__media{% unless project.media %} project-feature__media--placeholder{% endunless %}">
           {% if project.media %}
             {% if project.media.type == "video" %}
@@ -88,7 +88,7 @@
             {% assign p_category = project.category_en %}
             {% assign p_alt = project.media.alt_en | default: project.title_en %}
           {% endif %}
-          <article class="project-item">
+          <article class="project-item" id="{{ project.key }}">
             <div class="project-item__media{% unless project.media %} project-item__media--placeholder{% endunless %}">
               {% if project.media %}
                 {% if project.media.type == "video" %}

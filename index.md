@@ -12,7 +12,6 @@ hide-page-heading: true
 show-avatar: false
 js:
   - "/assets/js/research-map.js"
-  - "/assets/js/visitor-map.js"
 ---
 
 {% assign orcid_work_stats = site.data.orcid_work_stats %}
@@ -24,18 +23,15 @@ js:
 {% assign total_citations = paper_citations.total_citations | default: 171 %}
 {% assign paper_count = paper_citations.paper_count | default: 19 %}
 {% assign citation_sync = paper_citations.last_synced_at | default: orcid_work_stats.last_synced_at %}
-{% assign all_works = site.data.publications.items %}
-{% assign academic_works = all_works | where_exp: "w", "w.type != 'software'" %}
-{% assign grant_count = site.data.publications.grants | size %}
-{% assign project_items = site.data.projects.items %}
+{% assign selected_count = site.data.selected_publications.items | size %}
 
 <div class="homepage-shell">
   <section class="homepage-hero homepage-hero--map" id="map">
     <div class="homepage-hero__copy">
-      <p class="homepage-eyebrow">Ph.D. Candidate &middot; Faculty of Education, BNU</p>
+      <p class="homepage-eyebrow">Ph.D. Candidate, Faculty of Education, Beijing Normal University</p>
       <h1>Jianjun Xiao<span>肖建军</span></h1>
-      <p class="homepage-hero__question">How does online discussion become collaborative knowledge?</p>
-      <p class="homepage-hero__lead">Combining <strong>learning analytics</strong> and <strong>complex networks</strong> to model how groups build knowledge together, and designing <strong>human–AI collaborative systems</strong> that support online collaborative learning.</p>
+      <p class="homepage-hero__question">How do learners build knowledge together in online discussions?</p>
+      <p class="homepage-hero__lead">I use <strong>learning analytics</strong> and <strong>complex network analysis</strong> to study what sustains discussion and how AI can support collaboration. Since 2019, I’ve led the development of a <a href="#projects">cMOOC platform</a> serving over 16,000 learners.</p>
 
       <div class="homepage-social-bar" aria-label="Academic profiles and contact">
         <a class="homepage-icon-btn" href="https://scholar.google.com/citations?hl=en&user=FaqCcFoAAAAJ" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar">
@@ -55,7 +51,6 @@ js:
         </a>
         <a class="homepage-button" href="/assets/pdf/Xiao_Jianjun_Resume_EN.pdf"><span><span class="hero-cv-label">Download </span>CV</span></a>
       </div>
-
     </div>
 
     <div class="homepage-hero__map">
@@ -76,61 +71,10 @@ js:
         </div>
       </dl>
       <div class="homepage-metrics__footer">
-        <a href="#publications">Explore selected research &darr;</a>
-        {% if citation_sync %}
-          <span class="homepage-metrics__note">ORCID includes software &amp; patents &middot; Updated {{ citation_sync | date: "%Y-%m-%d" }}</span>
-        {% endif %}
+        <a href="#publications">Read {{ selected_count }} selected papers</a>
+        {% include research-counts.html language=page.language %}
       </div>
     </div>
-  </section>
-
-  {% if orcid_peer_reviews and orcid_peer_reviews.journals and orcid_peer_reviews.journals.size > 0 %}
-    <aside class="service-ribbon" id="service" aria-label="Journal peer reviewer list">
-      <div class="service-ribbon__label">
-        <span class="service-ribbon__title">Peer Reviewer</span>
-        <span class="service-ribbon__count">{{ orcid_peer_reviews.review_count }} reviews &middot; {{ orcid_peer_reviews.journal_count | default: orcid_peer_reviews.journals.size }} journals</span>
-      </div>
-      <ul class="service-ribbon__list">
-        {% for journal in orcid_peer_reviews.journals %}
-          <li{% if forloop.index > 5 %} class="service-pill--extra"{% elsif forloop.index > 2 %} class="service-pill--mobile-extra"{% endif %}><a class="chip service-pill" href="{{ journal.url }}" target="_blank" rel="noopener"><span class="service-pill__label">{{ journal.title }}</span><span class="chip__count">{{ journal.review_count }}</span></a></li>
-        {% endfor %}
-          {% if orcid_peer_reviews.journals.size > 5 %}
-            <li class="service-more"><button type="button" class="service-more__btn" data-service-more aria-expanded="false">+{{ orcid_peer_reviews.journals.size | minus: 5 }} more</button></li>
-          {% endif %}
-      </ul>
-    </aside>
-    <script>
-      (function () {
-        var ribbon = document.getElementById('service');
-        var btn = ribbon && ribbon.querySelector('[data-service-more]');
-        if (!btn) return;
-        var mobile = window.matchMedia('(max-width: 767px)');
-        function updateLabel() {
-          var count = ribbon.querySelectorAll('.service-pill--extra').length +
-            (mobile.matches ? ribbon.querySelectorAll('.service-pill--mobile-extra').length : 0);
-          btn.textContent = ribbon.classList.contains('is-open') ? 'Show less' : '+' + count + ' more';
-        }
-        mobile.addEventListener('change', updateLabel);
-        updateLabel();
-        btn.addEventListener('click', function () {
-          var open = ribbon.classList.toggle('is-open');
-          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-          updateLabel();
-        });
-      })();
-    </script>
-  {% endif %}
-
-  <section class="homepage-section" id="news">
-    <div class="homepage-section__header">
-      <div>
-        <h2>Latest News</h2>
-      </div>
-      <a class="homepage-section__link" href="/life/">View all &rarr;</a>
-    </div>
-    <ul class="news-list">
-      {% include news-feed.html language=page.language limit=3 %}
-    </ul>
   </section>
 
   <section class="homepage-section" id="publications">
@@ -138,7 +82,7 @@ js:
       <div>
         <h2>Selected Publications</h2>
       </div>
-      <a class="homepage-section__link" href="/publications/">View all &rarr;</a>
+      <a class="homepage-section__link" href="/publications/">All publications</a>
     </div>
 
     {% include selected-publications.html language=page.language %}
@@ -149,7 +93,7 @@ js:
       <div>
         <h2>Systems &amp; Tools</h2>
       </div>
-      <a class="homepage-section__link" href="/projects/">View all &rarr;</a>
+      <a class="homepage-section__link" href="/projects/">All software</a>
     </div>
 
     {% assign home_projects = site.data.projects.items | where_exp: "p", "p.home_order" | sort: "home_order" %}
@@ -162,8 +106,11 @@ js:
             <p>{% if page.language == 'zh' %}{{ p.home_blurb_zh }}{% else %}{{ p.home_blurb_en }}{% endif %}</p>
             <div class="project-card__links">
               {% for link in p.links %}
-                <a href="{{ link.url }}"{% if link.url contains "://" %} target="_blank" rel="noopener"{% endif %}>{% if page.language == 'zh' %}{{ link.label_zh | default: link.label_en }}{% else %}{{ link.label_en }}{% endif %} <span aria-hidden="true">&#8599;</span></a>
+                <a href="{{ link.url }}"{% if link.url contains "://" %} target="_blank" rel="noopener"{% endif %}>{% if page.language == 'zh' %}{{ link.label_zh | default: link.label_en }}{% else %}{{ link.label_en }}{% endif %}</a>
               {% endfor %}
+              {% if p.home_paper_id %}
+                <a href="#selected-{{ p.home_paper_id }}">Related study</a>
+              {% endif %}
             </div>
           </div>
         </article>
@@ -171,35 +118,50 @@ js:
     </div>
   </section>
 
+  <section class="homepage-section" id="news">
+    <div class="homepage-section__header">
+      <div>
+        <h2>Latest News</h2>
+      </div>
+      <a class="homepage-section__link" href="/life/">All news</a>
+    </div>
+    <ul class="news-list">
+      {% include news-feed.html language=page.language limit=3 %}
+    </ul>
+  </section>
+
+  {% if orcid_peer_reviews and orcid_peer_reviews.journals.size > 0 %}
+    <aside class="service-ribbon" id="service" aria-label="Journal peer review">
+      <details>
+        <summary>Peer review for {{ orcid_peer_reviews.journals.size }} journals ({{ orcid_peer_reviews.review_count }} reviews)</summary>
+        <ul class="service-ribbon__list">
+          {% for journal in orcid_peer_reviews.journals %}
+            <li><a class="chip service-pill" href="{{ journal.url }}" target="_blank" rel="noopener">{{ journal.title }} <span class="chip__count">{{ journal.review_count }}</span></a></li>
+          {% endfor %}
+        </ul>
+      </details>
+    </aside>
+  {% endif %}
+
   <section class="homepage-section homepage-contact" id="contact">
     <div class="contact-grid">
       <div class="contact-intro">
         <h2>Get in Touch</h2>
-        <p class="contact-intro__desc">Open to research collaborations, invited talks, and peer review inquiries.</p>
+        <p class="contact-intro__desc">I welcome collaborations on online discussion, collaborative problem solving, and AI in education, as well as invitations to speak or review.</p>
 
-        <div class="contact-links">
-          <a class="contact-chip" href="mailto:jianjun.xiao@mail.bnu.edu.cn"><span class="contact-chip__k">Email</span><span class="contact-chip__v">jianjun.xiao@mail.bnu.edu.cn</span></a>
-          <a class="contact-chip" href="https://scholar.google.com/citations?hl=en&user=FaqCcFoAAAAJ" target="_blank" rel="noopener"><span class="contact-chip__k">Scholar</span><span class="contact-chip__v">Profile &#8599;</span></a>
-          <a class="contact-chip" href="https://orcid.org/0000-0003-0000-9630" target="_blank" rel="noopener"><span class="contact-chip__k">ORCID</span><span class="contact-chip__v">0000-0003-0000-9630</span></a>
-          <a class="contact-chip" href="https://github.com/etShaw-zh" target="_blank" rel="noopener"><span class="contact-chip__k">GitHub</span><span class="contact-chip__v">@etShaw-zh</span></a>
-          <a class="contact-chip" href="https://www.linkedin.com/in/%E5%BB%BA%E5%86%9B-%E8%82%96-2947a6380" target="_blank" rel="noopener"><span class="contact-chip__k">LinkedIn</span><span class="contact-chip__v">Profile &#8599;</span></a>
-          <a class="contact-chip" href="https://rcde.bnu.edu.cn/" target="_blank" rel="noopener"><span class="contact-chip__k">Center</span><span class="contact-chip__v">Distance Education, BNU &#8599;</span></a>
-        </div>
-
+        <a class="contact-email" href="mailto:jianjun.xiao@mail.bnu.edu.cn">jianjun.xiao@mail.bnu.edu.cn</a>
         <div class="contact-cv-links">
           <a class="homepage-button" href="/assets/pdf/Xiao_Jianjun_Resume_EN.pdf">CV (English)</a>
           <a class="homepage-button homepage-button--secondary" href="/assets/pdf/Xiao_Jianjun_Resume_CN.pdf">CV (中文)</a>
         </div>
       </div>
 
-      <div class="visitor-map-card" id="visitors">
-        <div class="visitor-map-card__head">
-          <span class="visitor-map-card__label">Visitors &middot; Flag Map</span>
-          <a class="visitor-map-card__link" href="https://info.flagcounter.com/hnzv" target="_blank" rel="noopener">Stats &#8599;</a>
-        </div>
-        <a class="visitor-map-card__frame" href="https://info.flagcounter.com/hnzv" target="_blank" rel="noopener" data-placeholder="Loading visitor map…" data-unavailable="Map unavailable · View visitor stats ↗">
-          <img src="https://s01.flagcounter.com/map/hnzv/size_l/txt_000000/border_CCCCCC/pageviews_1/viewers_3/flags_3/" width="450" height="211" loading="lazy" decoding="async" alt="Flag Counter visitor map">
-        </a>
+      <div class="contact-links">
+        <a class="contact-chip" href="https://scholar.google.com/citations?hl=en&user=FaqCcFoAAAAJ" target="_blank" rel="noopener"><span class="contact-chip__k">Google Scholar</span><span class="contact-chip__v">Jianjun Xiao</span></a>
+        <a class="contact-chip" href="https://orcid.org/0000-0003-0000-9630" target="_blank" rel="noopener"><span class="contact-chip__k">ORCID</span><span class="contact-chip__v">0000-0003-0000-9630</span></a>
+        <a class="contact-chip" href="https://github.com/etShaw-zh" target="_blank" rel="noopener"><span class="contact-chip__k">GitHub</span><span class="contact-chip__v">@etShaw-zh</span></a>
+        <a class="contact-chip" href="https://www.linkedin.com/in/%E5%BB%BA%E5%86%9B-%E8%82%96-2947a6380" target="_blank" rel="noopener"><span class="contact-chip__k">LinkedIn</span><span class="contact-chip__v">Jianjun Xiao</span></a>
+        <a class="contact-chip" href="https://rcde.bnu.edu.cn/" target="_blank" rel="noopener"><span class="contact-chip__k">Center</span><span class="contact-chip__v">Distance Education, BNU</span></a>
       </div>
     </div>
   </section>

@@ -1,7 +1,7 @@
 (function () {
   var CITATION_TIER_LABELS = {
-    en: ['20+ cites', '10–19', '1–9', 'New / 0'],
-    zh: ['20+ 引', '10–19 引', '1–9 引', '新发 / 0']
+    en: ['20+ cites', '10–19', '1–9', '0 cites'],
+    zh: ['20+ 引', '10–19 引', '1–9 引', '0 引']
   };
   var TILT = -0.24; // ~ -13.7 deg editorial astronomy tilt
   var ELLIPSE_RATIO = 0.62;
@@ -117,7 +117,8 @@
     var avatarSrc = root.getAttribute('data-avatar') || '/assets/img/jianjunxiao-hero.jpg';
     var aboutUrl = root.getAttribute('data-about-url') || (lang === 'zh' ? '/zh/aboutme/' : '/aboutme/');
     var ctx = canvas.getContext('2d');
-    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var reducedMotion = motionQuery.matches;
 
     var detailEl = root.querySelector('[data-map-detail]');
     var detailClose = root.querySelector('[data-map-detail-close]');
@@ -137,11 +138,18 @@
     var detailActions = root.querySelector('[data-map-detail-actions]');
     var legendEl = root.querySelector('[data-map-legend]');
 
-    var navOrder = items.slice().sort(function (a, b) {
+    var orderedPapers = items.slice().sort(function (a, b) {
       return (b.year - a.year) || (b.citations - a.citations) || String(a.id).localeCompare(String(b.id));
     });
-    var navIndexById = {};
-    navOrder.forEach(function (it, idx) { navIndexById[it.id] = idx; });
+    var navOrder = orderedPapers;
+    var paperButtons = new Map();
+    root.querySelectorAll('[data-map-item-id]').forEach(function (btn) {
+      paperButtons.set(btn.getAttribute('data-map-item-id'), btn);
+    });
+    items.forEach(function (item) {
+      var button = paperButtons.get(item.id);
+      item.selectedNumber = button && button.getAttribute('data-map-selected');
+    });
 
     var listedCitations = items.reduce(function (sum, item) { return sum + item.citations; }, 0);
     var attrTotal = parseInt(root.getAttribute('data-total-citations') || '', 10);
@@ -190,8 +198,10 @@
     var hoveredId = null;
     var selectedId = null;
     var pinnedDetail = false;
+    var detailTrigger = null;
     var hoverHideTimer = null;
     var detailHovered = false;
+    var pointerInside = false;
     var orbitPhase = 0; // accumulated animated orbit time (seconds)
     var lastFrameTime = null;
     var dashOffset = 0;
@@ -327,7 +337,7 @@
           n.tr = n.baseRadius * (width < 520 ? 0.82 : 1);
         }
 
-        if (snap) {
+        if (snap || reducedMotion) {
           n.rx = n.tRx;
           n.ry = n.tRx * ELLIPSE_RATIO;
           n.angle = n.tAngle;
@@ -343,12 +353,12 @@
       if (!legendEl) return;
       var touch = width < 520 || window.matchMedia('(hover: none)').matches;
       var interaction = lang === 'zh'
-        ? (touch ? '点击论文节点查看详情' : '悬停或点击论文节点查看详情')
-        : (touch ? 'Tap a paper to explore' : 'Hover or click a paper to explore');
+        ? '点击节点查看论文，编号对应精选论文。'
+        : (touch ? 'Tap' : 'Click') + ' a node. Numbers mark selected papers.';
       var layout = lang === 'zh'
-        ? (mode === 'rings' ? '越新越靠外，引用越多星越大' : '引用越多越靠内环')
-        : (mode === 'rings' ? 'Newer outward, larger by citations' : 'Higher-cited papers orbit closer to the center');
-      legendEl.textContent = layout + ' · ' + interaction;
+        ? (mode === 'rings' ? '越新越靠外，被引越多节点越大。' : '被引越多越靠内环。')
+        : (mode === 'rings' ? 'Newer papers orbit farther out. Size shows citations.' : 'Highly cited papers orbit closer to the center.');
+      legendEl.textContent = layout + (lang === 'zh' ? '' : ' ') + interaction;
     }
 
     function resize() {
@@ -500,8 +510,9 @@
         if (width >= 520 || i === 0 || i === count - 1) {
           var lw = ctx.measureText(ringText).width + 8;
           var lh = 14;
-          ringLabelRects.push({ x: labelPos.x - lw / 2, y: labelPos.y - 6 - lh / 2, w: lw, h: lh, owner: null });
-          ctx.fillText(ringText, labelPos.x, labelPos.y - 6);
+          var labelY = labelPos.y - (isOuter && width < 520 ? 22 : 6);
+          ringLabelRects.push({ x: labelPos.x - lw / 2, y: labelY - lh / 2, w: lw, h: lh, owner: null });
+          ctx.fillText(ringText, labelPos.x, labelY);
         }
       }
 
@@ -628,18 +639,21 @@
         ctx.fill();
         ctx.restore();
 
-        var showLabel = width >= 520 && (isHovered || isSelected || cites >= labelThreshold || (activeFilter !== 'all' && matched && cites >= 1));
-        if (showLabel && n.alpha > 0.4) {
+        n.labelRect = null;
+        var showLabel = n.item.selectedNumber || (width >= 520 && (isHovered || isSelected || cites >= labelThreshold || (activeFilter !== 'all' && cites >= 1)));
+        if (matched && showLabel && n.alpha > 0.4) {
           labelsToDraw.push({ n: n, isHovered: isHovered, isSelected: isSelected, isTopCited: isTopCited, cites: cites });
         }
       });
 
       // Pass 2: draw labels on top with greedy collision avoidance.
-      // Priority: hovered/selected first, then by citation count.
+      // Keep the small, numbered links stable when a longer title is hovered.
+      function priority(entry) {
+        if (entry.n.item.selectedNumber) return 2e6;
+        return (entry.isHovered || entry.isSelected) ? 1e6 : entry.cites;
+      }
       labelsToDraw.sort(function (a, b) {
-        var pa = (a.isHovered || a.isSelected) ? 1e6 : a.cites;
-        var pb = (b.isHovered || b.isSelected) ? 1e6 : b.cites;
-        return pb - pa;
+        return priority(b) - priority(a);
       });
 
       var placedRects = [];
@@ -680,15 +694,16 @@
         var cites = entry.cites;
         var pinned = entry.isHovered || entry.isSelected;
         var baseLabel = n.item.short_label || n.item.title_en;
-        var label = cites > 0 ? (baseLabel + ' (' + cites + ')') : baseLabel;
+        var number = n.item.selectedNumber;
+        var label = number || (cites > 0 ? (baseLabel + ' (' + cites + ')') : baseLabel);
         ctx.save();
-        ctx.font = (pinned || entry.isTopCited ? '600 ' : '500 ') + '11px "JetBrains Mono", "PingFang SC", monospace';
+        ctx.font = (number || pinned || entry.isTopCited ? '600 ' : '500 ') + '11px "JetBrains Mono", "PingFang SC", monospace';
         var textW = ctx.measureText(label).width;
         var padX = 5;
         var boxW = textW + padX * 2;
-        var boxH = 16;
+        var boxH = number ? 18 : 16;
         var preferLeft = n.x > width * 0.64;
-        var gap = n.r + 10;
+        var gap = n.r + (number ? 8 : 10);
 
         // Candidate slots: preferred side, opposite side, then above / below.
         var slots = [
@@ -714,25 +729,16 @@
           }
         }
 
-        // Hovered / selected labels are always shown, even if crowded.
-        if (!chosen && pinned) {
-          var fx = preferLeft ? (n.x - gap) : (n.x + gap);
-          chosen = {
-            slot: { left: preferLeft, dy: 0 },
-            x: fx,
-            y: n.y,
-            rect: { x: preferLeft ? (fx - textW - padX) : (fx - padX), y: n.y - boxH / 2, w: boxW, h: boxH }
-          };
-        }
-
         if (chosen) {
-          placedRects.push({ x: chosen.rect.x, y: chosen.rect.y, w: chosen.rect.w, h: chosen.rect.h, owner: null });
+          n.labelRect = chosen.rect;
+          placedRects.push(chosen.rect);
           ctx.globalAlpha = n.alpha;
           ctx.textAlign = chosen.slot.left ? 'right' : 'left';
           ctx.textBaseline = 'middle';
-          ctx.fillStyle = palette.labelBg;
+          ctx.fillStyle = number ? palette.teal : palette.labelBg;
           ctx.fillRect(chosen.rect.x, chosen.rect.y, chosen.rect.w, chosen.rect.h);
-          ctx.fillStyle = pinned ? palette.teal : (entry.isTopCited ? palette.accent : palette.ink);
+          ctx.fillStyle = number ? (palette.isDark ? '#111210' : '#ffffff') :
+            (pinned ? palette.teal : (entry.isTopCited ? palette.accent : palette.ink));
           ctx.fillText(label, chosen.x, chosen.y);
         }
         ctx.restore();
@@ -772,8 +778,8 @@
       var dt = Math.min(0.05, Math.max(0, (time - lastFrameTime) * 0.001));
       lastFrameTime = time;
 
-      if (!reducedMotion) {
-        // Orbit drifts continuously like ambient background motion; hover/selection never pause it
+      // Keep targets still while exploring, but allow a requested layout change to settle.
+      if (!pointerInside && !selectedId && !root.contains(document.activeElement)) {
         orbitPhase += dt;
         dashOffset += dt * 16;
         updateTargets(false);
@@ -811,10 +817,31 @@
       }
     }
 
+    function onMotionChange(event) {
+      reducedMotion = event.matches;
+      if (reducedMotion) stopAnimating();
+      updateTargets(true);
+      ensureAnimating();
+    }
+    if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionChange);
+    else motionQuery.addListener(onMotionChange);
+
+    root.addEventListener('pointerenter', function (e) {
+      pointerInside = e.pointerType !== 'touch';
+    });
+    root.addEventListener('pointerleave', function () { pointerInside = false; });
+
     function hitTest(clientX, clientY) {
       var rect = canvas.getBoundingClientRect();
       var x = clientX - rect.left;
       var y = clientY - rect.top;
+
+      var labeled = nodeStates.find(function (n) {
+        var box = n.labelRect;
+        return box && matchesFilter(n.item, activeFilter) &&
+          x >= box.x && x <= box.x + box.w && y >= box.y && y <= box.y + box.h;
+      });
+      if (labeled) return labeled;
 
       var g = computeGeometry();
       if (Math.hypot(x - g.cx, y - g.cy) <= g.avatarR + 6) {
@@ -825,7 +852,7 @@
       var bestDist = Infinity;
 
       nodeStates.forEach(function (n) {
-        if (n.alpha < 0.25) return;
+        if (!matchesFilter(n.item, activeFilter)) return;
         var hitR = Math.max(n.r + 9, 16);
         var dist = Math.hypot(x - n.x, y - n.y);
         if (dist <= hitR && dist < bestDist) {
@@ -853,6 +880,29 @@
       }, 260);
     }
 
+    function selectedIndex() {
+      return navOrder.findIndex(function (item) { return item.id === selectedId; });
+    }
+
+    function updateDetailNav() {
+      if (!detailNav) return;
+      var idx = selectedIndex();
+      detailNav.hidden = idx < 0;
+      if (idx >= 0 && detailRank) {
+        detailRank.textContent = lang === 'zh'
+          ? ('第 ' + (idx + 1) + ' / ' + navOrder.length + ' 篇')
+          : ('No. ' + (idx + 1) + ' / ' + navOrder.length);
+      }
+    }
+
+    // Leave the pointer over the star so it can still be clicked after hover.
+    // Paging keeps the panel and its navigation buttons on the same side.
+    function placeDetail(clientX) {
+      if (!detailEl) return;
+      var rect = canvas.getBoundingClientRect();
+      detailEl.classList.toggle('research-map__detail--left', clientX > rect.left + rect.width / 2);
+    }
+
     function showDetail(item, shouldPin) {
       if (!detailEl) return;
       cancelHoverHide();
@@ -864,16 +914,7 @@
         return;
       }
 
-      if (detailNav) {
-        var isProfile = item.type === 'profile';
-        detailNav.hidden = isProfile || !navOrder.length;
-        if (!isProfile && detailRank) {
-          var rankIdx = navIndexById.hasOwnProperty(item.id) ? navIndexById[item.id] : -1;
-          detailRank.textContent = rankIdx >= 0
-            ? (lang === 'zh' ? ('第 ' + (rankIdx + 1) + ' / ' + navOrder.length + ' 篇') : ('No. ' + (rankIdx + 1) + ' / ' + navOrder.length))
-            : '';
-        }
-      }
+      updateDetailNav();
 
       var typeMap = {
         en: { journal: 'Journal Article', conference: 'Conference Paper', preprint: 'Preprint', profile: 'Researcher' },
@@ -887,7 +928,8 @@
         if (item.citation_source && item.citation_source !== 'none') {
           var srcLabel = item.citation_source === 'google_scholar'
             ? 'Google Scholar'
-            : (item.citation_source === 'cnki' ? (lang === 'zh' ? '知网' : 'CNKI') : 'OpenAlex');
+            : (item.citation_source === 'cnki' ? (lang === 'zh' ? '知网' : 'CNKI') :
+              (item.citation_source === 'crossref' ? 'Crossref' : 'OpenAlex'));
           metaParts.push(srcLabel);
           hasCitationStat = totalCitations > 0;
         } else {
@@ -906,7 +948,7 @@
           var share = Math.round((item.citations / totalCitations) * 1000) / 10;
           detailStatValue.textContent = String(item.citations);
           detailStatLabel.textContent = lang === 'zh' ? '次引用' : (item.citations === 1 ? 'citation' : 'citations');
-          if (detailBarFill) detailBarFill.style.width = Math.min(100, Math.max(share, item.citations > 0 ? 1.5 : 0)) + '%';
+          if (detailBarFill) detailBarFill.style.transform = 'scaleX(' + Math.min(1, share / 100) + ')';
           detailStatSub.textContent = lang === 'zh'
             ? ('占总引用的 ' + share + '%')
             : ('= ' + share + '% of total citations');
@@ -920,6 +962,14 @@
       detailVenue.textContent = lang === 'zh' ? item.venue_zh : item.venue_en;
 
       detailActions.innerHTML = '';
+      if (item.selectedNumber) {
+        var finding = document.createElement('a');
+        finding.href = '#selected-' + item.id;
+        finding.className = 'research-map__detail-link';
+        finding.textContent = item.selectedNumber + (lang === 'zh' ? ' 阅读核心发现' : ' Read key finding');
+        finding.addEventListener('click', function () { closeDetail(false); });
+        detailActions.appendChild(finding);
+      }
       if (item.url) {
         var a = document.createElement('a');
         a.href = item.url;
@@ -928,27 +978,52 @@
           a.rel = 'noopener';
         }
         a.className = 'research-map__detail-link';
-        a.textContent = (lang === 'zh' ? (item.url_label_zh || '查看详情') : (item.url_label_en || 'Open link')) + ' ↗';
+        a.textContent = lang === 'zh' ? (item.url_label_zh || '查看详情') : (item.url_label_en || 'Open link');
         detailActions.appendChild(a);
       }
 
       detailEl.hidden = false;
+      detailEl.scrollTop = 0;
       ensureAnimating();
     }
 
-    function closeDetail() {
+    function openDetail(item, trigger) {
+      if (!detailEl) return;
+      detailTrigger = trigger;
+      showDetail(item, true);
+      detailEl.focus({ preventScroll: true });
+      // Inline cards can appear below the fold. Never scroll on hover or while paging.
+      if (window.getComputedStyle(detailEl).position === 'relative') {
+        var rect = detailEl.getBoundingClientRect();
+        if (rect.bottom > window.innerHeight || rect.top < 0) {
+          detailEl.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        }
+      }
+    }
+
+    function closeDetail(restoreFocus) {
       cancelHoverHide();
       selectedId = null;
       pinnedDetail = false;
+      detailHovered = false;
       if (detailEl) detailEl.hidden = true;
+      if (restoreFocus && detailTrigger) {
+        detailTrigger.focus({ preventScroll: detailTrigger === canvas });
+        if (detailTrigger === canvas && window.getComputedStyle(detailEl).position === 'relative') {
+          canvas.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        }
+      }
+      detailTrigger = null;
       ensureAnimating();
     }
 
-    canvas.addEventListener('mousemove', function (e) {
+    canvas.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
       var hit = hitTest(e.clientX, e.clientY);
       hoveredId = hit ? hit.item.id : null;
       canvas.style.cursor = hit ? 'pointer' : 'default';
-      if (hit) {
+      if (hit && !pinnedDetail) {
+        placeDetail(e.clientX);
         showDetail(hit.item, false);
       } else if (!pinnedDetail) {
         scheduleHoverHide();
@@ -956,7 +1031,7 @@
       if (reducedMotion) draw(0);
     });
 
-    canvas.addEventListener('mouseleave', function () {
+    canvas.addEventListener('pointerleave', function () {
       hoveredId = null;
       canvas.style.cursor = 'default';
       if (!pinnedDetail) {
@@ -966,6 +1041,10 @@
     });
 
     if (detailEl) {
+      detailEl.addEventListener('focusin', function () {
+        pinnedDetail = true;
+        cancelHoverHide();
+      });
       detailEl.addEventListener('mouseenter', function () {
         detailHovered = true;
         cancelHoverHide();
@@ -978,22 +1057,24 @@
       });
     }
 
+    canvas.tabIndex = -1;
     canvas.addEventListener('click', function (e) {
       var hit = hitTest(e.clientX, e.clientY);
       if (hit) {
-        showDetail(hit.item, true);
+        placeDetail(e.clientX);
+        openDetail(hit.item, canvas);
       } else if (selectedId) {
         closeDetail();
       }
     });
 
     if (detailClose) {
-      detailClose.addEventListener('click', closeDetail);
+      detailClose.addEventListener('click', function () { closeDetail(true); });
     }
 
     function stepDetail(delta) {
-      if (!navOrder.length) return;
-      var currentIdx = (selectedId && navIndexById.hasOwnProperty(selectedId)) ? navIndexById[selectedId] : 0;
+      var currentIdx = selectedIndex();
+      if (currentIdx < 0) return;
       var nextIdx = (currentIdx + delta + navOrder.length) % navOrder.length;
       showDetail(navOrder[nextIdx], true);
     }
@@ -1001,34 +1082,50 @@
     if (detailPrev) detailPrev.addEventListener('click', function () { stepDetail(-1); });
     if (detailNext) detailNext.addEventListener('click', function () { stepDetail(1); });
 
-    root.querySelectorAll('[data-map-item-id]').forEach(function (btn) {
-      var id = btn.getAttribute('data-map-item-id');
+    // Keep the keyboard list in the same order as the detail pager.
+    orderedPapers.forEach(function (item) {
+      var btn = paperButtons.get(item.id);
+      if (!btn) return;
+      var li = btn.parentElement;
+      li.parentElement.appendChild(li);
       btn.addEventListener('click', function () {
-        for (var i = 0; i < items.length; i++) {
-          if (items[i].id === id) {
-            showDetail(items[i], true);
-            if (detailEl) {
-              try { detailEl.focus(); } catch (e) {}
-            }
-            break;
-          }
-        }
+        if (!li.hidden) openDetail(item, btn);
       });
     });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && selectedId) {
-        closeDetail();
+      if (!selectedId || e.defaultPrevented) return;
+      var inDetail = detailEl.contains(e.target);
+      if (e.key === 'Escape') {
+        closeDetail(inDetail);
+      } else if (inDetail && !e.altKey && !e.ctrlKey && !e.metaKey &&
+                 (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && selectedIndex() >= 0) {
+        e.preventDefault();
+        // The outgoing paper's links will be replaced.
+        if (detailActions.contains(e.target)) detailEl.focus({ preventScroll: true });
+        stepDetail(e.key === 'ArrowRight' ? 1 : -1);
       }
     });
 
-    root.querySelectorAll('[data-map-mode]').forEach(function (btn) {
+    var modes = root.querySelectorAll('[data-map-mode]');
+    modes.forEach(function (btn, idx) {
+      btn.tabIndex = btn.getAttribute('data-map-mode') === mode ? 0 : -1;
+      btn.addEventListener('keydown', function (e) {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        var delta = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
+        if (!delta) return;
+        e.preventDefault();
+        var next = modes[(idx + delta + modes.length) % modes.length];
+        next.focus();
+        next.click();
+      });
       btn.addEventListener('click', function () {
         var nextMode = btn.getAttribute('data-map-mode');
         if (nextMode === mode) return;
         mode = nextMode;
-        root.querySelectorAll('[data-map-mode]').forEach(function (b) {
+        modes.forEach(function (b) {
           var active = b === btn;
+          b.tabIndex = active ? 0 : -1;
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-checked', String(active));
         });
@@ -1038,15 +1135,32 @@
       });
     });
 
-    root.querySelectorAll('[data-map-filter]').forEach(function (btn) {
+    var filters = root.querySelectorAll('[data-map-filter]');
+    filters.forEach(function (btn) {
       btn.addEventListener('click', function () {
         activeFilter = btn.getAttribute('data-map-filter') || 'all';
-        root.querySelectorAll('[data-map-filter]').forEach(function (b) {
+        filters.forEach(function (b) {
           var active = b === btn;
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-pressed', String(active));
         });
+        navOrder = orderedPapers.filter(function (item) {
+          var matched = matchesFilter(item, activeFilter);
+          var button = paperButtons.get(item.id);
+          if (button) button.parentElement.hidden = !matched;
+          return matched;
+        });
+        hoveredId = null;
         updateTargets(false);
+        if (selectedId && selectedId !== centerProfile.id) {
+          if (selectedIndex() < 0) closeDetail();
+          else {
+            updateDetailNav();
+            if (detailTrigger && detailTrigger !== canvas && detailTrigger.parentElement.hidden) {
+              detailTrigger = paperButtons.get(selectedId);
+            }
+          }
+        }
         ensureAnimating();
       });
     });
@@ -1067,13 +1181,14 @@
         var titleEl = mobileToggle.querySelector('.research-map__mobile-toggle-title');
         if (titleEl) {
           titleEl.textContent = lang === 'zh'
-            ? (open ? '收起论文引用星图' : '探索交互式论文星图')
+            ? (open ? '收起论文引用星图' : '探索论文引用星图')
             : (open ? 'Hide research map' : 'Explore research map');
         }
         if (open) {
           resize();
           ensureAnimating();
         } else {
+          if (selectedId) closeDetail();
           stopAnimating();
         }
       });
@@ -1139,11 +1254,11 @@
       }
 
       prevBtn.addEventListener('click', function () {
-        track.scrollBy({ left: -Math.max(220, Math.round(track.clientWidth * 0.65)), behavior: 'smooth' });
+        track.scrollBy({ left: -Math.max(220, Math.round(track.clientWidth * 0.65)) });
       });
 
       nextBtn.addEventListener('click', function () {
-        track.scrollBy({ left: Math.max(220, Math.round(track.clientWidth * 0.65)), behavior: 'smooth' });
+        track.scrollBy({ left: Math.max(220, Math.round(track.clientWidth * 0.65)) });
       });
 
       track.addEventListener('scroll', syncStripButtons, { passive: true });

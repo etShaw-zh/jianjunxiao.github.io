@@ -8,10 +8,11 @@ items:
     category_en: Platform
     category_zh: 平台
     home_order: 1
+    home_paper_id: network-dynamics-cie-2026
     home_meta_en: "WordPress · 16,712+ users · since 2019"
     home_meta_zh: "WordPress · 16,712+ 用户 · 自 2019"
-    home_blurb_en: "A connectivist MOOC platform for collaborative learning communities at BNU."
-    home_blurb_zh: "支持联通主义在线课程与协作学习社群的平台。"
+    home_blurb_en: "The platform has supported nine course runs. In a sole-authored study, I analyzed over 39,000 interactions among 1,939 learners across eight of those runs."
+    home_blurb_zh: "平台已支持 9 轮课程。我的独著论文分析了其中 8 轮课程的 3.9 万余条交互记录，涉及 1,939 名学习者。"
     featured: true
     description_en: >-
       An online learning platform supporting connectivist MOOCs (cMOOCs).
